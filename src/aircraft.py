@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from aerodynamics import AerodynamicDesign
 from cog import CenterOfGravity
 from constants import GRAVITY
 from data import Constraints, DesignParameters, SiValue
@@ -204,6 +205,17 @@ class BatteryAircraft:
         return CenterOfGravity(self)
 
     @property
+    def aerodynamics(self) -> AerodynamicDesign:
+        """Whole-aircraft zero-lift drag buildup and cruise polar calculator."""
+        return AerodynamicDesign(
+            self.design,
+            self.ref,
+            self.wing,
+            self.fuselage,
+            self.empennage,
+        )
+
+    @property
     def mass(self) -> AircraftMass:
         """Calibrated component and group mass breakdown bound to current aircraft state."""
         return AircraftMass(self)
@@ -271,7 +283,7 @@ class BatteryAircraft:
         return calc_electric_range(
             self.battery_pack_energy_density,
             self.eta_cruise,
-            self.wing.lift_to_drag_cruise,
+            self.aerodynamics.lift_to_drag_cruise,
             self.mass.battery,
             self.mass.mission_takeoff,
         )
@@ -284,7 +296,7 @@ class BatteryAircraft:
             self.design,
             self.ref.data,
             self.mass.mission_takeoff,
-            lift_to_drag_cruise=self.wing.lift_to_drag_cruise,
+            lift_to_drag_cruise=self.aerodynamics.lift_to_drag_cruise,
         )
 
     def calc_required_battery_mass(self) -> SiValue:
