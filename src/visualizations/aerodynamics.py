@@ -8,9 +8,98 @@ from typing import TYPE_CHECKING
 import matplotlib.pyplot as plt
 import numpy as np
 
+from data import SiValue
+
 if TYPE_CHECKING:
     from aircraft import BatteryAircraft
     from reference_aircraft import ReferenceAircraft
+
+
+def print_aerodynamics_summary(
+    aircraft: BatteryAircraft,
+    ref_aircraft: ReferenceAircraft,
+) -> None:
+    """Prints component zero-lift drag buildup and cruise polar comparison."""
+    aero = aircraft.aerodynamics
+    s_el = aircraft.wing.area
+    s_ref = ref_aircraft.data.dimensions.wingArea.si
+
+    rows = [
+        ("Wing", aircraft.wing.drag_area, ref_aircraft.wing_drag_area),
+        ("Fuselage", aircraft.fuselage.drag_area, ref_aircraft.fuselage_drag_area),
+        (
+            "Empennage (HTP + VTP)",
+            aircraft.empennage.drag_area,
+            ref_aircraft.empennage_drag_area,
+        ),
+        (
+            "Misc (Nacelles, Gear, Interf.)",
+            ref_aircraft.misc_drag_area,
+            ref_aircraft.misc_drag_area,
+        ),
+    ]
+    el_total_f = aero.total_drag_area
+    ref_total_f = sum(f_ref for _, _, f_ref in rows)
+
+    print("=" * 88)
+    print("                      AERODYNAMICS & DRAG BUILDUP REPORT")
+    print("=" * 88)
+    print(
+        f"Cruise Condition:  {aircraft.design.mission.cruiseSpeedTAS} @ "
+        f"{aircraft.design.mission.cruiseAltitude} | "
+        f"S_W: {s_el:.2f} (Ref: {s_ref:.2f})"
+    )
+    print(
+        f"Wing / Polar:      AR = {aircraft.wing.aspect_ratio:.2f} (Ref: {ref_aircraft.aspect_ratio:.2f}) | "
+        f"e = {aircraft.design.aerodynamics.oswaldFactor:.2f} (Ref: {ref_aircraft.data.assumptions.oswaldFactor:.4f})"
+    )
+    print("-" * 88)
+    print(
+        f"{'Component':<30} | {'f_El [m^2]':>10} | {'Share':>6} | {'c_W0,El':>8} | "
+        f"{'f_Ref [m^2]':>11} | {'c_W0,Ref':>8}"
+    )
+    print("-" * 88)
+    for name, f_el, f_ref in rows:
+        share = (f_el / el_total_f) * 100.0
+        cw0_el = f_el / s_el
+        cw0_ref = f_ref / s_ref
+        print(
+            f"{name:<30} | {f_el.value:10.4f} | {share:5.1f}% | {cw0_el:8.5f} | "
+            f"{f_ref.value:11.4f} | {cw0_ref:8.5f}"
+        )
+    print("-" * 88)
+    print(
+        f"{'TOTAL ZERO-LIFT DRAG':<30} | {el_total_f.value:10.4f} | {'100.0%':>6} | "
+        f"{aero.zero_lift_drag_coefficient:8.5f} | {ref_total_f:11.4f} | "
+        f"{ref_aircraft.zero_lift_drag_coefficient:8.5f}"
+    )
+    print("-" * 88)
+
+    ref_cl_cr = ref_aircraft.cruise_lift_coefficient
+    ref_cd_cr = ref_aircraft.drag_coefficient_from_polar(ref_cl_cr)
+    ref_cw0 = ref_aircraft.zero_lift_drag_coefficient
+    ref_cwi = ref_cd_cr - ref_cw0
+    ref_ld_cr = ref_aircraft.lift_to_drag_from_polar(ref_cl_cr)
+
+    el_cw0 = aero.zero_lift_drag_coefficient
+    el_k = 1.0 / (
+        math.pi * aircraft.wing.aspect_ratio * aircraft.design.aerodynamics.oswaldFactor
+    )
+    el_cl_opt = math.sqrt(el_cw0 / el_k)
+    el_ld_max = el_cl_opt / (2.0 * el_cw0)
+
+    print(
+        f"Electric Cruise:   C_L = {aero.cruise_lift_coefficient:.3f}, "
+        f"c_W0 = {el_cw0:.5f}, c_Wi = {aero.induced_drag_coefficient:.5f}, "
+        f"C_D = {aero.cruise_drag_coefficient:.5f}, L/D = {aero.lift_to_drag_cruise:.2f}"
+    )
+    print(
+        f"Do 228 Cruise:     C_L = {ref_cl_cr:.3f}, "
+        f"c_W0 = {ref_cw0:.5f}, c_Wi = {ref_cwi:.5f}, "
+        f"C_D = {ref_cd_cr:.5f}, L/D = {ref_ld_cr:.2f}"
+    )
+    print(f"Electric (L/D)_max: {el_ld_max:.2f} at C_L = {el_cl_opt:.3f}")
+    print("=" * 88 + "\n")
 
 
 def plot_aerodynamics(
@@ -43,8 +132,8 @@ def plot_aerodynamics(
         ref_aircraft.misc_drag_area,
     ]
 
-    ref_total_f = sum(ref_areas)
-    el_total_f = sum(el_areas)
+    ref_total_f = SiValue(sum(ref_areas), "m^2")
+    el_total_f = aircraft.aerodynamics.total_drag_area
 
     x = np.array([0, 1])
     width = 0.52
@@ -76,7 +165,7 @@ def plot_aerodynamics(
             ax1.text(
                 x[0],
                 bottom_ref + v_ref / 2,
-                f"{v_ref:.3f} m²\n({v_ref / ref_total_f * 100:.1f}%)",
+                f"{v_ref:.3f}\n({v_ref / ref_total_f * 100:.1f}%)",
                 ha="center",
                 va="center",
                 color="white",
@@ -87,7 +176,7 @@ def plot_aerodynamics(
             ax1.text(
                 x[1],
                 bottom_el + v_el / 2,
-                f"{v_el:.3f} m²\n({v_el / el_total_f * 100:.1f}%)",
+                f"{v_el:.3f}\n({v_el / el_total_f * 100:.1f}%)",
                 ha="center",
                 va="center",
                 color="white",
@@ -100,7 +189,7 @@ def plot_aerodynamics(
     ax1.text(
         x[0],
         ref_total_f + 0.025,
-        f"f = {ref_total_f:.3f} m²\nc_W0 = {ref_aircraft.zero_lift_drag_coefficient:.4f}",
+        f"f = {ref_total_f:.3f}\nc_W0 = {ref_aircraft.zero_lift_drag_coefficient:.4f}",
         ha="center",
         va="bottom",
         fontsize=9.5,
@@ -109,7 +198,7 @@ def plot_aerodynamics(
     ax1.text(
         x[1],
         el_total_f + 0.025,
-        f"f = {el_total_f:.3f} m²\nc_W0 = {aircraft.aerodynamics.zero_lift_drag_coefficient:.4f}",
+        f"f = {el_total_f:.3f}\nc_W0 = {aircraft.aerodynamics.zero_lift_drag_coefficient:.4f}",
         ha="center",
         va="bottom",
         fontsize=9.5,
