@@ -273,7 +273,7 @@ class FuselageDesign:
 
     @property
     def wetted_area(self) -> SiValue:
-        """Fuselage wetted surface area (CAD override if set, else [Torenbeek - Synthesis of Subsonic Airplane Design | p. 447]) [m^2]."""
+        """Fuselage wetted surface area (CAD override if set, else [Torenbeek - Synthesis of Subsonic Airplane Design | p. 447, Eq. (B-6)]) [m^2]."""
         if self.design.fuselage.wettedArea is not None:
             return self.design.fuselage.wettedArea.si
         perimeter = SiValue(
@@ -307,7 +307,7 @@ class FuselageDesign:
         """Fuselage structural center of gravity from nose datum [m].
 
         Uses 39% of fuselage length (midpoint of 38–40% for wing-mounted
-        propeller aircraft) [Strohmayer - Flugzeugentwurf 2 | p. 132].
+        propeller aircraft) [Torenbeek - Synthesis of Subsonic Airplane Design | p. 294, Table 8-15] / [Strohmayer - Flugzeugentwurf 2 | p. 132].
         """
         return SiValue(0.39 * self.length, "m")
 

@@ -26,7 +26,7 @@
     "vspTemplate": "config/wing_template.vsp3"
   },
   "empennage": {
-    // "transport" [Strohmayer II | p. 120] or "small" (v_D < 250 kts)
+    // "transport" or "small" (v_D < 250 kts)
     "massMethod": "transport",
     // the reference aircraft has a very high coefficient, the reference table [Strohmayer I | p. 213] has a maximum value of 1.0
     "maxHorizontalVolumeCoefficient": [1.5, ""],
@@ -71,7 +71,7 @@
     "forwardBaggageVolume": [0.0, "m^3"],
     "forwardBaggagePosition": [0.84, "m"],
     "crewPosition": [1.44, "m"],
-    // null = calculate via Torenbeek Eq. (B-6), or [value, "m^2"] = CAD override
+    // null = calculate analytically, or [value, "m^2"] = CAD override
     "wettedArea": null,
     // fuselage-mounted landing gear (+7%)
     "fuselageMassPenaltyFactor": [0.07, ""],

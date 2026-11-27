@@ -18,7 +18,7 @@ def calc_wing_mass(
 ) -> SiValue:
     """Calculates wing mass based on MZFM, structural span, load factor, and geometry [kg].
 
-    Uses Torenbeek formula [Strohmayer - Flugzeugentwurf 2 | p. 116] for aircraft with MTOM > 5670 kg.
+    Uses Torenbeek formula [Torenbeek - Synthesis of Subsonic Airplane Design | p. 280-281, Eq. (8-12)] / [Strohmayer - Flugzeugentwurf 2 | p. 116] for aircraft with MTOM > 5670 kg.
 
     Args:
         mzfm: Maximum zero-fuel mass MZFM [kg]. In Torenbeek's formula, MZFM is used because
@@ -55,7 +55,7 @@ def calc_landing_gear_mass_breakdown(
 ) -> tuple[SiValue, SiValue]:
     """Calculates main and nose landing gear masses separately based on MTOM [kg].
 
-    Uses Torenbeek formula [Strohmayer - Flugzeugentwurf 2 | p. 124] for commuter/transport aircraft.
+    Uses Torenbeek formula [Torenbeek - Synthesis of Subsonic Airplane Design | p. 282-283, Eq. (8-17) & Table 8-6] / [Strohmayer - Flugzeugentwurf 2 | p. 124] for commuter/transport aircraft.
 
     Args:
         mtom: Maximum take-off mass [kg].
@@ -85,7 +85,7 @@ def calc_landing_gear_mass_breakdown(
 def calc_landing_gear_mass(mtom: SiValue, k_fw: float = 1.08) -> SiValue:
     """Calculates total landing gear mass based on MTOM [kg].
 
-    Uses Torenbeek formula [Strohmayer - Flugzeugentwurf 2 | p. 124] for commuter/transport aircraft.
+    Uses Torenbeek formula [Torenbeek - Synthesis of Subsonic Airplane Design | p. 282-283, Eq. (8-17) & Table 8-6] / [Strohmayer - Flugzeugentwurf 2 | p. 124] for commuter/transport aircraft.
 
     Args:
         mtom: Maximum take-off mass [kg].
@@ -108,7 +108,7 @@ def calc_fuselage_mass(
 ) -> SiValue:
     """Calculates fuselage mass based on diving speed, tail arm, and dimensions [kg].
 
-    Uses Torenbeek formula [Strohmayer - Flugzeugentwurf 2 | p. 121] for metallic fuselage.
+    Uses Torenbeek formula [Torenbeek - Synthesis of Subsonic Airplane Design | p. 282, Eq. (8-16)] / [Strohmayer - Flugzeugentwurf 2 | p. 121] for metallic fuselage.
 
     Args:
         v_D: Design diving speed [m/s].
@@ -128,7 +128,7 @@ def calc_fuselage_mass(
 def calc_empennage_mass(n_ult: float, s_htp: SiValue, s_vtp: SiValue) -> SiValue:
     """Calculates empennage mass based on ultimate load factor and tail areas [kg].
 
-    Uses Torenbeek formula [Strohmayer - Flugzeugentwurf 2 | p. 120] for small aircraft (v_D < 250 kts).
+    Uses Torenbeek formula [Torenbeek - Synthesis of Subsonic Airplane Design | p. 281, Eq. (8-13)] / [Strohmayer - Flugzeugentwurf 2 | p. 120] for small aircraft (v_D < 250 kts).
 
     Args:
         n_ult: Ultimate load factor [-].
@@ -149,7 +149,7 @@ def calc_tailplane_mass(
 ) -> SiValue:
     """Calculates mass of a single tailplane surface (horizontal or vertical) for transport aircraft [kg].
 
-    Uses Torenbeek formula [Strohmayer - Flugzeugentwurf 2 | p. 120]
+    Uses Torenbeek formula [Torenbeek - Synthesis of Subsonic Airplane Design | p. 281-282, Fig. 8-5 & Eq. (8-14)-(8-15)] / [Strohmayer - Flugzeugentwurf 2 | p. 120]
 
     Args:
         v_D: Design diving speed [m/s].
@@ -180,7 +180,7 @@ def calc_empennage_mass_transport(
 ) -> SiValue:
     """Calculates total empennage mass for transport aircraft based on diving speed and tail areas [kg].
 
-    Uses Torenbeek formula [Strohmayer - Flugzeugentwurf 2 | p. 120] for transport aircraft
+    Uses Torenbeek formula [Torenbeek - Synthesis of Subsonic Airplane Design | p. 281-282, Fig. 8-5 & Eq. (8-14)-(8-15)] / [Strohmayer - Flugzeugentwurf 2 | p. 120] for transport aircraft
 
     Args:
         v_D: Design diving speed [m/s].
@@ -206,7 +206,7 @@ def calc_empennage_mass_transport(
 def calc_pylons_mass(p_to: SiValue) -> SiValue:
     """Calculates cowling/nacelle and pylon mass based on total take-off shaft power [kg].
 
-    Uses Torenbeek formula [Strohmayer - Flugzeugentwurf 2 | p. 123] for
+    Uses Torenbeek formula [Torenbeek - Synthesis of Subsonic Airplane Design | p. 284, Eq. (8-24)] / [Strohmayer - Flugzeugentwurf 2 | p. 123] for
     turboprop aircraft: m_C = 0.0635 * ESHP (includes engine mounts/pylons, firewall,
     and acoustic insulation). The turboprop correlation is chosen because the reference
     aircraft (Do 228) is a twin-engine turboprop and the wing-mounted electric propeller
@@ -226,7 +226,7 @@ def calc_pylons_mass(p_to: SiValue) -> SiValue:
 def calc_systems_mass(mtom: SiValue) -> SiValue:
     """Calculates systems mass based on MTOM [kg].
 
-    Uses Torenbeek approximation [Strohmayer - Flugzeugentwurf 2 | p. 126] for multi-engine small aircraft.
+    Uses Torenbeek approximation [Torenbeek - Synthesis of Subsonic Airplane Design | p. 287, Section 8.4.3] / [Strohmayer - Flugzeugentwurf 2 | p. 126] for multi-engine small aircraft.
 
     Args:
         mtom: Maximum take-off mass [kg].

@@ -30,7 +30,7 @@ def calc_stall_wing_loading(
     rho: SiValue,
     v_s_max: SiValue,
 ) -> SiValue:
-    """Calculates maximum allowable wing loading from stall speed [Strohmayer - Flugzeugentwurf 2 | p. 105] [kg/m^2].
+    """Calculates maximum allowable wing loading from stall speed [Torenbeek - Synthesis of Subsonic Airplane Design | p. 166, Eq. (5-71)] / [Strohmayer - Flugzeugentwurf 2 | p. 105] [kg/m^2].
 
     Args:
         c_a_max_l: Maximum landing lift coefficient c_A,max,L [-].
@@ -77,7 +77,7 @@ def calc_oei_climb_thrust_loading(
     wing_loading: np.ndarray,
     m_climb_ratio: float = 1.0,
 ) -> np.ndarray:
-    """Calculates required OEI 2nd segment climb thrust loading T/G [Strohmayer - Flugzeugentwurf 2 | p. 86] [-].
+    """Calculates required OEI 2nd segment climb thrust loading T/G [Torenbeek - Synthesis of Subsonic Airplane Design | p. 161, Eq. (5-51) & p. 164] / [Strohmayer - Flugzeugentwurf 2 | p. 86] [-].
 
     Args:
         n_engines: Number of engines n [-].
@@ -107,7 +107,7 @@ def calc_cruise_thrust_loading(
     wing_loading: np.ndarray,
     m_cruise_ratio: float = 1.0,
 ) -> np.ndarray:
-    """Calculates required cruise thrust loading T/G as a function of wing loading [Strohmayer - Flugzeugentwurf 2 | p. 92] [-].
+    """Calculates required cruise thrust loading T/G as a function of wing loading [Torenbeek - Synthesis of Subsonic Airplane Design | p. 156, Eq. (5-32)] / [Strohmayer - Flugzeugentwurf 2 | p. 92] [-].
 
     Args:
         thrust_ratio: Ratio of maximum take-off thrust to cruise thrust F_max / F_cr [-] (scalar or array).
