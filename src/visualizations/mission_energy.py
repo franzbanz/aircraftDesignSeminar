@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -12,123 +12,193 @@ from data import SiValue
 if TYPE_CHECKING:
     from aircraft import BatteryAircraft
     from mission_energy import MissionEnergyCalculator
+    from reference_aircraft import ReferenceAircraft
 
 
 def print_mission_energy_breakdown(calc: MissionEnergyCalculator) -> None:
-    """Prints a breakdown table of electric mission energy and battery sizing."""
+    """Prints a comprehensive breakdown table comparing reference kerosene and electric battery sizing."""
 
     def _row(
         name: str,
-        fuel: SiValue | None,
+        fuel: SiValue,
         energy: SiValue,
+        ld_bat: float | None = None,
+        ld_kero: float | None = None,
     ) -> None:
-        fuel_str = f"{fuel.to('kg'):9.1f}" if fuel is not None else f"{'-':>9}"
-        r_bat = calc.equivalent_range(energy)
+        r_kero = calc.ref_mission.equivalent_range(fuel, ld_kero)
+        r_bat = calc.equivalent_range(energy, ld_bat)
         print(
-            f"{name:<32} | {fuel_str} | {energy.to('kWh'):10.1f} | "
-            f"{calc.battery_cell_mass(energy):10.1f} | {calc.battery_pack_mass(energy):10.1f} | {r_bat.to('nm'):9.1f}"
+            f"{name:<32} | {fuel.to('kg'):6.1f} | {r_kero.to('nm'):6.1f} | {energy.to('kWh'):10.1f} | "
+            f"{calc.battery_cell_mass(energy):7.1f} | {calc.battery_pack_mass(energy):7.1f} | {r_bat.to('nm'):6.1f}"
         )
 
-    rf = calc.ref.fuel
+    ref = calc.ref_mission.ref
     print("----- MISSION ENERGY & BATTERY MASS BREAKDOWN -----")
     print(
-        f"Electric Aircraft: MTOM = {calc.mtom:.1f}, "
+        f"Reference Turboprop Efficiency (eta_ref): {calc.ref_mission.propulsion_efficiency * 100:.2f} %"
+    )
+    print(
+        f"Electric Aircraft: MTOM = {calc.mtom}, "
         f"eta_total = {calc.eta_cruise * 100:.2f} % "
         f"(eta_el = {calc.design.propulsion.etaElectric * 100:.1f} % * eta_prop = {calc.design.propulsion.etaPropCruise * 100:.1f} %), "
-        f"Range = {calc.range.to('nm'):.0f}, L/D = {calc.lift_to_drag_cruise:.2f}"
+        f"Range = {calc.range.to('nm'):.0f}, L/D = {calc.lift_to_drag_cruise:.2f}\n"
     )
     print(
-        f"Proportional Fuel Scaling: {calc.energy_per_kg_fuel.to('kWh/kg'):.3f} "
-        f"({calc.reference_range_fuel:.0f} ref fuel over {rf.referenceRange.si.to('nm'):.0f})\n"
+        f"{'Segment':<32} | {'Ref Fuel':>9} | {'R (Kero)':>9} | {'E_el [kWh]':>10} | {'m_Cell':>10} | {'m_Pack':>10} | {'R (Bat)':>9}"
     )
-    print(
-        f"{'Segment':<32} | {'Ref Fuel':>9} | {'E_el':>10} | {'m_Cell':>10} | {'m_Pack':>10} | {'R (Bat)':>9}"
-    )
-    print("-" * 93)
+    print("-" * 105)
 
     _row(
         "1. Taxi-out & Take-off",
-        rf.taxiOutAndTakeOff.si,
+        ref.fuel.taxiOutAndTakeOff.si,
         calc.taxi_and_takeoff_energy(),
     )
-    _row("2. Climb", rf.climb.si, calc.climb_energy())
     _row(
-        f"3. Cruise ({rf.referenceRange.si.to('nm'):.0f})",
-        rf.cruise.si,
-        calc.cruise_phase_energy(),
+        f"2. Cruise ({calc.range.to('nm'):.0f})",
+        ref.fuel.cruise.si,
+        calc.cruise_energy(),
     )
-    _row("4. Descent", rf.descent.si, calc.descent_energy())
     _row(
-        "5. Approach, Landing & Taxi-in",
-        rf.approachLandingAndTaxiIn.si,
+        "3. Climb & Descent (+10.3% Ref.)",
+        SiValue(ref.fuel.climb.si + ref.fuel.descent.si, "kg"),
+        calc.climb_and_descent_energy(),
+    )
+    _row(
+        "4. Approach, Landing & Taxi-in",
+        ref.fuel.approachLandingAndTaxiIn.si,
         calc.approach_and_landing_energy(),
     )
-    print("-" * 93)
-    _row("TRIP TOTAL (Phases 1-5)", rf.tripMass.si, calc.trip_energy())
-    print("-" * 93)
-    _row("6. Mission Reserves", rf.reserve.si, calc.reserve_energy())
-    delta_e = calc.delta_range_energy()
-    if delta_e != 0:
-        _row("7. Extra Range (+ Route Reserve)", None, delta_e)
-    print("=" * 93)
-    _row("MISSION TOTAL", rf.total.si, calc.total_mission_energy())
+    print("-" * 105)
+    _row("TRIP TOTAL (Phases 1-5)", ref.fuel.tripMass.si, calc.trip_energy())
+    print("-" * 105)
+    _row(
+        "  - 5% Route Reserve",
+        calc.ref_mission.route_reserve_fuel_mass(),
+        calc.route_reserve_energy(),
+    )
+    _row(
+        f"  - 30 min Loiter (L/D = {calc.design.aerodynamics.liftToDragRatioLoiter:.1f})",
+        calc.ref_mission.loiter_fuel_mass(),
+        calc.loiter_energy(),
+        calc.design.aerodynamics.liftToDragRatioLoiter,
+        ref.aerodynamics.liftToDragRatioLoiter,
+    )
+    _row(
+        "  - 50 NM Diversion",
+        calc.ref_mission.diversion_fuel_mass(),
+        calc.diversion_energy(),
+    )
+    res_fuel = calc.ref_mission.reserve_fuel_mass()
+    _row("6. Reserve Total (Ref: 186 kg)", res_fuel, calc.reserve_energy())
+    print("=" * 105)
+    _row(
+        "MISSION TOTAL (Trip + Reserve)",
+        SiValue(ref.fuel.tripMass.si + res_fuel.si, "kg"),
+        calc.total_mission_energy(),
+    )
 
 
-def plot_mission_energy(aircraft: BatteryAircraft) -> None:
-    """Plots energy consumption across mission phases and reserves."""
-    me = aircraft.mission_energy
-    rf = aircraft.ref.data.fuel
+def plot_mission_energy(
+    aircraft: BatteryAircraft,
+    ref_aircraft: ReferenceAircraft,
+    variant: Literal["simple", "detailed"] = "simple",
+) -> None:
+    """Plots energy consumption across mission phases and reserves.
 
-    phases = [
-        (
-            f"Taxi-out & Take-off ({rf.taxiOutAndTakeOff:.0f} fuel)",
-            me.taxi_and_takeoff_energy().to("kWh"),
-            "#3498db",
-            "Trip",
-        ),
-        (
-            f"Climb ({rf.climb:.0f} fuel)",
-            me.climb_energy().to("kWh"),
-            "#2980b9",
-            "Trip",
-        ),
-        (
-            f"Cruise ({rf.cruise:.0f} fuel, {rf.referenceRange.si.to('nm'):.0f})",
-            me.cruise_phase_energy().to("kWh"),
-            "#1abc9c",
-            "Trip",
-        ),
-        (
-            f"Descent ({rf.descent:.0f} fuel)",
-            me.descent_energy().to("kWh"),
-            "#16a085",
-            "Trip",
-        ),
-        (
-            f"Approach & Landing ({rf.approachLandingAndTaxiIn:.0f} fuel)",
-            me.approach_and_landing_energy().to("kWh"),
-            "#27ae60",
-            "Trip",
-        ),
-        (
-            f"Mission Reserves ({rf.reserve:.0f} fuel)",
-            me.reserve_energy().to("kWh"),
-            "#e67e22",
-            "Reserve",
-        ),
-    ]
-
-    delta_e = me.delta_range_energy()
-    if delta_e != 0:
-        delta_nm = SiValue(aircraft.design.mission.range.si - rf.referenceRange.si, "m")
-        phases.append(
-            (
-                f"Extra Range ({delta_nm.to('nm'):+.0f} + reserve)",
-                delta_e.to("kWh"),
-                "#9b59b6",
-                "Trip",
-            )
+    Args:
+        aircraft: BatteryAircraft model instance.
+        ref_aircraft: Reference aircraft data.
+        variant: 'simple' uses proportional fuel scaling (matching current MTOM sizing);
+                 'detailed' uses analytical segment calculation via MissionEnergyCalculator.
+    """
+    if variant == "simple":
+        range_fuel = (
+            ref_aircraft.data.fuel.climb.si
+            + ref_aircraft.data.fuel.cruise.si
+            + ref_aircraft.data.fuel.descent.si
         )
+        range_energy = aircraft.mission_energy.cruise_energy(
+            aircraft.design.mission.range.si
+        )
+        energy_per_kg = range_energy / range_fuel
+
+        phases = [
+            (
+                "Taxi-out & Take-off (24 kg fuel)",
+                (ref_aircraft.data.fuel.taxiOutAndTakeOff.si * energy_per_kg) / 3.6e6,
+                "#3498db",
+                "Trip",
+            ),
+            (
+                "Climb (36 kg fuel)",
+                (ref_aircraft.data.fuel.climb.si * energy_per_kg) / 3.6e6,
+                "#2980b9",
+                "Trip",
+            ),
+            (
+                "Cruise (78 kg fuel, 100 NM)",
+                (ref_aircraft.data.fuel.cruise.si * energy_per_kg) / 3.6e6,
+                "#1abc9c",
+                "Trip",
+            ),
+            (
+                "Descent (9 kg fuel)",
+                (ref_aircraft.data.fuel.descent.si * energy_per_kg) / 3.6e6,
+                "#16a085",
+                "Trip",
+            ),
+            (
+                "Approach & Landing (17 kg fuel)",
+                (ref_aircraft.data.fuel.approachLandingAndTaxiIn.si * energy_per_kg)
+                / 3.6e6,
+                "#27ae60",
+                "Trip",
+            ),
+            (
+                "Mission Reserves (186 kg fuel)",
+                (ref_aircraft.data.fuel.reserve.si * energy_per_kg) / 3.6e6,
+                "#e67e22",
+                "Reserve",
+            ),
+        ]
+        title_suffix = "Simple Variant – Proportional Fuel Scaling"
+    else:
+        me = aircraft.mission_energy
+        phases = [
+            (
+                "Taxi-out & Take-off",
+                me.taxi_and_takeoff_energy() / 3.6e6,
+                "#3498db",
+                "Trip",
+            ),
+            (
+                "Climb & Descent",
+                me.climb_and_descent_energy() / 3.6e6,
+                "#2980b9",
+                "Trip",
+            ),
+            (
+                "Horizontal Cruise (100 NM)",
+                me.cruise_energy() / 3.6e6,
+                "#1abc9c",
+                "Trip",
+            ),
+            (
+                "Approach & Landing",
+                me.approach_and_landing_energy() / 3.6e6,
+                "#16a085",
+                "Trip",
+            ),
+            (
+                "Route Reserve (5 %)",
+                me.route_reserve_energy() / 3.6e6,
+                "#f39c12",
+                "Reserve",
+            ),
+            ("Loiter Hold (30 min)", me.loiter_energy() / 3.6e6, "#e67e22", "Reserve"),
+            ("Diversion (50 NM)", me.diversion_energy() / 3.6e6, "#d35400", "Reserve"),
+        ]
+        title_suffix = "Detailed Variant – MissionEnergyCalculator"
 
     labels = [p[0] for p in phases]
     values_kwh = [p[1] for p in phases]
@@ -160,7 +230,11 @@ def plot_mission_energy(aircraft: BatteryAircraft) -> None:
     ax1.set_yticklabels(labels, fontsize=10)
     ax1.invert_yaxis()
     ax1.set_xlabel("Electric Energy [kWh]", fontsize=11)
-    ax1.set_title("Energy Distribution by Flight Phase", fontsize=11, fontweight="bold")
+    ax1.set_title(
+        f"Energy Distribution by Flight Phase\n({title_suffix})",
+        fontsize=11,
+        fontweight="bold",
+    )
     ax1.set_xlim(0, max(values_kwh) * 1.32)
     ax1.grid(axis="x", linestyle=":", alpha=0.6)
 

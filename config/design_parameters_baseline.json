@@ -5,6 +5,7 @@
   "aerodynamics": {
     // Baseline uses the reference aircraft cruise L/D (12.1)
     "liftToDragRatioCruise": "reference",
+    "liftToDragRatioLoiter": [15.7, ""],
     "oswaldFactor": [0.85, ""]
   },
   "wing": {
