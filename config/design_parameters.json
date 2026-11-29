@@ -13,9 +13,6 @@
     "maxLandingLiftCoefficient": [2.6, ""],
     // maximum 10.63 if wingspan should be lower than 24m with 54.15m^2 wing area
     "aspectRatio": [10.5, ""],
-    "relWingThickness": [0.18, ""],
-    // rectangular wing
-    "wingSweepHalfChord": [0.0, "deg"],
     // 2 engines (-5%) and no landing gear on wing (-5%)
     "wingMassPenaltyFactor": [-0.10, ""],
     // wing-mounted battery bending relief: fraction of battery mass in wing & spanwise CG from centerline
@@ -24,7 +21,9 @@
     // Composite technology factor (0.85-0.90 for CFRP; Raymer Table 15.4, p. 580)
     "technologyFactor": [0.9, ""],
     "leadingEdgeMeanAerodynamicChordPosition": [6.5, "m"],
-    "batteryLeadingEdgeOffset": [0.94, "m"]
+    "batteryLeadingEdgeOffset": [0.94, "m"],
+    // Planform, airfoils, thickness, sweeps, twist, dihedral, and mesh come from this OpenVSP template
+    "vspTemplate": "config/wing_template.vsp3"
   },
   "empennage": {
     // "transport" [Strohmayer Flugzeugentwurf 2 | p. 120] or "small" (v_D < 250 kts)

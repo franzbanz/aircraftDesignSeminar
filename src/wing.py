@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from data import SiValue
@@ -11,11 +12,12 @@ from formulas.aerodynamics import (
     calc_wing_zero_lift_drag_coefficient,
 )
 from formulas.geometry import (
-    calc_aspect_ratio,
-    calc_mean_aerodynamic_chord,
+    calc_effective_half_chord_sweep,
+    calc_multi_trapezoid_root_le_x,
     calc_wingspan,
 )
 from formulas.mass import calc_wing_mass
+from openvsp_model import OPENVSP_DIR, OpenVSPWingModel
 
 if TYPE_CHECKING:
     from data import Constraints, DesignParameters
@@ -57,14 +59,79 @@ class WingDesign:
         return min(b_s, self.constraints.performance.wingSpanMax.si)
 
     @property
+    def openvsp_model(self) -> OpenVSPWingModel:
+        """OpenVSP 3D wing model scaled from ``vspTemplate`` to current area and span."""
+        return OpenVSPWingModel(
+            template_path=Path(self.design.wing.vspTemplate),
+            target_area=self.area,
+            target_span=self.span,
+        )
+
+    @property
+    def effective_sweep_half_chord(self) -> float:
+        """Area-weighted effective half-chord sweep angle across segments [deg]."""
+        model = self.openvsp_model
+        return calc_effective_half_chord_sweep(
+            model.stations,
+            model.section_sweeps_deg,
+            model.section_sweep_locations,
+        )
+
+    @property
     def aspect_ratio(self) -> float:
-        """Effective wing aspect ratio b_W^2 / S_W [-]."""
-        return calc_aspect_ratio(self.span, self.area)
+        """Effective wing aspect ratio b_W^2 / S_W computed by OpenVSP [-]."""
+        return self.openvsp_model.aspect_ratio
+
+    @property
+    def root_chord(self) -> SiValue:
+        """Wing root chord c_root computed by OpenVSP [m]."""
+        return self.openvsp_model.root_chord
 
     @property
     def mean_aerodynamic_chord(self) -> SiValue:
-        """Mean aerodynamic chord c_mu [m]."""
-        return calc_mean_aerodynamic_chord(self.area, self.span)
+        """Mean aerodynamic chord c_mu computed by OpenVSP [m]."""
+        return self.openvsp_model.mac
+
+    @property
+    def root_le_x(self) -> SiValue:
+        """Longitudinal leading-edge position at the wing root [m]."""
+        model = self.openvsp_model
+        return calc_multi_trapezoid_root_le_x(
+            model.stations,
+            self.x_lemac,
+            model.section_sweeps_deg,
+            model.section_sweep_locations,
+        )
+
+    def export_openvsp(
+        self,
+        output_path: Path,
+        export_plot3d: Path | None = None,
+        vsp_dir: Path = OPENVSP_DIR,
+    ) -> OpenVSPWingModel:
+        """Exports the OpenVSP 3D wing model to ``.vsp3`` and optional Plot3D."""
+        model = (
+            self.openvsp_model
+            if vsp_dir == OPENVSP_DIR
+            else OpenVSPWingModel(
+                template_path=Path(self.design.wing.vspTemplate),
+                target_area=self.area,
+                target_span=self.span,
+                vsp_dir=vsp_dir,
+            )
+        )
+        model.export(
+            output_path=output_path,
+            root_le_x=self.root_le_x,
+            export_plot3d=export_plot3d,
+        )
+        return model
+
+    @property
+    def structural_wingspan(self) -> SiValue:
+        """Structural wingspan b_s = b_W / cos(Lambda_50) adjusted for sweep [m]."""
+        sweep_rad = math.radians(self.effective_sweep_half_chord)
+        return SiValue(self.span / math.cos(sweep_rad), "m")
 
     @property
     def x_lemac(self) -> SiValue:
@@ -83,9 +150,8 @@ class WingDesign:
 
     @property
     def root_thickness(self) -> SiValue:
-        """Wing thickness at root t_root = c_mu * rel_thickness [m]."""
-        rel_t = self.design.wing.relWingThickness.value
-        return SiValue(self.mean_aerodynamic_chord * rel_t, "m")
+        """Wing thickness at root t_root = c_root * rel_thickness [m]."""
+        return SiValue(self.root_chord * self.openvsp_model.root_rel_thickness, "m")
 
     @property
     def effective_mzfm(self) -> SiValue:
@@ -107,7 +173,7 @@ class WingDesign:
     def _calc_calibrated_mass(self, mzfm: SiValue) -> SiValue:
         raw = calc_wing_mass(
             mzfm=mzfm,
-            b_s=self.span,
+            b_s=self.structural_wingspan,
             n_ult=self.design.assumptions.limitLoad * 1.5,
             d_root=self.root_thickness,
             s_w=self.area,
@@ -142,8 +208,8 @@ class WingDesign:
             velocity=self.design.mission.cruiseSpeedTAS.si,
             altitude=self.design.mission.cruiseAltitude.si,
             mean_aerodynamic_chord=self.mean_aerodynamic_chord,
-            rel_thickness=self.design.wing.relWingThickness,
-            sweep_deg=self.design.wing.wingSweepHalfChord,
+            rel_thickness=self.openvsp_model.mean_rel_thickness,
+            sweep_deg=self.effective_sweep_half_chord,
         )
 
     @property

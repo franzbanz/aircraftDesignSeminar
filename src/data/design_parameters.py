@@ -27,14 +27,13 @@ class DesignWingParameters:
     maxTakeOffLiftCoefficient: UnitValue
     maxLandingLiftCoefficient: UnitValue
     aspectRatio: UnitValue
-    relWingThickness: UnitValue
-    wingSweepHalfChord: UnitValue
     wingMassPenaltyFactor: UnitValue
     batteryWingMassFraction: UnitValue
     batterySpanwisePosition: UnitValue
     technologyFactor: UnitValue
     leadingEdgeMeanAerodynamicChordPosition: UnitValue
     batteryLeadingEdgeOffset: UnitValue
+    vspTemplate: str
 
 
 @dataclass(frozen=True)

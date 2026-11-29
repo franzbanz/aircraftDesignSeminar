@@ -1,0 +1,314 @@
+"""OpenVSP parametric 3D wing geometry backend loaded from a ``.vsp3`` template."""
+
+from __future__ import annotations
+
+import importlib
+import math
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
+
+from data import SiValue
+
+if TYPE_CHECKING:
+    from wing import WingDesign
+
+OPENVSP_DIR = Path(
+    r"C:\Users\maxen\Downloads\OpenVSP-3.57.1-win64-Python3.13\OpenVSP-3.57.1-win64"
+)
+_OPENVSP_SUBDIRS = ("openvsp", "openvsp_config", "degen_geom", "utilities")
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def load_openvsp(vsp_dir: Path = OPENVSP_DIR) -> Any:
+    """Imports and returns the ``openvsp`` Python module from ``vsp_dir``."""
+    vsp_python = vsp_dir.expanduser().resolve() / "python"
+    if not (vsp_python / "openvsp" / "openvsp" / "__init__.py").is_file():
+        raise FileNotFoundError(
+            f"OpenVSP Python bindings not found in '{vsp_python}'. "
+            "Update OPENVSP_DIR at the top of src/openvsp_model.py."
+        )
+
+    for subdir in reversed(_OPENVSP_SUBDIRS):
+        pkg_path = str(vsp_python / subdir)
+        if pkg_path not in sys.path:
+            sys.path.insert(0, pkg_path)
+
+    try:
+        return importlib.import_module("openvsp")
+    except ImportError as exc:
+        raise RuntimeError(
+            f"Failed to import OpenVSP bindings under Python "
+            f"{sys.version_info.major}.{sys.version_info.minor}. Ensure the active "
+            f".venv Python version matches your OpenVSP build (uv sync --python <version>)."
+        ) from exc
+
+
+_ACTIVE_STATE: tuple[OpenVSPWingModel, float, str, int] | None = None
+
+
+@dataclass(frozen=True)
+class OpenVSPWingModel:
+    """3D wing model loaded from an OpenVSP ``.vsp3`` template and scaled to target dimensions."""
+
+    template_path: Path
+    target_area: SiValue
+    target_span: SiValue
+    vsp_dir: Path = OPENVSP_DIR
+
+    def _resolve_template_path(self) -> Path:
+        path = self.template_path.expanduser()
+        if not path.is_absolute():
+            path = _PROJECT_ROOT / path
+        resolved = path.resolve()
+        if not resolved.is_file():
+            raise FileNotFoundError(f"OpenVSP wing template not found: '{resolved}'.")
+        return resolved
+
+    @staticmethod
+    def _find_wing_geom(vsp: Any) -> str:
+        for gid in vsp.FindGeoms():
+            if vsp.GetGeomTypeName(gid) == "Wing":
+                return gid
+        raise ValueError("OpenVSP template does not contain a 'Wing' geometry.")
+
+    def _build(
+        self, vsp: Any, root_le_x: SiValue = SiValue(0.0, "m")
+    ) -> tuple[str, int]:
+        """Loads the template wing and scales span and chord independently to match targets."""
+        vsp.ClearVSPModel()
+        vsp.ReadVSPFile(str(self._resolve_template_path()))
+
+        wid = self._find_wing_geom(vsp)
+        xsec_surf = vsp.GetXSecSurf(wid, 0)
+        num_segments = vsp.GetNumXSec(xsec_surf) - 1
+        if num_segments < 1:
+            raise ValueError("Template wing must contain at least one section.")
+
+        orig_span = vsp.GetParmVal(wid, "TotalSpan", "WingGeom")
+        orig_area = vsp.GetParmVal(wid, "TotalArea", "WingGeom")
+        if orig_span <= 0.0 or orig_area <= 0.0:
+            raise ValueError("Template wing must have positive span and area.")
+        if self.target_span <= 0.0 or self.target_area <= 0.0:
+            raise ValueError("Target wing span and area must be positive.")
+
+        orig_sections = [
+            (
+                vsp.GetParmVal(wid, "Span", f"XSec_{idx}"),
+                vsp.GetParmVal(wid, "Root_Chord", f"XSec_{idx}"),
+                vsp.GetParmVal(wid, "Tip_Chord", f"XSec_{idx}"),
+            )
+            for idx in range(1, num_segments + 1)
+        ]
+
+        span_scale = self.target_span / orig_span
+        chord_scale = (self.target_area / orig_area) / span_scale
+
+        for sect_idx, (sec_span, root_chord, tip_chord) in enumerate(
+            orig_sections, start=1
+        ):
+            vsp.SetDriverGroup(
+                wid,
+                sect_idx,
+                vsp.SPAN_WSECT_DRIVER,
+                vsp.ROOTC_WSECT_DRIVER,
+                vsp.TIPC_WSECT_DRIVER,
+            )
+            # Update immediately per section so OpenVSP activates drivers and updates section areas.
+            vsp.Update()
+            group = f"XSec_{sect_idx}"
+            vsp.SetParmVal(wid, "Span", group, sec_span * span_scale)
+            vsp.SetParmVal(wid, "Root_Chord", group, root_chord * chord_scale)
+            vsp.SetParmVal(wid, "Tip_Chord", group, tip_chord * chord_scale)
+            vsp.Update()
+
+        vsp.SetParmVal(wid, "X_Rel_Location", "XForm", root_le_x)
+        vsp.Update()
+
+        final_area = vsp.GetParmVal(wid, "TotalArea", "WingGeom")
+        final_span = vsp.GetParmVal(wid, "TotalSpan", "WingGeom")
+        if not math.isclose(final_area, self.target_area, rel_tol=1e-5):
+            raise ValueError(
+                f"OpenVSP wing area {final_area:.6f} m^2 differs from target {self.target_area:.6f} m^2."
+            )
+        if not math.isclose(final_span, self.target_span, rel_tol=1e-5):
+            raise ValueError(
+                f"OpenVSP wingspan {final_span:.6f} m differs from target {self.target_span:.6f} m."
+            )
+        return wid, num_segments
+
+    def _ensure_built(self, root_le_x: SiValue | None = None) -> tuple[Any, str, int]:
+        """Ensures this wing model is active in OpenVSP, rebuilding only when changed."""
+        global _ACTIVE_STATE
+        vsp = load_openvsp(self.vsp_dir)
+        if _ACTIVE_STATE is not None and _ACTIVE_STATE[0] == self:
+            _, active_x, wid, num_segments = _ACTIVE_STATE
+            if root_le_x is not None and root_le_x != active_x:
+                vsp.SetParmVal(wid, "X_Rel_Location", "XForm", root_le_x)
+                vsp.Update()
+                _ACTIVE_STATE = (self, root_le_x, wid, num_segments)
+            return vsp, wid, num_segments
+
+        x_pos = root_le_x if root_le_x is not None else SiValue(0.0, "m")
+        wid, num_segments = self._build(vsp, root_le_x=x_pos)
+        _ACTIVE_STATE = (self, x_pos, wid, num_segments)
+        return vsp, wid, num_segments
+
+    def get_parm(self, name: str, group: str) -> float:
+        """Reads an OpenVSP parameter value from the active main wing geometry."""
+        vsp, wid, _ = self._ensure_built()
+        return vsp.GetParmVal(wid, name, group)
+
+    @property
+    def mac(self) -> SiValue:
+        """Mean aerodynamic chord computed by OpenVSP [m]."""
+        return SiValue(self.get_parm("MAC", "WingGeom"), "m")
+
+    @property
+    def aspect_ratio(self) -> float:
+        """Effective wing aspect ratio computed by OpenVSP [-]."""
+        return self.get_parm("TotalAR", "WingGeom")
+
+    @property
+    def root_chord(self) -> SiValue:
+        """Wing root chord [m]."""
+        return SiValue(self.get_parm("Root_Chord", "XSec_1"), "m")
+
+    @property
+    def stations(self) -> list[tuple[SiValue, SiValue]]:
+        """Spanwise half-wing planform stations (y, chord) from centerline to tip [m]."""
+        vsp, wid, num_segments = self._ensure_built()
+        y = 0.0
+        result = [
+            (
+                SiValue(y, "m"),
+                SiValue(vsp.GetParmVal(wid, "Root_Chord", "XSec_1"), "m"),
+            )
+        ]
+        for sect_idx in range(1, num_segments + 1):
+            group = f"XSec_{sect_idx}"
+            y += vsp.GetParmVal(wid, "Span", group)
+            chord = vsp.GetParmVal(wid, "Tip_Chord", group)
+            result.append((SiValue(y, "m"), SiValue(chord, "m")))
+        return result
+
+    @property
+    def section_sweeps_deg(self) -> tuple[float, ...]:
+        """Sweep angle per wing segment [deg]."""
+        vsp, wid, num_segments = self._ensure_built()
+        return tuple(
+            vsp.GetParmVal(wid, "Sweep", f"XSec_{sect_idx}")
+            for sect_idx in range(1, num_segments + 1)
+        )
+
+    @property
+    def section_sweep_locations(self) -> tuple[float, ...]:
+        """Chord fraction along which each segment's sweep is measured [-]."""
+        vsp, wid, num_segments = self._ensure_built()
+        return tuple(
+            vsp.GetParmVal(wid, "Sweep_Location", f"XSec_{sect_idx}")
+            for sect_idx in range(1, num_segments + 1)
+        )
+
+    @property
+    def root_rel_thickness(self) -> float:
+        """Relative airfoil thickness (t/c) at the wing root [-]."""
+        vsp, wid, _ = self._ensure_built()
+        xsec_surf = vsp.GetXSecSurf(wid, 0)
+        return vsp.GetParmVal(vsp.GetXSecParm(vsp.GetXSec(xsec_surf, 0), "ThickChord"))
+
+    @property
+    def mean_rel_thickness(self) -> float:
+        """Area-weighted mean relative airfoil thickness (t/c) across segments [-]."""
+        vsp, wid, num_segments = self._ensure_built()
+        xsec_surf = vsp.GetXSecSurf(wid, 0)
+        thicknesses = [
+            vsp.GetParmVal(vsp.GetXSecParm(vsp.GetXSec(xsec_surf, idx), "ThickChord"))
+            for idx in range(num_segments + 1)
+        ]
+        total_area = 0.0
+        weighted_thickness = 0.0
+        for sect_idx in range(1, num_segments + 1):
+            sec_area = vsp.GetParmVal(wid, "Area", f"XSec_{sect_idx}")
+            seg_thickness = 0.5 * (thicknesses[sect_idx - 1] + thicknesses[sect_idx])
+            total_area += sec_area
+            weighted_thickness += sec_area * seg_thickness
+        return weighted_thickness / total_area
+
+    def export(
+        self,
+        output_path: Path,
+        root_le_x: SiValue = SiValue(0.0, "m"),
+        export_plot3d: Path | None = None,
+    ) -> None:
+        """Writes the OpenVSP ``.vsp3`` model and optionally exports Plot3D."""
+        vsp, _, _ = self._ensure_built(root_le_x=root_le_x)
+
+        resolved_output = output_path.expanduser().resolve()
+        resolved_output.parent.mkdir(parents=True, exist_ok=True)
+        vsp.WriteVSPFile(str(resolved_output), vsp.SET_ALL)
+
+        if export_plot3d is not None:
+            p3d_path = export_plot3d.expanduser().resolve()
+            p3d_path.parent.mkdir(parents=True, exist_ok=True)
+            vsp.ExportFile(str(p3d_path), vsp.SET_ALL, vsp.EXPORT_PLOT3D)
+
+
+def print_openvsp_summary(
+    wing: WingDesign,
+    output_path: Path,
+    plot3d_path: Path | None = None,
+) -> None:
+    """Prints OpenVSP wing geometry comparison, mesh metrics, and output file paths."""
+    model = wing.openvsp_model
+    stations = model.stations
+    vsp_area = SiValue(model.get_parm("TotalArea", "WingGeom"), "m^2")
+    vsp_span = SiValue(model.get_parm("TotalSpan", "WingGeom"), "m")
+    print("----- OPENVSP WING SUMMARY -----")
+    print(f"Template:         {model.template_path}")
+    print(f"Saved VSP3 model: {output_path.resolve()}")
+    if plot3d_path is not None:
+        print(f"Saved Plot3D:     {plot3d_path.resolve()}")
+    print(f"Wing Area:        Target = {wing.area:.3f} | OpenVSP = {vsp_area:.3f}")
+    print(f"Wingspan:         Target = {wing.span:.3f} | OpenVSP = {vsp_span:.3f}")
+    print(f"Wing MAC:         {model.mac:.3f}")
+    print(f"Wing AR:          {model.aspect_ratio:.3f}")
+    print(
+        f"Wing Chords:      Root = {stations[0][1]:.3f} | Kink = {stations[-2][1]:.3f} | Tip = {stations[-1][1]:.3f}"
+    )
+    print(f"Wing Root LE X:   {wing.root_le_x:.3f}")
+    print(
+        f"Surface Mesh:     Tess_W = {model.get_parm('Tess_W', 'Shape'):.0f} "
+        f"| LECluster = {model.get_parm('LECluster', 'WingGeom'):.2f} "
+        f"| TECluster = {model.get_parm('TECluster', 'WingGeom'):.2f} "
+        f"| SmallPanelW = {model.get_parm('SmallPanelW', 'WingGeom'):.5f} "
+        f"| MaxGrowth = {model.get_parm('MaxGrowth', 'WingGeom'):.3f}"
+    )
+
+
+if __name__ == "__main__":
+    import subprocess
+
+    from aircraft import BatteryAircraft
+    from data import load_constraints, load_design_parameters
+    from reference_aircraft import load_reference_aircraft
+
+    constraints = load_constraints()
+    design_params = load_design_parameters()
+    ref_aircraft = load_reference_aircraft(design=design_params)
+
+    aircraft = BatteryAircraft(constraints, design_params, ref_aircraft)
+
+    output_path = Path("output/wing.vsp3")
+    plot3d_path = Path("output/wing.p3d")
+    aircraft.wing.export_openvsp(output_path, export_plot3d=plot3d_path)
+    print_openvsp_summary(aircraft.wing, output_path, plot3d_path=plot3d_path)
+
+    if "--gui" in sys.argv[1:]:
+        vsp_exe = OPENVSP_DIR / "vsp.exe"
+        if not vsp_exe.is_file():
+            raise FileNotFoundError(
+                f"Could not locate vsp.exe at '{vsp_exe}'. Check OPENVSP_DIR."
+            )
+        subprocess.Popen([str(vsp_exe), str(output_path.resolve())])
