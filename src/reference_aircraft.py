@@ -5,6 +5,8 @@ tail volume coefficients, cruise aerodynamics, and component mass calibration fa
 The reference airframe is certified as "all-metal construction" (EASA TCDS No. A.359, Section B.III, Item 2, p. 13).
 """
 
+from __future__ import annotations
+
 import math
 from pathlib import Path
 from typing import TYPE_CHECKING

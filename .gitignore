@@ -4,3 +4,4 @@ __pycache__
 .vscode
 /scripts/xfoil_results
 GEMINI.md
+/output
