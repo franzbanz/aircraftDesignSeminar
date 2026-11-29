@@ -281,7 +281,7 @@ if __name__ == "__main__":
 
     mtom_el = des.initialSizing.maximumTakeOffMass.si
     ld_cr_el = ref.aerodynamics.liftToDragRatioCruise
-    ld_loit_el = des.aerodynamics.liftToDragRatioLoiter
+    ld_loit_el = ref.aerodynamics.liftToDragRatioLoiter
     eta = des.propulsion.etaElectric * des.propulsion.etaPropCruise
     e_pack = SiValue(
         con.battery.cellEnergyDensityMax.si / con.battery.cellToPackFactorMin,

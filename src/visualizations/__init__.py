@@ -37,9 +37,8 @@ def interactive_plot_menu(
   [1]  Sizing Diagram (Thrust Loading T/G)
   [1p] Sizing Diagram (Specific Power P_0/m_0)
   [2]  Mass Breakdown (Comparison with Do 228)
-  [3] Mission Energy Breakdown (Simple Variant - matches active MTOM)
-  [3d] Mission Energy Breakdown (Detailed Variant - analytical segments)
-  [4] Payload-Range Diagram
+  [3]  Mission Energy Breakdown
+  [4]  Payload-Range Diagram
   [5] Aircraft Dimensions & 2D Geometry Comparison
   [6] Fuselage Sizing & Cabin Layout (1+1)
   [7] Center of Gravity (CoG) & Loading Diagram
@@ -72,14 +71,10 @@ def interactive_plot_menu(
             print("Opening Mass Breakdown Comparison...")
             print_aircraft_summary(aircraft, ref_aircraft)
             plot_mass_breakdown(aircraft, ref_aircraft)
-        elif choice in ("3", "e", "energy", "simple"):
-            print("Opening Mission Energy Breakdown (Simple Variant)...")
+        elif choice in ("3", "e", "energy"):
+            print("Opening Mission Energy Breakdown...")
             print_mission_energy_breakdown(aircraft.mission_energy)
-            plot_mission_energy(aircraft, ref_aircraft, variant="simple")
-        elif choice in ("3d", "detailed"):
-            print("Opening Mission Energy Breakdown (Detailed Variant)...")
-            print_mission_energy_breakdown(aircraft.mission_energy)
-            plot_mission_energy(aircraft, ref_aircraft, variant="detailed")
+            plot_mission_energy(aircraft)
         elif choice in ("4", "p", "payload", "range"):
             print("Opening Payload-Range Diagram...")
             plot_payload_range(aircraft)
@@ -100,12 +95,12 @@ def interactive_plot_menu(
             plot_sizing_diagram(aircraft.sizing_diagram(mode="thrust"))
             plot_sizing_diagram(aircraft.sizing_diagram(mode="power"))
             plot_mass_breakdown(aircraft, ref_aircraft)
-            plot_mission_energy(aircraft, ref_aircraft, variant="simple")
+            plot_mission_energy(aircraft)
             plot_payload_range(aircraft)
             plot_aircraft_geometry(aircraft, ref_aircraft)
             plot_fuselage_sizing(aircraft.fuselage)
             plot_cog_excursion(aircraft.cog)
         else:
             print(
-                f"Unknown option '{choice}'. Please choose 1, 1p, 2, 3, 3d, 4, 5, 6, 7, A or Q."
+                f"Unknown option '{choice}'. Please choose 1, 1p, 2, 3, 4, 5, 6, 7, A or Q."
             )

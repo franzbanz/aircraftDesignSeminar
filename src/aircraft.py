@@ -13,7 +13,7 @@ from formulas.mass import (
     calc_systems_mass,
 )
 from fuselage import FuselageDesign
-from mission_energy import MissionEnergyCalculator, ReferenceMissionCalculator
+from mission_energy import MissionEnergyCalculator
 from reference_aircraft import ReferenceAircraft
 from sizing_diagram import SizingDiagram, SizingMode
 from wing import WingDesign
@@ -163,7 +163,6 @@ class BatteryAircraft:
         self.constraints = constraints
         self.design = design
         self.ref = ref
-        self.ref_mission = ReferenceMissionCalculator(constraints, ref.data)
         self.mtom: SiValue = (
             mtom if mtom is not None else design.initialSizing.maximumTakeOffMass.si
         )
@@ -283,7 +282,7 @@ class BatteryAircraft:
         return MissionEnergyCalculator(
             self.constraints,
             self.design,
-            self.ref_mission,
+            self.ref.data,
             self.mass.mission_takeoff,
             lift_to_drag_cruise=self.wing.lift_to_drag_cruise,
         )
@@ -294,27 +293,7 @@ class BatteryAircraft:
         Returns:
             Required battery pack mass [kg].
         """
-        # Detailed segment-by-segment calculation:
-        # return self.mission_energy.battery_pack_mass()
-
-        # Simpler approach: scale 100 NM reference mission via fuel fractions,
-        # then add any additional cruise range (+ route reserve) via electric Breguet.
-        range_fuel = (
-            self.ref.data.fuel.climb
-            + self.ref.data.fuel.cruise
-            + self.ref.data.fuel.descent
-        )
-        ref_range = self.ref.data.fuel.referenceRange.si
-        ref_range_energy = self.mission_energy.cruise_energy(ref_range)
-        energy_per_kg = ref_range_energy / range_fuel
-        e_ref_mission = energy_per_kg * self.ref.data.fuel.total
-
-        delta_range = SiValue(self.design.mission.range.si - ref_range, "m")
-        e_delta_range = (
-            1.0 + self.constraints.mission.routeReserve
-        ) * self.mission_energy.cruise_energy(delta_range)
-        e_mission = SiValue(e_ref_mission + e_delta_range, "J")
-        return self.mission_energy.battery_pack_mass(e_mission)
+        return self.mission_energy.battery_pack_mass()
 
     def converge_mtom(
         self,
@@ -324,7 +303,6 @@ class BatteryAircraft:
         """Iterates MTOM until mass balance converges for the mission.
 
         Args:
-            include_reserves: Whether to include reserves in battery sizing (default: True).
             max_iterations: Maximum iteration steps.
             tolerance: Convergence delta tolerance [kg].
 
