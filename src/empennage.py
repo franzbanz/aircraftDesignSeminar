@@ -157,6 +157,8 @@ class EmpennageDesign:
             altitude=self.design.mission.cruiseAltitude.si,
             area=self.horizontal_tail_area,
             aspect_ratio=self.design.empennage.horizontalTailAspectRatio,
+            rel_thickness=self.design.empennage.horizontalTailRelThickness,
+            sweep_deg=self.design.empennage.horizontalTailSweepHalfChord,
         )
 
     @property
@@ -167,6 +169,8 @@ class EmpennageDesign:
             altitude=self.design.mission.cruiseAltitude.si,
             area=self.vertical_tail_area,
             aspect_ratio=self.design.empennage.verticalTailAspectRatio,
+            rel_thickness=self.design.empennage.verticalTailRelThickness,
+            sweep_deg=self.design.empennage.verticalTailSweepHalfChord,
         )
 
     @property

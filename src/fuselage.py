@@ -367,6 +367,7 @@ class FuselageDesign:
             wetted_area=self.wetted_area,
         )
 
+
 if __name__ == "__main__":
     from data import load_constraints, load_design_parameters
     from reference_aircraft import load_reference_aircraft

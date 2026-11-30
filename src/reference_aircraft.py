@@ -211,12 +211,14 @@ class ReferenceAircraft:
             altitude=self.data.mission.cruiseAltitude.si,
             area=self.data.dimensions.horizontalTailArea.si,
             aspect_ratio=self.data.assumptions.horizontalTailAspectRatio,
+            sweep_deg=self.data.assumptions.horizontalTailSweepHalfChord,
         )
         f_vtp = calc_tailplane_drag_area(
             velocity=self.data.mission.cruiseSpeedTAS.si,
             altitude=self.data.mission.cruiseAltitude.si,
             area=self.data.dimensions.verticalTailArea.si,
             aspect_ratio=self.data.assumptions.verticalTailAspectRatio,
+            sweep_deg=self.data.assumptions.verticalTailSweepHalfChord,
         )
         return SiValue(f_htp + f_vtp, "m^2")
 

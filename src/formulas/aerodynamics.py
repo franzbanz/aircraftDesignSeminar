@@ -2,12 +2,19 @@
 
 import math
 import sys
+import warnings
 from pathlib import Path
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from constants import GRAVITY, isa_density, isa_dynamic_viscosity, isa_speed_of_sound
+from constants import (
+    GRAVITY,
+    SURFACE_ROUGHNESS,
+    isa_density,
+    isa_dynamic_viscosity,
+    isa_speed_of_sound,
+)
 from data import SiValue
 
 
@@ -146,23 +153,31 @@ def calc_effective_reynolds_number(
 ) -> float:
     """Calculates effective Reynolds number considering surface roughness cutoff [Strohmayer - Flugzeugentwurf 2 | p. 85].
 
-    Uses the compressible cutoff formula for Ma > 0.3 and the incompressible formula for Ma <= 0.3.
+    Uses the transonic/supersonic cutoff formula for Ma > 0.9 and the subsonic formula for Ma <= 0.9.
 
     Args:
         re: Actual flight Reynolds number Re [-].
         length: Characteristic length (e.g. chord or body length) [m].
-        k: Equivalent sand grain roughness height [m].
-        mach: Mach number Ma [-]. Defaults to 0.0 (incompressible).
+        k: Equivalent sand grain roughness height [Strohmayer - Flugzeugentwurf 2 | p. 86] [m].
+        mach: Mach number Ma [-]. Defaults to 0.0 (subsonic).
 
     Returns:
         Effective Reynolds number min(Re, Re_cutoff) [-].
     """
     ratio = length / k
-    if mach > 0.3:
+    if mach > 0.9:
         re_cutoff = 44.62 * (ratio**1.053) * (mach**1.16)
     else:
         re_cutoff = 38.21 * (ratio**1.053)
-    return min(re, re_cutoff)
+    if re_cutoff < re:
+        warnings.warn(
+            f"Surface roughness (k={k:.2e}) limits Reynolds number: "
+            f"Re_cutoff={re_cutoff:.2e} < Re={re:.2e}.",
+            UserWarning,
+            stacklevel=2,
+        )
+        return re_cutoff
+    return re
 
 
 def calc_form_factor_wing(
@@ -275,7 +290,7 @@ def calc_wing_zero_lift_drag_coefficient(
     sweep_deg: float = 0.0,
     x_d_over_l: float = 0.35,
     interference_factor: float = 1.0,
-    k_roughness: SiValue = SiValue(6.34e-6, "m"),
+    k_roughness: SiValue = SURFACE_ROUGHNESS,
     laminar_fraction: float = 0.0,
 ) -> float:
     """Calculates wing zero-lift drag coefficient c_W0,wing = (S_wet / S_ref) * c_f * FF_wing * IF_wing [Strohmayer - Flugzeugentwurf 2 | p. 88] [-].
@@ -317,7 +332,7 @@ def calc_fuselage_drag_area(
     slenderness_ratio: float,
     wetted_area: SiValue,
     interference_factor: float = 1.0,
-    k_roughness: SiValue = SiValue(6.34e-6, "m"),
+    k_roughness: SiValue = SURFACE_ROUGHNESS,
     laminar_fraction: float = 0.0,
 ) -> SiValue:
     """Calculates fuselage parasite drag area [Strohmayer - Flugzeugentwurf 2 | p. 88] [m^2].
@@ -354,7 +369,7 @@ def calc_tailplane_drag_area(
     sweep_deg: float = 0.0,
     x_d_over_l: float = 0.30,
     interference_factor: float = 1.04,
-    k_roughness: SiValue = SiValue(6.34e-6, "m"),
+    k_roughness: SiValue = SURFACE_ROUGHNESS,
     laminar_fraction: float = 0.0,
 ) -> SiValue:
     """Calculates tailplane parasite drag area [Strohmayer - Flugzeugentwurf 2 | p. 88] [m^2].
