@@ -1,0 +1,1826 @@
+<?xml version="1.0"?>
+<Vsp_Geometry>
+  <Version>5</Version>
+  <Vehicle>
+    <ParmContainer>
+      <ID>OGYNMYIZYO</ID>
+      <Name>Vehicle</Name>
+      <AttributeCollection ID="EHTTJTFZS" AttachID="OGYNMYIZYO" AttachType="2">
+        <Attribute ID="_AttrVehNotes" AttachID="EHTTJTFZS" Name="VSP::VehicleNotes" Type="3" EventGroup="-1" StrData="" Desc="Vehicle level notes for users" Protection="1"/>
+        <Attribute ID="_AttrWMGroup" AttachID="EHTTJTFZS" Name="VSP::WatermarkGroup" Type="8" EventGroup="0" Desc="Watermark attributes for text &amp; display control" Protection="1">
+          <AttributeCollection ID="YYVYNJFYF" AttachID="_AttrWMGroup" AttachType="7">
+            <Attribute ID="_AttrWMEdgeAlpha" AttachID="YYVYNJFYF" Name="VSP::EdgeAlpha" Type="2" EventGroup="0" DblData="0.000000000000000000e+00" Desc="Alpha for watermark box" Protection="1"/>
+            <Attribute ID="_AttrWMEdgeColor" AttachID="YYVYNJFYF" Name="VSP::EdgeColor" Type="4" EventGroup="0" Desc="RGB Color for watermark box" Protection="1">
+              <Vec3dData>0.000000000000000000e+00, 0.000000000000000000e+00, 0.000000000000000000e+00, </Vec3dData>
+            </Attribute>
+            <Attribute ID="_AttrWMFillAlpha" AttachID="YYVYNJFYF" Name="VSP::FillAlpha" Type="2" EventGroup="0" DblData="1.000000000000000000e+00" Desc="Alpha for watermark fill" Protection="1"/>
+            <Attribute ID="_AttrWMFillColor" AttachID="YYVYNJFYF" Name="VSP::FillColor" Type="4" EventGroup="0" Desc="RGB Color for watermark fill" Protection="1">
+              <Vec3dData>1.000000000000000021e-02, 5.000000000000000000e-01, 3.200000000000000067e-01, </Vec3dData>
+            </Attribute>
+            <Attribute ID="_AttrWMShow" AttachID="YYVYNJFYF" Name="VSP::ShowWatermark" Type="0" EventGroup="0" BoolData="0" Desc="Toggle watermark display state" Protection="1"/>
+            <Attribute ID="_AttrWMText" AttachID="YYVYNJFYF" Name="VSP::Text" Type="3" EventGroup="0" StrData="Watermark" Desc="Watermark text" Protection="1"/>
+            <Attribute ID="_AttrWMTextAlpha" AttachID="YYVYNJFYF" Name="VSP::TextAlpha" Type="2" EventGroup="0" DblData="1.000000000000000000e+00" Desc="Alpha for watermark text" Protection="1"/>
+            <Attribute ID="_AttrWMTextColor" AttachID="YYVYNJFYF" Name="VSP::TextColor" Type="4" EventGroup="0" Desc="RGB color for watermark text" Protection="1">
+              <Vec3dData>1.000000000000000000e+00, 1.000000000000000000e+00, 1.000000000000000000e+00, </Vec3dData>
+            </Attribute>
+            <Attribute ID="_AttrWMTextScale" AttachID="YYVYNJFYF" Name="VSP::TextScale" Type="2" EventGroup="0" DblData="2.000000000000000000e+00" Desc="Scale factor for watermark text" Protection="1"/>
+          </AttributeCollection>
+        </Attribute>
+      </AttributeCollection>
+      <AdjustView>
+        <CORX Value="0.000000000000000000e+00" ID="WNLRVYVGYSR"/>
+        <CORY Value="0.000000000000000000e+00" ID="UFHEBUAEKVY"/>
+        <CORZ Value="0.000000000000000000e+00" ID="YBXQQHMHZMO"/>
+        <PanX Value="0.000000000000000000e+00" ID="FIZEKCJBWFP"/>
+        <PanY Value="0.000000000000000000e+00" ID="EFZHBMJPEVB"/>
+        <RotationX Value="0.000000000000000000e+00" ID="OWIKTHQYPYE"/>
+        <RotationY Value="0.000000000000000000e+00" ID="AOVCDPSTEHU"/>
+        <RotationZ Value="0.000000000000000000e+00" ID="SFLVCFUXNDB"/>
+        <ViewportX Value="-1.000000000000000000e+00" ID="HCYSALTWOPV"/>
+        <ViewportY Value="-1.000000000000000000e+00" ID="YOYAFBKWNEI"/>
+        <Zoom Value="1.799999999999999864e-02" ID="YKVBXVKVVXG"/>
+      </AdjustView>
+      <AdvLinkSettings>
+        <AdvLinkDefNameAlias Value="0.000000000000000000e+00" ID="GMDFMAEYNGI"/>
+        <AdvLinkDefNameContainer Value="1.000000000000000000e+00" ID="WQRBAHSATDH"/>
+        <AdvLinkDefNameGroup Value="0.000000000000000000e+00" ID="FIHHCTQYZBQ"/>
+        <AdvLinkGenDefName Value="0.000000000000000000e+00" ID="BDMMNANSBFJ"/>
+      </AdvLinkSettings>
+      <AirfoilExport>
+        <AFAppendGeomIDFlag Value="1.000000000000000000e+00" ID="NMDJRQEAZTG"/>
+        <AFExportType Value="1.000000000000000000e+00" ID="IYRECKLISQA"/>
+        <AFWTessFactor Value="1.000000000000000000e+00" ID="IEGZYZNGTJG"/>
+      </AirfoilExport>
+      <AttributeExplorerGUI>
+        <AttrBool Value="0.000000000000000000e+00" ID="GODIJXOMQEU"/>
+        <CaseSens Value="0.000000000000000000e+00" ID="XLISHJSGGGA"/>
+      </AttributeExplorerGUI>
+      <Axis>
+        <AxisLength Value="1.000000000000000000e+00" ID="RXBYQPVLUTK"/>
+      </Axis>
+      <BBox>
+        <ScaleIndependentX_Len Value="2.396760101719673131e+00" ID="DKLWDFDCGVP"/>
+        <ScaleIndependentX_Min Value="8.006942236717767532e-04" ID="ZGQFXJJZXTU"/>
+        <ScaleIndependentY_Len Value="2.199975581313878337e+01" ID="ZIEPXYKBDTP"/>
+        <ScaleIndependentY_Min Value="-1.099987790656939168e+01" ID="XZJBYNOWKKI"/>
+        <ScaleIndependentZ_Len Value="4.543725381046582190e-01" ID="LPMDLTFZZIS"/>
+        <ScaleIndependentZ_Min Value="-1.779173148870636378e-01" ID="YIUDABWZTLF"/>
+        <X_Len Value="2.396760101719673131e+00" ID="NFYVANMFIFF"/>
+        <X_Min Value="8.006942236717767532e-04" ID="ZWVUZBZBJUA"/>
+        <Y_Len Value="2.199975581313878337e+01" ID="GEMQPYZLOOO"/>
+        <Y_Min Value="-1.099987790656939168e+01" ID="DMMLGQPELEV"/>
+        <Z_Len Value="4.543725381046582190e-01" ID="KSMLGXHFIPU"/>
+        <Z_Min Value="-1.779173148870636378e-01" ID="HYUYDBKGRMR"/>
+      </BBox>
+      <Background>
+        <HeightScale Value="1.000000000000000000e+00" ID="JBGZTIFBBYT"/>
+        <WidthScale Value="1.000000000000000000e+00" ID="IYFAVNQKCNC"/>
+        <XOffset Value="0.000000000000000000e+00" ID="BQIMHMGVFPF"/>
+        <YOffset Value="0.000000000000000000e+00" ID="SDSQOLYYYXY"/>
+      </Background>
+      <CompGeom>
+        <UseModeCompGeomFlag Value="0.000000000000000000e+00" ID="VSGNMDUTOOK"/>
+      </CompGeom>
+      <DXFSettings>
+        <BottomLeftRotation Value="0.000000000000000000e+00" ID="BWTBGHSVHVB"/>
+        <BottomLeftView Value="4.000000000000000000e+00" ID="KNLRIROMYOK"/>
+        <BottomRightRotation Value="0.000000000000000000e+00" ID="ZXFMAJTYBBJ"/>
+        <BottomRightView Value="0.000000000000000000e+00" ID="CETLITDFOBF"/>
+        <DXFAllXSecFlag Value="0.000000000000000000e+00" ID="FERUXCIPLBX"/>
+        <DXFColorFlag Value="0.000000000000000000e+00" ID="EPIRIQZIICD"/>
+        <DXFProjectionFlag Value="0.000000000000000000e+00" ID="YZCORPZKGCU"/>
+        <DXFTessFactor Value="2.000000000000000000e+00" ID="KMOBAYGZSQA"/>
+        <DimFlag Value="0.000000000000000000e+00" ID="UCQIOMEFFBB"/>
+        <LenUnit Value="4.000000000000000000e+00" ID="YPIYJHYKGRD"/>
+        <TopLeftRotation Value="1.000000000000000000e+00" ID="TXVQWQPEVSY"/>
+        <TopLeftView Value="2.000000000000000000e+00" ID="JAWBQKFUDLS"/>
+        <TopRightRotation Value="0.000000000000000000e+00" ID="CADNYKYDQUT"/>
+        <TopRightView Value="6.000000000000000000e+00" ID="TKFHFKEDLVK"/>
+        <ViewType Value="3.000000000000000000e+00" ID="PONLKMMEJHF"/>
+      </DXFSettings>
+      <DegenGeom>
+        <DegenGeomMeshType Value="0.000000000000000000e+00" ID="CODMSAUTXBU"/>
+        <UseModeDegenGeomFlag Value="0.000000000000000000e+00" ID="CMRSLGYAGUT"/>
+      </DegenGeom>
+      <Design>
+        <WorkingDVMax Value="0.000000000000000000e+00" ID="FGFBQDFDCXB"/>
+        <WorkingDVMin Value="0.000000000000000000e+00" ID="BOUOTYLPMPF"/>
+        <Working_XDDM_Type Value="0.000000000000000000e+00" ID="HXNYTOAZHYM"/>
+      </Design>
+      <ExportFlag>
+        <CompGeom_CSV_Export Value="1.000000000000000000e+00" ID="ETKJCOWVHDF"/>
+        <CompGeom_TXT_Export Value="1.000000000000000000e+00" ID="QHIMXOYHDFQ"/>
+        <DegenGeom_CSV_Export Value="1.000000000000000000e+00" ID="CRBBCYPCASV"/>
+        <DegenGeom_M_Export Value="1.000000000000000000e+00" ID="WBTHDPCCFJQ"/>
+        <UseModeExportFlag Value="0.000000000000000000e+00" ID="TYVSHGTMQEW"/>
+      </ExportFlag>
+      <FeaStructure>
+        <StructModelUnit Value="6.000000000000000000e+00" ID="XJNHJZIKWXQ"/>
+        <StructUnit Value="3.000000000000000000e+00" ID="MYEGSEDGMWZ"/>
+      </FeaStructure>
+      <FitModel>
+        <Select_Box_Flag Value="0.000000000000000000e+00" ID="RGSLNAHECPX"/>
+        <Select_One_Flag Value="0.000000000000000000e+00" ID="RJRMCQQLKET"/>
+        <SurfIndx Value="0.000000000000000000e+00" ID="BQOYFNHSAIM"/>
+        <U_TargetPt Value="0.000000000000000000e+00" ID="MZLPDNFHHZJ"/>
+        <U_Type Value="1.000000000000000000e+00" ID="YNWHITXKDID"/>
+        <W_TargetPt Value="0.000000000000000000e+00" ID="YGFUKPDOSZW"/>
+        <W_Type Value="1.000000000000000000e+00" ID="LOFJAMLJFPF"/>
+      </FitModel>
+      <IGESSettings>
+        <ExportPropMainSurf Value="0.000000000000000000e+00" ID="CSTGTDLGOWJ"/>
+        <LabelAirfoilPart Value="1.000000000000000000e+00" ID="BSNAIOAWERU"/>
+        <LabelDelim Value="0.000000000000000000e+00" ID="ADQSPYYZXCG"/>
+        <LabelID Value="1.000000000000000000e+00" ID="MKSBQUNTJLM"/>
+        <LabelName Value="1.000000000000000000e+00" ID="UOWAWJVCRMS"/>
+        <LabelSplitNo Value="1.000000000000000000e+00" ID="AZLIPJLGTGA"/>
+        <LabelSurfNo Value="1.000000000000000000e+00" ID="LZTMHRVSHVZ"/>
+        <LenUnit Value="4.000000000000000000e+00" ID="AVSYMYHVHBC"/>
+        <MergeLETE Value="0.000000000000000000e+00" ID="PTVTWQEIGOZ"/>
+        <SplitSubSurfs Value="0.000000000000000000e+00" ID="OKTWFGCZLNZ"/>
+        <SplitSurfs Value="1.000000000000000000e+00" ID="PVPLDWXTKMP"/>
+        <StructureExportIndex Value="0.000000000000000000e+00" ID="PAMGDBEKJYI"/>
+        <StructureLabelAirfoilPart Value="1.000000000000000000e+00" ID="XPBAWBQBUJH"/>
+        <StructureLabelDelim Value="0.000000000000000000e+00" ID="YVFDXTERGIY"/>
+        <StructureLabelID Value="1.000000000000000000e+00" ID="JBQBITIKQGR"/>
+        <StructureLabelName Value="1.000000000000000000e+00" ID="VUGOUPDJDPQ"/>
+        <StructureLabelSplitNo Value="1.000000000000000000e+00" ID="NKKTPXBHKTZ"/>
+        <StructureLabelSurfNo Value="1.000000000000000000e+00" ID="XERTZTDAHUA"/>
+        <StructureSplitSurfs Value="1.000000000000000000e+00" ID="EEDVEUWYPIO"/>
+        <StructureToCubic Value="0.000000000000000000e+00" ID="ICJSOPMICGH"/>
+        <StructureToCubicTol Value="9.999999999999999547e-07" ID="RTIYBTNTAXO"/>
+        <ToCubic Value="0.000000000000000000e+00" ID="EROSZHDHYPC"/>
+        <ToCubicTol Value="9.999999999999999547e-07" ID="BEWQSCXZYSH"/>
+        <TrimTE Value="0.000000000000000000e+00" ID="FLZWOYNYDTM"/>
+      </IGESSettings>
+      <MassProperties>
+        <DrawCgFlag Value="1.000000000000000000e+00" ID="XHGFRZDJFVL"/>
+        <MassSliceDir Value="0.000000000000000000e+00" ID="PMIFSUIBXWK"/>
+        <NumMassSlices Value="2.000000000000000000e+01" ID="HSTVIJODBZH"/>
+        <UseModeMassFlag Value="0.000000000000000000e+00" ID="WDWSHNSGQRK"/>
+      </MassProperties>
+      <Measure>
+        <LenUnit Value="6.000000000000000000e+00" ID="GIIZFYXJVMW"/>
+      </Measure>
+      <ModelNotesGUI>
+        <ShowNotes Value="0.000000000000000000e+00" ID="JGJQXHWUYRL"/>
+      </ModelNotesGUI>
+      <PSlice>
+        <AutoBoundsFlag Value="1.000000000000000000e+00" ID="SFMNHYPUDLL"/>
+        <MeasureDuctFlag Value="0.000000000000000000e+00" ID="AMDDQOYNEGV"/>
+        <NumPlanerSlices Value="1.000000000000000000e+01" ID="CQETXJYIFQR"/>
+        <PlanarAxisType Value="0.000000000000000000e+00" ID="UQYODZBYNYU"/>
+        <PlanarEndLocation Value="1.000000000000000000e+01" ID="DIUUWZWKVVH"/>
+        <PlanarStartLocation Value="0.000000000000000000e+00" ID="QFBKQLRABJF"/>
+        <UseModePlanarSliceFlag Value="0.000000000000000000e+00" ID="YLASPTQSKRK"/>
+      </PSlice>
+      <Projection>
+        <BoundaryHullFlag Value="0.000000000000000000e+00" ID="CFNHEUONSZT"/>
+        <BoundaryType Value="0.000000000000000000e+00" ID="SLZZGRKWEZC"/>
+        <DirectionType Value="0.000000000000000000e+00" ID="ENFDZWUGJCG"/>
+        <DiskSegmentBreakdownFlag Value="0.000000000000000000e+00" ID="WZEZWLENOHV"/>
+        <TargetHullFlag Value="0.000000000000000000e+00" ID="XPNCBCRFPJQ"/>
+        <TargetType Value="0.000000000000000000e+00" ID="VLRUSWUVLTS"/>
+        <XComp Value="0.000000000000000000e+00" ID="VHZKLADWLMF"/>
+        <YComp Value="0.000000000000000000e+00" ID="LRDTWCZXVCW"/>
+        <ZComp Value="0.000000000000000000e+00" ID="UCAVFEEFGZF"/>
+      </Projection>
+      <STEPSettings>
+        <ExportPropMainSurf Value="0.000000000000000000e+00" ID="UJVPQAQEZYN"/>
+        <LabelAirfoilPart Value="1.000000000000000000e+00" ID="FCRISUDMFPV"/>
+        <LabelDelim Value="0.000000000000000000e+00" ID="WPJTQHCOZTV"/>
+        <LabelID Value="1.000000000000000000e+00" ID="BMTJELSTDLM"/>
+        <LabelName Value="1.000000000000000000e+00" ID="HWVUHMRHGIY"/>
+        <LabelSplitNo Value="1.000000000000000000e+00" ID="QBYRSYTJHVV"/>
+        <LabelSurfNo Value="1.000000000000000000e+00" ID="GMXMSRFFRCE"/>
+        <LenUnit Value="4.000000000000000000e+00" ID="PMSKNWCMGAM"/>
+        <MergeLETE Value="0.000000000000000000e+00" ID="AUHDLAKFGTR"/>
+        <MergePoints Value="0.000000000000000000e+00" ID="SGRJCRMZJBR"/>
+        <SplitSubSurfs Value="0.000000000000000000e+00" ID="VTCKLWOTOYV"/>
+        <SplitSurfs Value="1.000000000000000000e+00" ID="MAHPNQAVSNE"/>
+        <StructureExportIndex Value="0.000000000000000000e+00" ID="KVMJGFVFEEL"/>
+        <StructureLabelAirfoilPart Value="1.000000000000000000e+00" ID="BHHLLOYBTHC"/>
+        <StructureLabelDelim Value="0.000000000000000000e+00" ID="AWPDESBBOTD"/>
+        <StructureLabelID Value="1.000000000000000000e+00" ID="PLXLSDBSIUM"/>
+        <StructureLabelName Value="1.000000000000000000e+00" ID="ADMKOZVJZTH"/>
+        <StructureLabelSplitNo Value="1.000000000000000000e+00" ID="THICRXQZOAT"/>
+        <StructureLabelSurfNo Value="1.000000000000000000e+00" ID="LOVNFNIPVZO"/>
+        <StructureMergePoints Value="0.000000000000000000e+00" ID="VHZBRMJFZHD"/>
+        <StructureSplitSurfs Value="1.000000000000000000e+00" ID="ASWAZFDJYTI"/>
+        <StructureToCubic Value="0.000000000000000000e+00" ID="HNNMWBVNKRK"/>
+        <StructureToCubicTol Value="9.999999999999999547e-07" ID="YGTTFTMOBDW"/>
+        <StructureTolerance Value="9.999999999999999547e-07" ID="AHZHIAESEUL"/>
+        <ToCubic Value="0.000000000000000000e+00" ID="HUATVWUHUYP"/>
+        <ToCubicTol Value="9.999999999999999547e-07" ID="TBXPOBRYERF"/>
+        <Tolerance Value="9.999999999999999547e-07" ID="PWISOANTNXD"/>
+        <TrimTE Value="0.000000000000000000e+00" ID="UZKOEYZFDRU"/>
+      </STEPSettings>
+      <STLSettings>
+        <ExportPropMainSurf Value="0.000000000000000000e+00" ID="ERVNPZOZVSW"/>
+        <MultiSolid Value="0.000000000000000000e+00" ID="ADTHFSSHHZC"/>
+      </STLSettings>
+      <SVGSettings>
+        <BottomLeftRotation Value="0.000000000000000000e+00" ID="XUNLTYMEERY"/>
+        <BottomLeftView Value="4.000000000000000000e+00" ID="GTIZZFAZXPP"/>
+        <BottomRightRotation Value="0.000000000000000000e+00" ID="MQWUJMWLKWW"/>
+        <BottomRightView Value="0.000000000000000000e+00" ID="FTSEYSOZIYE"/>
+        <LenUnit Value="4.000000000000000000e+00" ID="UMKYNDJQCWR"/>
+        <SVGAllXSecFlag Value="0.000000000000000000e+00" ID="ZGJMELNFTQJ"/>
+        <SVGProjectionFlag Value="0.000000000000000000e+00" ID="BEHVTJUXSZM"/>
+        <SVGSet Value="0.000000000000000000e+00" ID="XZTFDUKRVIX"/>
+        <SVGTessFactor Value="2.000000000000000000e+00" ID="VPFZSKCBFCI"/>
+        <Scale Value="0.000000000000000000e+00" ID="CJMNAVJQIEG"/>
+        <TopLeftRotation Value="1.000000000000000000e+00" ID="LYFURBBQHRC"/>
+        <TopLeftView Value="2.000000000000000000e+00" ID="HXLUGEBCPXC"/>
+        <TopRightRotation Value="0.000000000000000000e+00" ID="ACAISEVNECH"/>
+        <TopRightView Value="6.000000000000000000e+00" ID="ZULCBITNFWU"/>
+        <ViewType Value="3.000000000000000000e+00" ID="BTSFUJFNSHX"/>
+      </SVGSettings>
+      <Screenshot>
+        <AutoCropFlag Value="0.000000000000000000e+00" ID="ZTXPFHATWYR"/>
+        <Height Value="1.314000000000000000e+03" ID="NTKJEUAMHXN"/>
+        <Ratio Value="1.000000000000000000e+00" ID="AIDLRHVPQUB"/>
+        <TransparentBGFlag Value="1.000000000000000000e+00" ID="MBYCIWYHNXO"/>
+        <Width Value="2.560000000000000000e+03" ID="AYYDQDWMRPU"/>
+      </Screenshot>
+      <SetEditor>
+        <CopySetsWithGeomsFlag Value="1.000000000000000000e+00" ID="FVFIMPSHPMR"/>
+      </SetEditor>
+      <Sets>
+        <NumUserSets Value="2.000000000000000000e+01" ID="HZCOYKUGHUU"/>
+      </Sets>
+      <Text>
+        <TextSize Value="2.000000000000000000e+00" ID="HIUXVSQIOOL"/>
+      </Text>
+      <UserParm>
+        <Max Value="1.000000000000000000e+05" ID="EMSIMZABLWS"/>
+        <Min Value="-1.000000000000000000e+05" ID="HNLHGUZOOUR"/>
+        <Val Value="0.000000000000000000e+00" ID="YPIOELUJCHW"/>
+      </UserParm>
+      <VectorScreenshot>
+        <AutoCropFlag Value="0.000000000000000000e+00" ID="WLXQOJNVMYS"/>
+        <FileType Value="0.000000000000000000e+00" ID="NWLDEVHGABC"/>
+        <PageHeight Value="3.000000000000000000e+00" ID="FSJBKHZSVWH"/>
+        <PageUnits Value="3.000000000000000000e+00" ID="FYMIGCAJCCZ"/>
+        <PageWidth Value="4.000000000000000000e+00" ID="EQVMJPIKCSC"/>
+        <ScaleToPageFlag Value="0.000000000000000000e+00" ID="ZLXEMADOKCR"/>
+      </VectorScreenshot>
+    </ParmContainer>
+    <Lights>
+      <Num_of_Lights>8</Num_of_Lights>
+      <Light0>
+        <ParmContainer>
+          <ID>ZTNLPHJKYC</ID>
+          <Name>Light</Name>
+          <Light_Parm>
+            <ActiveFlag Value="1.000000000000000000e+00" ID="KJFGRPFQTRS"/>
+            <Ambient Value="5.000000000000000000e-01" ID="FJTCWIRQLIL"/>
+            <Diffuse Value="3.499999999999999778e-01" ID="URMLTHVYRED"/>
+            <Specular Value="1.000000000000000000e+00" ID="ZUWZISCRASW"/>
+            <X Value="1.000000000000000000e+01" ID="QEADBTAWGQF"/>
+            <Y Value="-5.000000000000000000e+01" ID="NMKNGTRTQQY"/>
+            <Z Value="2.000000000000000000e+01" ID="HGQGFFQKTHQ"/>
+          </Light_Parm>
+        </ParmContainer>
+      </Light0>
+      <Light1>
+        <ParmContainer>
+          <ID>PNLCRAFAPU</ID>
+          <Name>Light</Name>
+          <Light_Parm>
+            <ActiveFlag Value="1.000000000000000000e+00" ID="ZEPUGLUEBES"/>
+            <Ambient Value="5.000000000000000000e-01" ID="EHKIOEOBAWW"/>
+            <Diffuse Value="5.000000000000000000e-01" ID="MSQNAWIKRZA"/>
+            <Specular Value="1.000000000000000000e+00" ID="KWYNQEYRJAS"/>
+            <X Value="1.000000000000000000e+01" ID="XTRRTCAJLBM"/>
+            <Y Value="1.500000000000000000e+01" ID="NGFAIDXULAG"/>
+            <Z Value="3.000000000000000000e+01" ID="HOMXMTZIWLR"/>
+          </Light_Parm>
+        </ParmContainer>
+      </Light1>
+      <Light2>
+        <ParmContainer>
+          <ID>LPFOMGRZWR</ID>
+          <Name>Light</Name>
+          <Light_Parm>
+            <ActiveFlag Value="1.000000000000000000e+00" ID="FREYGBHSPYB"/>
+            <Ambient Value="0.000000000000000000e+00" ID="QAYFSGYQDXE"/>
+            <Diffuse Value="5.000000000000000000e-01" ID="SDSCRRPWBSQ"/>
+            <Specular Value="5.000000000000000000e-01" ID="HIDDWMQADCW"/>
+            <X Value="-5.000000000000000000e+01" ID="WDOMELKUKDD"/>
+            <Y Value="3.000000000000000000e+01" ID="JUJOULGIOAY"/>
+            <Z Value="1.000000000000000000e+01" ID="UWGJLJSTIKA"/>
+          </Light_Parm>
+        </ParmContainer>
+      </Light2>
+      <Light3>
+        <ParmContainer>
+          <ID>JIXZTUJJXA</ID>
+          <Name>Light</Name>
+          <Light_Parm>
+            <ActiveFlag Value="0.000000000000000000e+00" ID="CWACOPBUBEP"/>
+            <Ambient Value="0.000000000000000000e+00" ID="WAULJZMHNNL"/>
+            <Diffuse Value="0.000000000000000000e+00" ID="KQGAQXAFXOP"/>
+            <Specular Value="0.000000000000000000e+00" ID="VGCFNYFXOXI"/>
+            <X Value="0.000000000000000000e+00" ID="DGWJXDRGDSB"/>
+            <Y Value="0.000000000000000000e+00" ID="WWFUBAEZESH"/>
+            <Z Value="0.000000000000000000e+00" ID="UWFZOHYAVZM"/>
+          </Light_Parm>
+        </ParmContainer>
+      </Light3>
+      <Light4>
+        <ParmContainer>
+          <ID>IMZYSCFHSE</ID>
+          <Name>Light</Name>
+          <Light_Parm>
+            <ActiveFlag Value="0.000000000000000000e+00" ID="CLZYUVBASLN"/>
+            <Ambient Value="0.000000000000000000e+00" ID="YBQQCNXCLXI"/>
+            <Diffuse Value="0.000000000000000000e+00" ID="IGNVWKGNFOL"/>
+            <Specular Value="0.000000000000000000e+00" ID="CAOPBEGUWVQ"/>
+            <X Value="0.000000000000000000e+00" ID="KSAEQBKZUDZ"/>
+            <Y Value="0.000000000000000000e+00" ID="DLMUGPOLSDS"/>
+            <Z Value="0.000000000000000000e+00" ID="UXTYSQLFEVQ"/>
+          </Light_Parm>
+        </ParmContainer>
+      </Light4>
+      <Light5>
+        <ParmContainer>
+          <ID>LLCXHZWBMA</ID>
+          <Name>Light</Name>
+          <Light_Parm>
+            <ActiveFlag Value="0.000000000000000000e+00" ID="KZHSKZWLVNK"/>
+            <Ambient Value="0.000000000000000000e+00" ID="AKKNWZOGWCR"/>
+            <Diffuse Value="0.000000000000000000e+00" ID="UGMKRUTNWHM"/>
+            <Specular Value="0.000000000000000000e+00" ID="DCFPADPLOXT"/>
+            <X Value="0.000000000000000000e+00" ID="IVSLBFHBWOU"/>
+            <Y Value="0.000000000000000000e+00" ID="FRSWJYVPYWL"/>
+            <Z Value="0.000000000000000000e+00" ID="JUUVZOSYWRO"/>
+          </Light_Parm>
+        </ParmContainer>
+      </Light5>
+      <Light6>
+        <ParmContainer>
+          <ID>CQRCHUHZYI</ID>
+          <Name>Light</Name>
+          <Light_Parm>
+            <ActiveFlag Value="0.000000000000000000e+00" ID="CWMGCYWPPBD"/>
+            <Ambient Value="0.000000000000000000e+00" ID="OWOCBBNSLAK"/>
+            <Diffuse Value="0.000000000000000000e+00" ID="JSBZCCXDGFK"/>
+            <Specular Value="0.000000000000000000e+00" ID="JHGVXYSXXWO"/>
+            <X Value="0.000000000000000000e+00" ID="CGOBWKESFSQ"/>
+            <Y Value="0.000000000000000000e+00" ID="YMMXVZVWEEH"/>
+            <Z Value="0.000000000000000000e+00" ID="RYVMJVYCMUY"/>
+          </Light_Parm>
+        </ParmContainer>
+      </Light6>
+      <Light7>
+        <ParmContainer>
+          <ID>UVJOCIBPJG</ID>
+          <Name>Light</Name>
+          <Light_Parm>
+            <ActiveFlag Value="0.000000000000000000e+00" ID="PTSCJYNUJTJ"/>
+            <Ambient Value="0.000000000000000000e+00" ID="PBHZJCKPOOL"/>
+            <Diffuse Value="0.000000000000000000e+00" ID="BYXUFDEWNSG"/>
+            <Specular Value="0.000000000000000000e+00" ID="NCUYECEPJMW"/>
+            <X Value="0.000000000000000000e+00" ID="QWOOQQBSPJO"/>
+            <Y Value="0.000000000000000000e+00" ID="BRVSIRCVEWK"/>
+            <Z Value="0.000000000000000000e+00" ID="JZJAENHEPWX"/>
+          </Light_Parm>
+        </ParmContainer>
+      </Light7>
+    </Lights>
+    <Measure>
+      <Num_of_Protractors>0</Num_of_Protractors>
+      <Num_of_Rulers>0</Num_of_Rulers>
+      <Num_of_Probes>0</Num_of_Probes>
+      <Num_of_RSTprobes>0</Num_of_RSTprobes>
+    </Measure>
+    <Geom>
+      <ParmContainer>
+        <ID>MRZZNOFWWD</ID>
+        <Name>WingGeom</Name>
+        <Attach>
+          <Eta_Attach_Location Value="0.000000000000000000e+00" ID="MRGFYOEMDDF"/>
+          <L_01 Value="1.000000000000000000e+00" ID="NWINTPLSGQS"/>
+          <L_Attach_Location Value="0.000000000000000000e+00" ID="ILFKYOJUNKN"/>
+          <L_Attach_Location0Len Value="0.000000000000000000e+00" ID="GSTOEXFXIJI"/>
+          <M_Attach_Location Value="5.000000000000000000e-01" ID="KIDDPMZQYHW"/>
+          <N_Attach_Location Value="5.000000000000000000e-01" ID="YCMZPINFXBK"/>
+          <R_01 Value="1.000000000000000000e+00" ID="LAVSUREAMIC"/>
+          <R_Attach_Location Value="0.000000000000000000e+00" ID="OBOZJOJWIWC"/>
+          <R_Attach_Location0N Value="0.000000000000000000e+00" ID="UGUBEOTNXQF"/>
+          <Rots_Attach_Flag Value="0.000000000000000000e+00" ID="VYMTLTLGXCM"/>
+          <S_Attach_Location Value="5.000000000000000000e-01" ID="ZCMKEAIALXW"/>
+          <T_Attach_Location Value="5.000000000000000000e-01" ID="VDRNWCHAWDF"/>
+          <Trans_Attach_Flag Value="0.000000000000000000e+00" ID="CSQSMEJFNAZ"/>
+          <U_01 Value="1.000000000000000000e+00" ID="ISBWLBRSROT"/>
+          <U_Attach_Location Value="0.000000000000000000e+00" ID="BCOIRLJFMCH"/>
+          <U_Attach_Location0N Value="0.000000000000000000e+00" ID="YHFLERFOCVQ"/>
+          <V_Attach_Location Value="0.000000000000000000e+00" ID="VRYBTFNEERZ"/>
+        </Attach>
+        <BBox>
+          <X_Len Value="2.396760101719673131e+00" ID="PIBWZKNTTKX"/>
+          <X_Min Value="8.006942236717767532e-04" ID="SKQOSYCHKRQ"/>
+          <Y_Len Value="2.199975581313878337e+01" ID="KEDSVLRFJCL"/>
+          <Y_Min Value="-1.099987790656939168e+01" ID="ITNDIJRTPHT"/>
+          <Z_Len Value="4.543725381046582190e-01" ID="PTTPIMJSKFN"/>
+          <Z_Min Value="-1.779173148870636378e-01" ID="IVFSAZATZGT"/>
+        </BBox>
+        <Blending>
+          <ShowBlendingFlag Value="0.000000000000000000e+00" ID="GBIIVVMLXMN"/>
+        </Blending>
+        <EndCap>
+          <CapUMaxHaackC Value="0.000000000000000000e+00" ID="XNTBLSUPBLB"/>
+          <CapUMaxLength Value="1.000000000000000000e+00" ID="XRIBQULZUWW"/>
+          <CapUMaxLengthDim Value="1.000000000000000000e+00" ID="QWGLNMVFZDE"/>
+          <CapUMaxOffset Value="0.000000000000000000e+00" ID="KSWCWRBOFPF"/>
+          <CapUMaxOffsetDim Value="0.000000000000000000e+00" ID="YHXGUPNLHSY"/>
+          <CapUMaxOgiveAngle Value="0.000000000000000000e+00" ID="WUWIOVUUQFQ"/>
+          <CapUMaxOption Value="1.000000000000000000e+00" ID="PWBOZFXEELA"/>
+          <CapUMaxPowerExp Value="5.000000000000000000e-01" ID="OFCGAJHUTVV"/>
+          <CapUMaxRadius Value="2.500000000000000000e-01" ID="DAMNRVHAZWS"/>
+          <CapUMaxRadiusDim Value="2.500000000000000000e-01" ID="ETCZQSTLQNG"/>
+          <CapUMaxRelFlag Value="1.000000000000000000e+00" ID="KNFDJLKLXZF"/>
+          <CapUMaxScaledFlag Value="0.000000000000000000e+00" ID="YXFROXWOUEJ"/>
+          <CapUMaxShearFlag Value="0.000000000000000000e+00" ID="MGPPDJQXVLJ"/>
+          <CapUMaxStrength Value="5.000000000000000000e-01" ID="ATIFTSYUWTL"/>
+          <CapUMaxSweepFlag Value="0.000000000000000000e+00" ID="AOWGHYTIUDA"/>
+          <CapUMaxTruncFlag Value="0.000000000000000000e+00" ID="JZIAROAZVAP"/>
+          <CapUMinHaackC Value="0.000000000000000000e+00" ID="PZBAAOHHZNI"/>
+          <CapUMinLength Value="1.000000000000000000e+00" ID="UXKLSQXQMLU"/>
+          <CapUMinLengthDim Value="1.000000000000000000e+00" ID="QKTDMYFWKHF"/>
+          <CapUMinOffset Value="0.000000000000000000e+00" ID="MMKSVLUQKKX"/>
+          <CapUMinOffsetDim Value="0.000000000000000000e+00" ID="JNHWBYXXWUV"/>
+          <CapUMinOgiveAngle Value="0.000000000000000000e+00" ID="KUPTYINMVSB"/>
+          <CapUMinOption Value="1.000000000000000000e+00" ID="QHUMVQNRNQC"/>
+          <CapUMinPowerExp Value="5.000000000000000000e-01" ID="YEFCYDWHBQX"/>
+          <CapUMinRadius Value="2.500000000000000000e-01" ID="PJMJLOAPTSR"/>
+          <CapUMinRadiusDim Value="2.500000000000000000e-01" ID="BYRMOPIWFRS"/>
+          <CapUMinRelFlag Value="1.000000000000000000e+00" ID="SDPJNBVWQCE"/>
+          <CapUMinScaledFlag Value="0.000000000000000000e+00" ID="OVTEOXQEGFY"/>
+          <CapUMinShearFlag Value="0.000000000000000000e+00" ID="SLHOIUFBHUS"/>
+          <CapUMinStrength Value="5.000000000000000000e-01" ID="OEAKWYQLFVT"/>
+          <CapUMinSweepFlag Value="0.000000000000000000e+00" ID="ZGJABPFSLZG"/>
+          <CapUMinTess Value="3.000000000000000000e+00" ID="BBYYVASFQRD"/>
+          <CapUMinTruncFlag Value="0.000000000000000000e+00" ID="KEMKGGDWHJN"/>
+        </EndCap>
+        <Index>
+          <ActiveAirfoil Value="1.000000000000000000e+00" ID="ADJOSGCBQUD"/>
+          <ActiveXSec Value="0.000000000000000000e+00" ID="GMLZMDZIOWG"/>
+        </Index>
+        <Mass_Props>
+          <CGx Value="0.000000000000000000e+00" ID="IMROZXTAMCB"/>
+          <CGy Value="0.000000000000000000e+00" ID="PNUMOGVBEQO"/>
+          <CGz Value="0.000000000000000000e+00" ID="AXRUMLAKULQ"/>
+          <Density Value="1.000000000000000000e+00" ID="NEZWFODOUMS"/>
+          <Ixx Value="0.000000000000000000e+00" ID="KEGTDXCCKJU"/>
+          <Ixy Value="0.000000000000000000e+00" ID="SDCIQHEEWLH"/>
+          <Ixz Value="0.000000000000000000e+00" ID="MQDKYRENZRA"/>
+          <Iyy Value="0.000000000000000000e+00" ID="LCIMOAKDGTM"/>
+          <Iyz Value="0.000000000000000000e+00" ID="ZTRUXOGZHQY"/>
+          <Izz Value="0.000000000000000000e+00" ID="JZVQKXNVUHS"/>
+          <Mass_Area Value="1.000000000000000000e+00" ID="BDTPOIHFVZO"/>
+          <Mass_Prior Value="0.000000000000000000e+00" ID="SBWMIGSLUWZ"/>
+          <PointMass Value="0.000000000000000000e+00" ID="YGCZUOOHPIS"/>
+          <Shell_Flag Value="0.000000000000000000e+00" ID="JBOLXODCJGT"/>
+        </Mass_Props>
+        <Negative_Volume_Props>
+          <Negative_Volume_Flag Value="0.000000000000000000e+00" ID="PMGXCQTJOUX"/>
+        </Negative_Volume_Props>
+        <ParasiteDragProps>
+          <ExpandedList Value="0.000000000000000000e+00" ID="DHKXDLUKGXC"/>
+          <FFBodyEqnType Value="3.000000000000000000e+00" ID="WJJBUTWDJXT"/>
+          <FFUser Value="1.000000000000000000e+00" ID="LYQRMZRLHXM"/>
+          <FFWingEqnType Value="3.000000000000000000e+00" ID="SLHMZYLYIII"/>
+          <IncorporatedGen Value="0.000000000000000000e+00" ID="HKXHICTSXZF"/>
+          <PercLam Value="0.000000000000000000e+00" ID="FBVJGKKEWZS"/>
+          <Q Value="1.000000000000000000e+00" ID="ABTCFIURHHR"/>
+          <Roughness Value="0.000000000000000000e+00" ID="YXTEKMHDHRW"/>
+          <TawTwRatio Value="1.000000000000000000e+00" ID="HFJFRUEFMEV"/>
+          <TeTwRatio Value="1.000000000000000000e+00" ID="PTFVKDORBGI"/>
+        </ParasiteDragProps>
+        <Shape>
+          <Tess_U Value="1.600000000000000000e+01" ID="LRNZCWFBCZW"/>
+          <Tess_W Value="8.100000000000000000e+01" ID="ILLCGHLKRBB"/>
+          <Wake Value="0.000000000000000000e+00" ID="UGMESZQJQVG"/>
+        </Shape>
+        <Skinning>
+          <ShowSkinningCurveFlag Value="0.000000000000000000e+00" ID="FCMDCJXPPHL"/>
+          <ShowSkinningTanFlag Value="1.000000000000000000e+00" ID="NRZALPJNOIU"/>
+        </Skinning>
+        <Sym>
+          <Flip_Flag Value="0.000000000000000000e+00" ID="QMWJFHCWCWT"/>
+          <Sym_Ancestor Value="1.000000000000000000e+00" ID="WELYVUPMLBA"/>
+          <Sym_Ancestor_Origin_Flag Value="1.000000000000000000e+00" ID="XMDUVVLQNGI"/>
+          <Sym_Axial_Flag Value="0.000000000000000000e+00" ID="CGFUDDLFVHL"/>
+          <Sym_Planar_Flag Value="2.000000000000000000e+00" ID="BLYQTKJKSOP"/>
+          <Sym_Rot_N Value="2.000000000000000000e+00" ID="NOSPTSAERRL"/>
+        </Sym>
+        <WakeSettings>
+          <WakeAngle Value="0.000000000000000000e+00" ID="JVZDCQIQPFK"/>
+          <WakeScale Value="2.000000000000000000e+00" ID="FUEAGRMJLBM"/>
+        </WakeSettings>
+        <WingGeom>
+          <CorrectAirfoilthicknessFlag Value="1.000000000000000000e+00" ID="FJIWRKLXPJN"/>
+          <CurvedArea Value="4.352311237249999465e+01" ID="DMANOINOHGO"/>
+          <LECluster Value="1.499999999999999944e-01" ID="QTCDERRNMFH"/>
+          <MAC Value="2.059965008365325811e+00" ID="OOJPHBGZXUP"/>
+          <MaxGrowth Value="1.197148100642895230e+00" ID="BCROOBIWXJB"/>
+          <RelativeDihedralFlag Value="0.000000000000000000e+00" ID="QSCRGXGFNOW"/>
+          <RelativeTwistFlag Value="0.000000000000000000e+00" ID="CXIZCXZAKJL"/>
+          <RotateAirfoilMatchDideralFlag Value="1.000000000000000000e+00" ID="SSDGPIZHEBJ"/>
+          <SmallPanelW Value="8.134584237458911083e-04" ID="MNGEAXLSDYR"/>
+          <TECluster Value="2.000000000000000111e-01" ID="EGVMCCUTXNK"/>
+          <TotalAR Value="1.111758261524345848e+01" ID="SRZOELXXIFV"/>
+          <TotalArea Value="4.352499999999999147e+01" ID="ZUMTXRGHWHK"/>
+          <TotalChord Value="2.008333333333333304e+00" ID="NRJPVOMKCKA"/>
+          <TotalProjectedSpan Value="2.199756312250226031e+01" ID="KRDWAMCFEOT"/>
+          <TotalSpan Value="2.200000000000000000e+01" ID="TRGAJLHPQLX"/>
+          <TwistAllInXZPlaneFlag Value="0.000000000000000000e+00" ID="GBUDUARXICB"/>
+        </WingGeom>
+        <XForm>
+          <Abs_Or_Relitive_flag Value="1.000000000000000000e+00" ID="XPNWBQYCMLI"/>
+          <Last_Scale Value="1.000000000000000000e+00" ID="JPKBVNMUXRY"/>
+          <Origin Value="0.000000000000000000e+00" ID="FPPSBLJNFKW"/>
+          <Scale Value="1.000000000000000000e+00" ID="EBMTNYYYOPE"/>
+          <X_Location Value="0.000000000000000000e+00" ID="PEIBHGYZXYZ"/>
+          <X_Rel_Location Value="0.000000000000000000e+00" ID="TPTQQUCVIEQ"/>
+          <X_Rel_Rotation Value="0.000000000000000000e+00" ID="RBZNISSLMFO"/>
+          <X_Rotation Value="0.000000000000000000e+00" ID="EYKBKNOUWXT"/>
+          <Y_Location Value="0.000000000000000000e+00" ID="XUAANFBCQSN"/>
+          <Y_Rel_Location Value="0.000000000000000000e+00" ID="IEMGINANLER"/>
+          <Y_Rel_Rotation Value="0.000000000000000000e+00" ID="ZLUNXRWKBFI"/>
+          <Y_Rotation Value="0.000000000000000000e+00" ID="GUEKGKIVZYK"/>
+          <Z_Location Value="0.000000000000000000e+00" ID="SIUKGGPVBBE"/>
+          <Z_Rel_Location Value="0.000000000000000000e+00" ID="MWGDZKEGVBH"/>
+          <Z_Rel_Rotation Value="0.000000000000000000e+00" ID="FENRICDROFI"/>
+          <Z_Rotation Value="0.000000000000000000e+00" ID="KWXGFEBDUTI"/>
+        </XForm>
+      </ParmContainer>
+      <GeomBase>
+        <TypeName>Wing</TypeName>
+        <TypeID>5</TypeID>
+        <TypeFixed>0</TypeFixed>
+        <ParentID>NONE</ParentID>
+        <Child_List/>
+        <Step_Child_List/>
+      </GeomBase>
+      <Material>
+        <Name>Default</Name>
+      </Material>
+      <Wire_Color>
+        <ParmContainer>
+          <ID>ACRCFZZVCD</ID>
+          <Name>Default</Name>
+          <Color_Parm>
+            <Alpha Value="2.550000000000000000e+02" ID="DYFWMXAEWGD"/>
+            <Blue Value="2.550000000000000000e+02" ID="KGXKBMZPBHC"/>
+            <Green Value="0.000000000000000000e+00" ID="RIGPYSVCWRN"/>
+            <Red Value="0.000000000000000000e+00" ID="ACORFBCVNGB"/>
+          </Color_Parm>
+        </ParmContainer>
+      </Wire_Color>
+      <Textures>
+        <Num_of_Tex>0</Num_of_Tex>
+      </Textures>
+      <Geom>
+        <Set_List>1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, </Set_List>
+        <SubSurfaces/>
+        <FeaStructures/>
+      </Geom>
+      <WingGeom>
+        <ParmContainer>
+          <ID>MLTYDBRMOE</ID>
+          <Name>Default</Name>
+        </ParmContainer>
+        <XSecSurf>
+          <XSec>
+            <ParmContainer>
+              <ID>PAQGUMPCWO</ID>
+              <Name>XSec</Name>
+              <XSec>
+                <Area Value="1.699999999999999956e+00" ID="WVGUACIFXNE"/>
+                <Aspect Value="5.882352941176470784e-01" ID="URRKLMNNMSW"/>
+                <Avg_Chord Value="1.699999999999999956e+00" ID="SFYMBHJOBPX"/>
+                <Dihedral Value="0.000000000000000000e+00" ID="GBILABYUSOD"/>
+                <InCluster Value="1.000000000000000000e+00" ID="YJGJQJVWMZK"/>
+                <InLEDihedral Value="-7.016709298534876753e-15" ID="BISFGFTSHQI"/>
+                <InLEMode Value="0.000000000000000000e+00" ID="KMQTAPMRXFM"/>
+                <InLEStrength Value="1.000000000000000000e+00" ID="EZFJCKEYJAG"/>
+                <InLESweep Value="0.000000000000000000e+00" ID="VZTGPBPGQOL"/>
+                <InTEDihedral Value="7.016709298534876753e-15" ID="ALSGYIUCUMJ"/>
+                <InTEMode Value="0.000000000000000000e+00" ID="NZGRHZETMKZ"/>
+                <InTEStrength Value="1.000000000000000000e+00" ID="MPRFNSHQRPS"/>
+                <InTESweep Value="0.000000000000000000e+00" ID="XLQLAQCTIGC"/>
+                <OutCluster Value="1.000000000000000000e+00" ID="XFMNQTCSWJD"/>
+                <OutLEDihedral Value="-7.016709298534876753e-15" ID="ZZDYQWSKDPK"/>
+                <OutLEMode Value="0.000000000000000000e+00" ID="XXVEWJEULKU"/>
+                <OutLEStrength Value="1.000000000000000000e+00" ID="WDWQOBBSDLB"/>
+                <OutLESweep Value="0.000000000000000000e+00" ID="LXVIYGNHIDN"/>
+                <OutTEDihedral Value="7.016709298534876753e-15" ID="PTOAQEKSBCU"/>
+                <OutTEMode Value="0.000000000000000000e+00" ID="IKVOZMIZQTN"/>
+                <OutTEStrength Value="1.000000000000000000e+00" ID="EEIIPRGNIUR"/>
+                <OutTESweep Value="0.000000000000000000e+00" ID="QGDZZUPXFWQ"/>
+                <ProjectedSpan Value="0.000000000000000000e+00" ID="URERQCGUMDH"/>
+                <Root_Chord Value="1.000000000000000000e+00" ID="DEGHICATLID"/>
+                <RotateMatchDideralFlag Value="0.000000000000000000e+00" ID="LLZZVSRCJOD"/>
+                <Sec_Sweep Value="5.446232220802561841e+01" ID="AWHHHOEEYRY"/>
+                <Sec_Sweep_Location Value="1.000000000000000000e+00" ID="SLBCMMWNHMJ"/>
+                <SectTess_U Value="6.000000000000000000e+00" ID="OBQVAGEPNGR"/>
+                <Span Value="1.000000000000000000e+00" ID="IVUFNOBTZME"/>
+                <Sweep Value="0.000000000000000000e+00" ID="DTRNWAHPOFY"/>
+                <Sweep_Location Value="0.000000000000000000e+00" ID="YDSQIKTZOMC"/>
+                <Taper Value="2.399999999999999911e+00" ID="VPXETWADGML"/>
+                <Tip_Chord Value="2.399999999999999911e+00" ID="QZNFXNGNILH"/>
+                <Twist Value="3.000000000000000000e+00" ID="SRHEZIUHLPX"/>
+                <TwistInXZPlaneFlag Value="0.000000000000000000e+00" ID="WRJBXRCCAJQ"/>
+                <Twist_Location Value="2.500000000000000000e-01" ID="CWFLZUMXAIN"/>
+              </XSec>
+            </ParmContainer>
+            <XSec>
+              <Type>2</Type>
+              <GroupName>XSec</GroupName>
+              <DriverGroup>
+                <NumVar>8</NumVar>
+                <NumChoices>3</NumChoices>
+                <ChoiceVec>1, 5, 6, </ChoiceVec>
+              </DriverGroup>
+              <XSecCurve>
+                <ParmContainer>
+                  <ID>WDSOYTJMLF</ID>
+                  <Name>FileAirfoil</Name>
+                  <Cap>
+                    <LE_Cap_Length Value="1.000000000000000000e+00" ID="ZAKYREQIEEK"/>
+                    <LE_Cap_Offset Value="0.000000000000000000e+00" ID="ECDTFPZIGMK"/>
+                    <LE_Cap_Strength Value="5.000000000000000000e-01" ID="FEYOVIAKXUM"/>
+                    <LE_Cap_Type Value="1.000000000000000000e+00" ID="JPQAXJFYKDP"/>
+                    <TE_Cap_Length Value="1.000000000000000000e+00" ID="RBPTFULSEMZ"/>
+                    <TE_Cap_Offset Value="0.000000000000000000e+00" ID="FHTANFZKIKO"/>
+                    <TE_Cap_Strength Value="5.000000000000000000e-01" ID="AUVXHCEWFSP"/>
+                    <TE_Cap_Type Value="1.000000000000000000e+00" ID="CVCUAFLHKBJ"/>
+                  </Cap>
+                  <Chevron>
+                    <AllSym Value="1.000000000000000000e+00" ID="LFLVUUKUWBU"/>
+                    <BottomAmplitude Value="1.000000000000000000e+00" ID="NOSVJRTJEVF"/>
+                    <Bottom_Angle Value="0.000000000000000000e+00" ID="FWNNEJEZRCI"/>
+                    <Bottom_Slew Value="0.000000000000000000e+00" ID="FMNMNUGYPSQ"/>
+                    <Chevron_Type Value="0.000000000000000000e+00" ID="EBOAYQIISUC"/>
+                    <LeftAmplitude Value="1.000000000000000000e+00" ID="FXZBFQQWAQV"/>
+                    <Left_Angle Value="0.000000000000000000e+00" ID="MUBPCNZVVVT"/>
+                    <Left_Slew Value="0.000000000000000000e+00" ID="ZYONEKORCOH"/>
+                    <Number Value="8.000000000000000000e+00" ID="ERLURGZITDW"/>
+                    <Off_Duty Value="0.000000000000000000e+00" ID="UKFTSCYKSTD"/>
+                    <On_Duty Value="0.000000000000000000e+00" ID="GSFFULKXLBP"/>
+                    <Peak_Radius Value="0.000000000000000000e+00" ID="QEMOYVDBEWS"/>
+                    <RLSym Value="1.000000000000000000e+00" ID="SPCITZSLICC"/>
+                    <RightAmplitude Value="1.000000000000000000e+00" ID="QLCYXCDAWBZ"/>
+                    <Right_Angle Value="0.000000000000000000e+00" ID="ZPSLYTBHXJZ"/>
+                    <Right_Slew Value="0.000000000000000000e+00" ID="MDUKEVKYLTQ"/>
+                    <TBSym Value="1.000000000000000000e+00" ID="NJJSHUOKBUA"/>
+                    <TopAmplitude Value="1.000000000000000000e+00" ID="EMRYYFHOGPU"/>
+                    <Top_Angle Value="0.000000000000000000e+00" ID="ORSWQRWVUGT"/>
+                    <Top_Slew Value="0.000000000000000000e+00" ID="KOOAEKUHPDX"/>
+                    <Valley_Radius Value="0.000000000000000000e+00" ID="IFUXXPMSGZV"/>
+                    <W01_Center Value="2.500000000000000000e-01" ID="DBYGZEXYVGJ"/>
+                    <W01_Center_Guide Value="5.000000000000000000e+00" ID="TDPWZYIZBWU"/>
+                    <W01_End Value="5.000000000000000000e-01" ID="JLLPYQXETRT"/>
+                    <W01_End_Guide Value="5.000000000000000000e+00" ID="IJFDYJIBSBT"/>
+                    <W01_Mode Value="0.000000000000000000e+00" ID="WVQXFYFYYSC"/>
+                    <W01_Start Value="0.000000000000000000e+00" ID="PVEMGHPZRQN"/>
+                    <W01_Start_Guide Value="5.000000000000000000e+00" ID="VMSJXCZPTNO"/>
+                    <W01_Width Value="5.000000000000000000e-01" ID="ZETXVICRAKW"/>
+                  </Chevron>
+                  <Close>
+                    <LE_Close_AbsRel Value="0.000000000000000000e+00" ID="GZKRTZYNKZA"/>
+                    <LE_Close_Thick Value="0.000000000000000000e+00" ID="WVANDBUMXRE"/>
+                    <LE_Close_Thick_Chord Value="0.000000000000000000e+00" ID="TUYFXXFNSUS"/>
+                    <LE_Close_Type Value="0.000000000000000000e+00" ID="TQKSOGBQTLC"/>
+                    <TE_Close_AbsRel Value="0.000000000000000000e+00" ID="LRLDUVKBNDX"/>
+                    <TE_Close_Thick Value="1.272000011522322720e-03" ID="VDPBAVYQYHR"/>
+                    <TE_Close_Thick_Chord Value="5.300000048009678721e-04" ID="NREEQKBBPFS"/>
+                    <TE_Close_Type Value="0.000000000000000000e+00" ID="INCFAIJNYYU"/>
+                  </Close>
+                  <Flap>
+                    <TE_Flap_AbsRel Value="1.000000000000000000e+00" ID="HZNSTRLESXX"/>
+                    <TE_Flap_DT Value="0.000000000000000000e+00" ID="KNASGJDHTNH"/>
+                    <TE_Flap_Deflection Value="0.000000000000000000e+00" ID="OLGECSHETAT"/>
+                    <TE_Flap_Flag Value="0.000000000000000000e+00" ID="ZVUTDXISAID"/>
+                    <TE_Flap_T Value="2.000000000000000111e-01" ID="IGRCJEXROBV"/>
+                    <TE_Flap_Type Value="0.000000000000000000e+00" ID="KUYATFRREQJ"/>
+                    <TE_Flap_X Value="0.000000000000000000e+00" ID="IYCZBWYKYKM"/>
+                    <TE_Flap_X_Chord Value="2.000000000000000111e-01" ID="PETIQAPSBWS"/>
+                    <TE_Flap_Y_Frc Value="5.000000000000000000e-01" ID="CEMYQEKUJOA"/>
+                  </Flap>
+                  <Trim>
+                    <LE_Trim_AbsRel Value="0.000000000000000000e+00" ID="OQSJAVOQMGD"/>
+                    <LE_Trim_Thick Value="0.000000000000000000e+00" ID="JBLRZLPPFIN"/>
+                    <LE_Trim_Thick_Chord Value="0.000000000000000000e+00" ID="GBLXZUDFYEC"/>
+                    <LE_Trim_Type Value="0.000000000000000000e+00" ID="DGYORCMTUOO"/>
+                    <LE_Trim_X Value="0.000000000000000000e+00" ID="NTSQXGVDLQL"/>
+                    <LE_Trim_X_Chord Value="0.000000000000000000e+00" ID="VMCPUBKJEGO"/>
+                    <TE_Trim_AbsRel Value="0.000000000000000000e+00" ID="NCCPEZWCFHC"/>
+                    <TE_Trim_Thick Value="1.272000011522322720e-03" ID="PQJHYPZBOCV"/>
+                    <TE_Trim_Thick_Chord Value="5.300000048009678721e-04" ID="OBUVFSAFNEX"/>
+                    <TE_Trim_Type Value="0.000000000000000000e+00" ID="OTIDPYBYPIH"/>
+                    <TE_Trim_X Value="0.000000000000000000e+00" ID="QYIYRLSHELI"/>
+                    <TE_Trim_X_Chord Value="0.000000000000000000e+00" ID="FFVBYPBBJSN"/>
+                  </Trim>
+                  <XSecCurve>
+                    <Area Value="6.990564680120491259e-01" ID="UHBFXGBDAMR"/>
+                    <BaseThickChord Value="1.805819929563125814e-01" ID="AXZDSSUVJGV"/>
+                    <Chord Value="2.399999999999999911e+00" ID="SAASBOKAHCL"/>
+                    <DeltaX Value="0.000000000000000000e+00" ID="XZFWAHCVCYZ"/>
+                    <DeltaY Value="0.000000000000000000e+00" ID="HNTGKCHVKYO"/>
+                    <FitDegree Value="7.000000000000000000e+00" ID="BWPRURJUQBZ"/>
+                    <HWRatio Value="1.805819929563125814e-01" ID="CHIRMJINFGP"/>
+                    <Invert Value="0.000000000000000000e+00" ID="ATQFQDTSWRP"/>
+                    <Scale Value="1.000000000000000000e+00" ID="TONIDJCJRLQ"/>
+                    <ShiftLE Value="0.000000000000000000e+00" ID="MBILAQJOEWJ"/>
+                    <Theta Value="0.000000000000000000e+00" ID="EGZMMZOPFCW"/>
+                    <ThickChord Value="1.805819929563125814e-01" ID="YDWTSIWFNNN"/>
+                  </XSecCurve>
+                  <XSecCurve_Background>
+                    <XSecFlipImageFlag Value="0.000000000000000000e+00" ID="WUWDLPPLSAJ"/>
+                    <XSecImageFlag Value="0.000000000000000000e+00" ID="ZYTZZFVCFJI"/>
+                    <XSecImageH Value="1.000000000000000000e+00" ID="YKGAJVBKPHY"/>
+                    <XSecImagePreserveAR Value="1.000000000000000000e+00" ID="KLVUQSPDKAU"/>
+                    <XSecImageW Value="1.000000000000000000e+00" ID="ULUBONEBYPI"/>
+                    <XSecImageXOffset Value="0.000000000000000000e+00" ID="ZGOTDZDISFB"/>
+                    <XSecImageYOffset Value="0.000000000000000000e+00" ID="SQCNWBBVVIA"/>
+                    <XSecLockImageFlag Value="0.000000000000000000e+00" ID="POMMYPFFRMU"/>
+                  </XSecCurve_Background>
+                </ParmContainer>
+                <XSecCurve>
+                  <Type>12</Type>
+                  <GroupName>XSecCurve</GroupName>
+                  <XSecCurveDriverGroup>
+                    <NumVar>4</NumVar>
+                    <NumChoices>2</NumChoices>
+                    <ChoiceVec>0, 2, </ChoiceVec>
+                  </XSecCurveDriverGroup>
+                </XSecCurve>
+                <FileAirfoil>
+                  <AirfoilName>1-180-30-00</AirfoilName>
+                  <UpperPnts>-0.000000000000000000e+00, -2.999999924213625491e-05, 0.000000000000000000e+00, 1.999999949475750327e-05, 1.520000048913061619e-03, 0.000000000000000000e+00, 1.699999993434175849e-04, 3.109999932348728180e-03, 0.000000000000000000e+00, 4.400000034365803003e-04, 4.739999771118164062e-03, 0.000000000000000000e+00, 8.299999753944575787e-04, 6.409999914467334747e-03, 0.000000000000000000e+00, 1.320000039413571358e-03, 8.129999972879886627e-03, 0.000000000000000000e+00, 1.939999987371265888e-03, 9.890000335872173309e-03, 0.000000000000000000e+00, 2.679999917745590210e-03, 1.171000022441148758e-02, 0.000000000000000000e+00, 3.539999946951866150e-03, 1.358999963849782944e-02, 0.000000000000000000e+00, 4.509999882429838181e-03, 1.554000005125999451e-02, 0.000000000000000000e+00, 5.619999952614307404e-03, 1.755000092089176178e-02, 0.000000000000000000e+00, 6.879999767988920212e-03, 1.962999999523162842e-02, 0.000000000000000000e+00, 8.320000022649765015e-03, 2.177000045776367188e-02, 0.000000000000000000e+00, 9.949999861419200897e-03, 2.397999912500381470e-02, 0.000000000000000000e+00, 1.178999990224838257e-02, 2.625999972224235535e-02, 0.000000000000000000e+00, 1.384999975562095642e-02, 2.862999960780143738e-02, 0.000000000000000000e+00, 1.617000065743923187e-02, 3.109000064432621002e-02, 0.000000000000000000e+00, 1.876999996602535248e-02, 3.364999964833259583e-02, 0.000000000000000000e+00, 2.167000062763690948e-02, 3.632000088691711426e-02, 0.000000000000000000e+00, 2.493000030517578125e-02, 3.911000117659568787e-02, 0.000000000000000000e+00, 2.857000008225440979e-02, 4.202000051736831665e-02, 0.000000000000000000e+00, 3.263000026345252991e-02, 4.506000131368637085e-02, 0.000000000000000000e+00, 3.717000037431716919e-02, 4.822999984025955200e-02, 0.000000000000000000e+00, 4.222999885678291321e-02, 5.152000114321708679e-02, 0.000000000000000000e+00, 4.786000028252601624e-02, 5.493000149726867676e-02, 0.000000000000000000e+00, 5.406999960541725159e-02, 5.844999849796295166e-02, 0.000000000000000000e+00, 6.089000031352043152e-02, 6.204999983310699463e-02, 0.000000000000000000e+00, 6.832999736070632935e-02, 6.571000069379806519e-02, 0.000000000000000000e+00, 7.636000216007232666e-02, 6.939999759197235107e-02, 0.000000000000000000e+00, 8.496999740600585938e-02, 7.308000326156616211e-02, 0.000000000000000000e+00, 9.408999979496002197e-02, 7.671000063419342041e-02, 0.000000000000000000e+00, 1.036999970674514771e-01, 8.026999980211257935e-02, 0.000000000000000000e+00, 1.137299984693527222e-01, 8.374000340700149536e-02, 0.000000000000000000e+00, 1.241300031542778015e-01, 8.708000183105468750e-02, 0.000000000000000000e+00, 1.348399966955184937e-01, 9.029000252485275269e-02, 0.000000000000000000e+00, 1.458400040864944458e-01, 9.334000200033187866e-02, 0.000000000000000000e+00, 1.570899933576583862e-01, 9.623999893665313721e-02, 0.000000000000000000e+00, 1.685400009155273438e-01, 9.898000210523605347e-02, 0.000000000000000000e+00, 1.801799982786178589e-01, 1.015499979257583618e-01, 0.000000000000000000e+00, 1.919700056314468384e-01, 1.039500012993812561e-01, 0.000000000000000000e+00, 2.038999944925308228e-01, 1.061900034546852112e-01, 0.000000000000000000e+00, 2.159499973058700562e-01, 1.082599982619285583e-01, 0.000000000000000000e+00, 2.280900031328201294e-01, 1.101500019431114197e-01, 0.000000000000000000e+00, 2.403399944305419922e-01, 1.118799969553947449e-01, 0.000000000000000000e+00, 2.526600062847137451e-01, 1.134399995207786560e-01, 0.000000000000000000e+00, 2.650400102138519287e-01, 1.148400008678436279e-01, 0.000000000000000000e+00, 2.774899899959564209e-01, 1.160600036382675171e-01, 0.000000000000000000e+00, 2.899900078773498535e-01, 1.171299964189529419e-01, 0.000000000000000000e+00, 3.025400042533874512e-01, 1.180199980735778809e-01, 0.000000000000000000e+00, 3.151499927043914795e-01, 1.187599971890449524e-01, 0.000000000000000000e+00, 3.278000056743621826e-01, 1.193299964070320129e-01, 0.000000000000000000e+00, 3.404799997806549072e-01, 1.197500005364418030e-01, 0.000000000000000000e+00, 3.532199859619140625e-01, 1.199999973177909851e-01, 0.000000000000000000e+00, 3.659999966621398926e-01, 1.200999990105628967e-01, 0.000000000000000000e+00, 3.788099884986877441e-01, 1.200599968433380127e-01, 0.000000000000000000e+00, 3.916400074958801270e-01, 1.198600009083747864e-01, 0.000000000000000000e+00, 4.044899940490722656e-01, 1.195200011134147644e-01, 0.000000000000000000e+00, 4.173600077629089355e-01, 1.190200001001358032e-01, 0.000000000000000000e+00, 4.302400052547454834e-01, 1.183800026774406433e-01, 0.000000000000000000e+00, 4.431200027465820312e-01, 1.176000013947486877e-01, 0.000000000000000000e+00, 4.559899866580963135e-01, 1.166699975728988647e-01, 0.000000000000000000e+00, 4.688400030136108398e-01, 1.155899986624717712e-01, 0.000000000000000000e+00, 4.817200005054473877e-01, 1.143700033426284790e-01, 0.000000000000000000e+00, 4.945999979972839355e-01, 1.129999980330467224e-01, 0.000000000000000000e+00, 5.074999928474426270e-01, 1.114799976348876953e-01, 0.000000000000000000e+00, 5.204300284385681152e-01, 1.098000034689903259e-01, 0.000000000000000000e+00, 5.334299802780151367e-01, 1.079899966716766357e-01, 0.000000000000000000e+00, 5.464800000190734863e-01, 1.060300022363662720e-01, 0.000000000000000000e+00, 5.596200227737426758e-01, 1.039400026202201843e-01, 0.000000000000000000e+00, 5.728300213813781738e-01, 1.017199978232383728e-01, 0.000000000000000000e+00, 5.861300230026245117e-01, 9.937000274658203125e-02, 0.000000000000000000e+00, 5.995000004768371582e-01, 9.691999852657318115e-02, 0.000000000000000000e+00, 6.129199862480163574e-01, 9.437999874353408813e-02, 0.000000000000000000e+00, 6.263499855995178223e-01, 9.176000207662582397e-02, 0.000000000000000000e+00, 6.397899985313415527e-01, 8.901999890804290771e-02, 0.000000000000000000e+00, 6.533100008964538574e-01, 8.619000017642974854e-02, 0.000000000000000000e+00, 6.668699979782104492e-01, 8.327999711036682129e-02, 0.000000000000000000e+00, 6.804299950599670410e-01, 8.030000329017639160e-02, 0.000000000000000000e+00, 6.940100193023681641e-01, 7.722000032663345337e-02, 0.000000000000000000e+00, 7.076900005340576172e-01, 7.406000047922134399e-02, 0.000000000000000000e+00, 7.214199900627136230e-01, 7.083000242710113525e-02, 0.000000000000000000e+00, 7.351800203323364258e-01, 6.753999739885330200e-02, 0.000000000000000000e+00, 7.490400075912475586e-01, 6.415999680757522583e-02, 0.000000000000000000e+00, 7.629799842834472656e-01, 6.074000149965286255e-02, 0.000000000000000000e+00, 7.769299745559692383e-01, 5.728999897837638855e-02, 0.000000000000000000e+00, 7.909299731254577637e-01, 5.380000174045562744e-02, 0.000000000000000000e+00, 8.049899935722351074e-01, 5.025999993085861206e-02, 0.000000000000000000e+00, 8.190799951553344727e-01, 4.672000184655189514e-02, 0.000000000000000000e+00, 8.331500291824340820e-01, 4.315999895334243774e-02, 0.000000000000000000e+00, 8.472099900245666504e-01, 3.959000110626220703e-02, 0.000000000000000000e+00, 8.612599968910217285e-01, 3.601999953389167786e-02, 0.000000000000000000e+00, 8.752400279045104980e-01, 3.246999904513359070e-02, 0.000000000000000000e+00, 8.891100287437438965e-01, 2.892999909818172455e-02, 0.000000000000000000e+00, 9.028499722480773926e-01, 2.539999969303607941e-02, 0.000000000000000000e+00, 9.164100289344787598e-01, 2.190000005066394806e-02, 0.000000000000000000e+00, 9.297000169754028320e-01, 1.844999939203262329e-02, 0.000000000000000000e+00, 9.426100254058837891e-01, 1.506999973207712173e-02, 0.000000000000000000e+00, 9.549499750137329102e-01, 1.183000020682811737e-02, 0.000000000000000000e+00, 9.664999842643737793e-01, 8.779999800026416779e-03, 0.000000000000000000e+00, 9.770399928092956543e-01, 6.049999967217445374e-03, 0.000000000000000000e+00, 9.865300059318542480e-01, 3.670000005513429642e-03, 0.000000000000000000e+00, 9.949600100517272949e-01, 1.539999968372285366e-03, 0.000000000000000000e+00, 1.000000000000000000e+00, 2.200000017182901502e-04, 0.000000000000000000e+00, </UpperPnts>
+                  <LowerPnts>-0.000000000000000000e+00, -2.999999924213625491e-05, 0.000000000000000000e+00, 1.199999969685450196e-04, -1.589999999850988388e-03, 0.000000000000000000e+00, 4.199999966658651829e-04, -3.169999923557043076e-03, 0.000000000000000000e+00, 9.599999757483601570e-04, -4.749999847263097763e-03, 0.000000000000000000e+00, 1.780000049620866776e-03, -6.269999779760837555e-03, 0.000000000000000000e+00, 2.769999904558062553e-03, -7.749999873340129852e-03, 0.000000000000000000e+00, 3.940000198781490326e-03, -9.189999662339687347e-03, 0.000000000000000000e+00, 5.289999768137931824e-03, -1.057999953627586365e-02, 0.000000000000000000e+00, 6.810000166296958923e-03, -1.190999988466501236e-02, 0.000000000000000000e+00, 8.500000461935997009e-03, -1.319999992847442627e-02, 0.000000000000000000e+00, 1.037999987602233887e-02, -1.443000044673681259e-02, 0.000000000000000000e+00, 1.245000027120113373e-02, -1.561000011861324310e-02, 0.000000000000000000e+00, 1.472000032663345337e-02, -1.675000041723251343e-02, 0.000000000000000000e+00, 1.720000058412551880e-02, -1.789000071585178375e-02, 0.000000000000000000e+00, 1.992000080645084381e-02, -1.903999969363212585e-02, 0.000000000000000000e+00, 2.291000075638294220e-02, -2.020999975502490997e-02, 0.000000000000000000e+00, 2.620000019669532776e-02, -2.140999957919120789e-02, 0.000000000000000000e+00, 2.985000051558017731e-02, -2.264999970793724060e-02, 0.000000000000000000e+00, 3.392000123858451843e-02, -2.394000068306922913e-02, 0.000000000000000000e+00, 3.847000002861022949e-02, -2.528000064194202423e-02, 0.000000000000000000e+00, 4.357999935746192932e-02, -2.669000066816806793e-02, 0.000000000000000000e+00, 4.935999959707260132e-02, -2.816000021994113922e-02, 0.000000000000000000e+00, 5.590000003576278687e-02, -2.972000092267990112e-02, 0.000000000000000000e+00, 6.330999732017517090e-02, -3.135000169277191162e-02, 0.000000000000000000e+00, 7.163999974727630615e-02, -3.305999934673309326e-02, 0.000000000000000000e+00, 8.093000203371047974e-02, -3.483999893069267273e-02, 0.000000000000000000e+00, 9.113000333309173584e-02, -3.664999827742576599e-02, 0.000000000000000000e+00, 1.021199971437454224e-01, -3.847000002861022949e-02, 0.000000000000000000e+00, 1.137899979948997498e-01, -4.024000093340873718e-02, 0.000000000000000000e+00, 1.260299980640411377e-01, -4.196000099182128906e-02, 0.000000000000000000e+00, 1.387200057506561279e-01, -4.363000020384788513e-02, 0.000000000000000000e+00, 1.516599953174591064e-01, -4.523000121116638184e-02, 0.000000000000000000e+00, 1.647900044918060303e-01, -4.670999944210052490e-02, 0.000000000000000000e+00, 1.781499981880187988e-01, -4.809999838471412659e-02, 0.000000000000000000e+00, 1.916799992322921753e-01, -4.941999912261962891e-02, 0.000000000000000000e+00, 2.052900046110153198e-01, -5.065999925136566162e-02, 0.000000000000000000e+00, 2.189500033855438232e-01, -5.181000009179115295e-02, 0.000000000000000000e+00, 2.327100038528442383e-01, -5.288000032305717468e-02, 0.000000000000000000e+00, 2.465199977159500122e-01, -5.387999862432479858e-02, 0.000000000000000000e+00, 2.603600025177001953e-01, -5.480000004172325134e-02, 0.000000000000000000e+00, 2.742500007152557373e-01, -5.564999952912330627e-02, 0.000000000000000000e+00, 2.881999909877777100e-01, -5.643000081181526184e-02, 0.000000000000000000e+00, 3.021500110626220703e-01, -5.714999884366989136e-02, 0.000000000000000000e+00, 3.161000013351440430e-01, -5.778999999165534973e-02, 0.000000000000000000e+00, 3.300999999046325684e-01, -5.837000161409378052e-02, 0.000000000000000000e+00, 3.440999984741210938e-01, -5.888999998569488525e-02, 0.000000000000000000e+00, 3.580699861049652100e-01, -5.934000015258789062e-02, 0.000000000000000000e+00, 3.720400035381317139e-01, -5.970999971032142639e-02, 0.000000000000000000e+00, 3.860400021076202393e-01, -6.002999842166900635e-02, 0.000000000000000000e+00, 4.000200033187866211e-01, -6.027999892830848694e-02, 0.000000000000000000e+00, 4.139699935913085938e-01, -6.046000123023986816e-02, 0.000000000000000000e+00, 4.279499948024749756e-01, -6.055999919772148132e-02, 0.000000000000000000e+00, 4.419200122356414795e-01, -6.061000004410743713e-02, 0.000000000000000000e+00, 4.558399915695190430e-01, -6.058999896049499512e-02, 0.000000000000000000e+00, 4.697400033473968506e-01, -6.049000099301338196e-02, 0.000000000000000000e+00, 4.836399853229522705e-01, -6.030999869108200073e-02, 0.000000000000000000e+00, 4.975099861621856689e-01, -6.007000058889389038e-02, 0.000000000000000000e+00, 5.113300085067749023e-01, -5.974999815225601196e-02, 0.000000000000000000e+00, 5.251200199127197266e-01, -5.934999883174896240e-02, 0.000000000000000000e+00, 5.388799905776977539e-01, -5.886000022292137146e-02, 0.000000000000000000e+00, 5.526000261306762695e-01, -5.829999968409538269e-02, 0.000000000000000000e+00, 5.662599802017211914e-01, -5.764999985694885254e-02, 0.000000000000000000e+00, 5.798599720001220703e-01, -5.691000074148178101e-02, 0.000000000000000000e+00, 5.934100151062011719e-01, -5.606999993324279785e-02, 0.000000000000000000e+00, 6.069099903106689453e-01, -5.513999983668327332e-02, 0.000000000000000000e+00, 6.203399896621704102e-01, -5.412999913096427917e-02, 0.000000000000000000e+00, 6.336699724197387695e-01, -5.299999937415122986e-02, 0.000000000000000000e+00, 6.469699740409851074e-01, -5.175999924540519714e-02, 0.000000000000000000e+00, 6.602100133895874023e-01, -5.040999874472618103e-02, 0.000000000000000000e+00, 6.733599901199340820e-01, -4.895000159740447998e-02, 0.000000000000000000e+00, 6.864600181579589844e-01, -4.735999926924705505e-02, 0.000000000000000000e+00, 6.995599865913391113e-01, -4.563999921083450317e-02, 0.000000000000000000e+00, 7.126399874687194824e-01, -4.380000010132789612e-02, 0.000000000000000000e+00, 7.256699800491333008e-01, -4.183999821543693542e-02, 0.000000000000000000e+00, 7.386800050735473633e-01, -3.974999859929084778e-02, 0.000000000000000000e+00, 7.517099976539611816e-01, -3.751000016927719116e-02, 0.000000000000000000e+00, 7.647799849510192871e-01, -3.514999896287918091e-02, 0.000000000000000000e+00, 7.778900265693664551e-01, -3.265000134706497192e-02, 0.000000000000000000e+00, 7.911000251770019531e-01, -3.000999987125396729e-02, 0.000000000000000000e+00, 8.044499754905700684e-01, -2.724000066518783569e-02, 0.000000000000000000e+00, 8.179299831390380859e-01, -2.436999976634979248e-02, 0.000000000000000000e+00, 8.314700126647949219e-01, -2.143999934196472168e-02, 0.000000000000000000e+00, 8.449699878692626953e-01, -1.848999969661235809e-02, 0.000000000000000000e+00, 8.582699894905090332e-01, -1.561999972909688950e-02, 0.000000000000000000e+00, 8.712499737739562988e-01, -1.288999989628791809e-02, 0.000000000000000000e+00, 8.838800191879272461e-01, -1.033999957144260406e-02, 0.000000000000000000e+00, 8.960999846458435059e-01, -8.009999990463256836e-03, 0.000000000000000000e+00, 9.079300165176391602e-01, -5.919999908655881882e-03, 0.000000000000000000e+00, 9.193500280380249023e-01, -4.100000020116567612e-03, 0.000000000000000000e+00, 9.303799867630004883e-01, -2.559999935328960419e-03, 0.000000000000000000e+00, 9.410099983215332031e-01, -1.300000003539025784e-03, 0.000000000000000000e+00, 9.512299895286560059e-01, -3.199999919161200523e-04, 0.000000000000000000e+00, 9.610000252723693848e-01, 3.499999875202775002e-04, 0.000000000000000000e+00, 9.703599810600280762e-01, 7.300000288523733616e-04, 0.000000000000000000e+00, 9.792500138282775879e-01, 9.299999801442027092e-04, 0.000000000000000000e+00, 9.874500036239624023e-01, 9.399999980814754963e-04, 0.000000000000000000e+00, 9.950600266456604004e-01, 4.100000078324228525e-04, 0.000000000000000000e+00, 1.000000000000000000e+00, -3.100000030826777220e-04, 0.000000000000000000e+00, </LowerPnts>
+                </FileAirfoil>
+              </XSecCurve>
+            </XSec>
+          </XSec>
+          <XSec>
+            <ParmContainer>
+              <ID>MRTCFPFBAD</ID>
+              <Name>XSec</Name>
+              <XSec>
+                <Area Value="7.199999999999999289e+00" ID="QAREBNAXBGM"/>
+                <Aspect Value="1.250000000000000000e+00" ID="OHEJBUFRYWF"/>
+                <Avg_Chord Value="2.399999999999999911e+00" ID="NCOXKEXWYEG"/>
+                <Dihedral Value="0.000000000000000000e+00" ID="XLFAETHRJRN"/>
+                <InCluster Value="1.000000000000000000e+00" ID="RVWGHJKMSMK"/>
+                <InLEDihedral Value="-5.000000000000014433e-01" ID="ODXMXMMAPHY"/>
+                <InLEMode Value="0.000000000000000000e+00" ID="QQPLJMCMXWH"/>
+                <InLEStrength Value="1.000000000000000000e+00" ID="SFYSGSRMTGT"/>
+                <InLESweep Value="0.000000000000000000e+00" ID="BZDVESIINFV"/>
+                <InTEDihedral Value="-5.000000000000127676e-01" ID="YEDQAKCBCCB"/>
+                <InTEMode Value="0.000000000000000000e+00" ID="YNWHJYMQXTE"/>
+                <InTEStrength Value="1.000000000000000000e+00" ID="KDNQLMDWRKW"/>
+                <InTESweep Value="0.000000000000000000e+00" ID="ZBZTZMBVVTQ"/>
+                <OutCluster Value="8.000000000000000444e-01" ID="DUYHKUFMZTM"/>
+                <OutLEDihedral Value="4.726159660653381778e-01" ID="XKTCUACKRSN"/>
+                <OutLEMode Value="0.000000000000000000e+00" ID="XMDSBGTOUNV"/>
+                <OutLEStrength Value="1.000000000000000000e+00" ID="SWRXSFRVHBT"/>
+                <OutLESweep Value="4.398041508409335165e+00" ID="ANDDMPXLLYH"/>
+                <OutTEDihedral Value="1.130262272114212152e+00" ID="ZWNZHNVQHNP"/>
+                <OutTEMode Value="0.000000000000000000e+00" ID="SJJRQVTLWYR"/>
+                <OutTEStrength Value="1.000000000000000000e+00" ID="NYFJIQQVIKF"/>
+                <OutTESweep Value="-3.284301999957818907e+00" ID="PILGZJGKFCX"/>
+                <ProjectedSpan Value="3.000000000000000000e+00" ID="EDMDWFOPGFB"/>
+                <Root_Chord Value="2.399999999999999911e+00" ID="MRLCNRVISPL"/>
+                <RotateMatchDideralFlag Value="0.000000000000000000e+00" ID="QHRALNOAQDC"/>
+                <Sec_Sweep Value="0.000000000000000000e+00" ID="RDGRSQOPEZR"/>
+                <Sec_Sweep_Location Value="1.000000000000000000e+00" ID="JIEROKAJMIS"/>
+                <SectTess_U Value="1.600000000000000000e+01" ID="CLHCXWYXDYU"/>
+                <Span Value="3.000000000000000000e+00" ID="MOTHSLOQSIA"/>
+                <Sweep Value="0.000000000000000000e+00" ID="MBUXIWHHBEW"/>
+                <Sweep_Location Value="0.000000000000000000e+00" ID="TMPPHIRLUGT"/>
+                <Taper Value="1.000000000000000000e+00" ID="WJHOCZGLXWZ"/>
+                <Tip_Chord Value="2.399999999999999911e+00" ID="SZRIUZWCLCZ"/>
+                <Twist Value="3.000000000000000000e+00" ID="PBAVVLDITAF"/>
+                <TwistInXZPlaneFlag Value="0.000000000000000000e+00" ID="VJSQAGSYXCN"/>
+                <Twist_Location Value="2.500000000000000000e-01" ID="WHFNVVYUMUL"/>
+              </XSec>
+            </ParmContainer>
+            <XSec>
+              <Type>2</Type>
+              <GroupName>XSec</GroupName>
+              <DriverGroup>
+                <NumVar>8</NumVar>
+                <NumChoices>3</NumChoices>
+                <ChoiceVec>1, 5, 6, </ChoiceVec>
+              </DriverGroup>
+              <XSecCurve>
+                <ParmContainer>
+                  <ID>LEFIPHNIQJ</ID>
+                  <Name>FileAirfoil</Name>
+                  <Cap>
+                    <LE_Cap_Length Value="1.000000000000000000e+00" ID="NDVNFRQGYWN"/>
+                    <LE_Cap_Offset Value="0.000000000000000000e+00" ID="CGIZSZEPLBV"/>
+                    <LE_Cap_Strength Value="5.000000000000000000e-01" ID="LGJCHSSYELO"/>
+                    <LE_Cap_Type Value="1.000000000000000000e+00" ID="OCPTKLFTPVO"/>
+                    <TE_Cap_Length Value="1.000000000000000000e+00" ID="LAOKHLWJEIE"/>
+                    <TE_Cap_Offset Value="0.000000000000000000e+00" ID="UMXBKQJMQPQ"/>
+                    <TE_Cap_Strength Value="5.000000000000000000e-01" ID="ORPRIEDZANI"/>
+                    <TE_Cap_Type Value="1.000000000000000000e+00" ID="AFVGHNXPLVR"/>
+                  </Cap>
+                  <Chevron>
+                    <AllSym Value="1.000000000000000000e+00" ID="PHCIITJYGGL"/>
+                    <BottomAmplitude Value="1.000000000000000000e+00" ID="ICIUKBGSBAM"/>
+                    <Bottom_Angle Value="0.000000000000000000e+00" ID="VNBYMFUSSMI"/>
+                    <Bottom_Slew Value="0.000000000000000000e+00" ID="ZFOOBIVKKYN"/>
+                    <Chevron_Type Value="0.000000000000000000e+00" ID="OLEJGMDDLVB"/>
+                    <LeftAmplitude Value="1.000000000000000000e+00" ID="HLVGOCVSZOB"/>
+                    <Left_Angle Value="0.000000000000000000e+00" ID="MGQQLKCCDMD"/>
+                    <Left_Slew Value="0.000000000000000000e+00" ID="IVVISCAYELB"/>
+                    <Number Value="8.000000000000000000e+00" ID="YIGMXODDHQI"/>
+                    <Off_Duty Value="0.000000000000000000e+00" ID="BHVIIKKNAKG"/>
+                    <On_Duty Value="0.000000000000000000e+00" ID="YAVMKZUZXII"/>
+                    <Peak_Radius Value="0.000000000000000000e+00" ID="TGAKQSZORSZ"/>
+                    <RLSym Value="1.000000000000000000e+00" ID="JMEXEUEHVYH"/>
+                    <RightAmplitude Value="1.000000000000000000e+00" ID="DJVELAJNLHZ"/>
+                    <Right_Angle Value="0.000000000000000000e+00" ID="YECVTSIUBJN"/>
+                    <Right_Slew Value="0.000000000000000000e+00" ID="GZBBUEVUYLT"/>
+                    <TBSym Value="1.000000000000000000e+00" ID="PMNQSENJYKE"/>
+                    <TopAmplitude Value="1.000000000000000000e+00" ID="BJMYGDKAITO"/>
+                    <Top_Angle Value="0.000000000000000000e+00" ID="ZLHZGJYJLFY"/>
+                    <Top_Slew Value="0.000000000000000000e+00" ID="DSHQZSQMIMF"/>
+                    <Valley_Radius Value="0.000000000000000000e+00" ID="HUJMNYDDSAP"/>
+                    <W01_Center Value="2.500000000000000000e-01" ID="ILEUHOQGUCS"/>
+                    <W01_Center_Guide Value="5.000000000000000000e+00" ID="FIWDRRBRRJU"/>
+                    <W01_End Value="5.000000000000000000e-01" ID="BIDFUVPOIKS"/>
+                    <W01_End_Guide Value="5.000000000000000000e+00" ID="KUPNGFBSJFF"/>
+                    <W01_Mode Value="0.000000000000000000e+00" ID="NQSYOQEEDYL"/>
+                    <W01_Start Value="0.000000000000000000e+00" ID="YKPCADRMDHM"/>
+                    <W01_Start_Guide Value="5.000000000000000000e+00" ID="JSAQSVNBFOB"/>
+                    <W01_Width Value="5.000000000000000000e-01" ID="RCMVXUNCNNS"/>
+                  </Chevron>
+                  <Close>
+                    <LE_Close_AbsRel Value="0.000000000000000000e+00" ID="MDEKNWUFCTG"/>
+                    <LE_Close_Thick Value="0.000000000000000000e+00" ID="FECTVFBCSFP"/>
+                    <LE_Close_Thick_Chord Value="0.000000000000000000e+00" ID="OBPNXIKBCGS"/>
+                    <LE_Close_Type Value="0.000000000000000000e+00" ID="FKWVZOQSDDD"/>
+                    <TE_Close_AbsRel Value="0.000000000000000000e+00" ID="KFMXEZUWOCV"/>
+                    <TE_Close_Thick Value="1.272000011522322720e-03" ID="RJQKYDICJPK"/>
+                    <TE_Close_Thick_Chord Value="5.300000048009678721e-04" ID="UVAIBYYABBS"/>
+                    <TE_Close_Type Value="0.000000000000000000e+00" ID="DHZYSJLEGVD"/>
+                  </Close>
+                  <Flap>
+                    <TE_Flap_AbsRel Value="1.000000000000000000e+00" ID="WPJPWLXWFTG"/>
+                    <TE_Flap_DT Value="0.000000000000000000e+00" ID="MOQDTCRATHS"/>
+                    <TE_Flap_Deflection Value="0.000000000000000000e+00" ID="AXMALYPXKRL"/>
+                    <TE_Flap_Flag Value="0.000000000000000000e+00" ID="YWHTWLAYCMZ"/>
+                    <TE_Flap_T Value="2.000000000000000111e-01" ID="HYPGHBZHFKF"/>
+                    <TE_Flap_Type Value="0.000000000000000000e+00" ID="BKVIAQATWZD"/>
+                    <TE_Flap_X Value="0.000000000000000000e+00" ID="LCOAJPOMQBP"/>
+                    <TE_Flap_X_Chord Value="2.000000000000000111e-01" ID="XEOPLZJBDAJ"/>
+                    <TE_Flap_Y_Frc Value="5.000000000000000000e-01" ID="ERXGRZCZZVU"/>
+                  </Flap>
+                  <Trim>
+                    <LE_Trim_AbsRel Value="0.000000000000000000e+00" ID="WZWEVHEPDFN"/>
+                    <LE_Trim_Thick Value="0.000000000000000000e+00" ID="AODPOSTGWZD"/>
+                    <LE_Trim_Thick_Chord Value="0.000000000000000000e+00" ID="UVPXENALRSL"/>
+                    <LE_Trim_Type Value="0.000000000000000000e+00" ID="WTVZQAOACBJ"/>
+                    <LE_Trim_X Value="0.000000000000000000e+00" ID="EKESOXMWTRN"/>
+                    <LE_Trim_X_Chord Value="0.000000000000000000e+00" ID="YFRRHCSIVIG"/>
+                    <TE_Trim_AbsRel Value="0.000000000000000000e+00" ID="NZFAMHAAIOD"/>
+                    <TE_Trim_Thick Value="1.272000011522322720e-03" ID="ZAJJNRFRXTR"/>
+                    <TE_Trim_Thick_Chord Value="5.300000048009678721e-04" ID="KDAKUVQLJKT"/>
+                    <TE_Trim_Type Value="0.000000000000000000e+00" ID="OZPPGOCWRYS"/>
+                    <TE_Trim_X Value="0.000000000000000000e+00" ID="GZLQVWMVBES"/>
+                    <TE_Trim_X_Chord Value="0.000000000000000000e+00" ID="VOXITMCUKPP"/>
+                  </Trim>
+                  <XSecCurve>
+                    <Area Value="6.990564680120491259e-01" ID="ARKSTKEVADB"/>
+                    <BaseThickChord Value="1.805819929563125814e-01" ID="FZMQMZBKTGT"/>
+                    <Chord Value="2.399999999999999911e+00" ID="UZPOAQJYGHD"/>
+                    <DeltaX Value="0.000000000000000000e+00" ID="PXSEDRTVCQY"/>
+                    <DeltaY Value="0.000000000000000000e+00" ID="KWVMKAWHDHJ"/>
+                    <FitDegree Value="7.000000000000000000e+00" ID="OAKDSWPTDEE"/>
+                    <HWRatio Value="1.805819929563125814e-01" ID="WRPQEUEBVDD"/>
+                    <Invert Value="0.000000000000000000e+00" ID="BNRGGODOTOF"/>
+                    <Scale Value="1.000000000000000000e+00" ID="CNXNNWYTSIS"/>
+                    <ShiftLE Value="0.000000000000000000e+00" ID="ZNMSVBIAKWB"/>
+                    <Theta Value="0.000000000000000000e+00" ID="KLHQRNLWGSD"/>
+                    <ThickChord Value="1.805819929563125814e-01" ID="LRSCOLKYHXY"/>
+                  </XSecCurve>
+                  <XSecCurve_Background>
+                    <XSecFlipImageFlag Value="0.000000000000000000e+00" ID="DDNXSXUQTLZ"/>
+                    <XSecImageFlag Value="0.000000000000000000e+00" ID="OJMMHKJWWFL"/>
+                    <XSecImageH Value="1.000000000000000000e+00" ID="FNKFJQFBRUK"/>
+                    <XSecImagePreserveAR Value="1.000000000000000000e+00" ID="PBJBZCHJJNQ"/>
+                    <XSecImageW Value="1.000000000000000000e+00" ID="UIJSVHWXPOF"/>
+                    <XSecImageXOffset Value="0.000000000000000000e+00" ID="WFQKVGXOTGB"/>
+                    <XSecImageYOffset Value="0.000000000000000000e+00" ID="VYNMHWVQPVJ"/>
+                    <XSecLockImageFlag Value="0.000000000000000000e+00" ID="LVGLTLOPCUS"/>
+                  </XSecCurve_Background>
+                </ParmContainer>
+                <XSecCurve>
+                  <Type>12</Type>
+                  <GroupName>XSecCurve</GroupName>
+                  <XSecCurveDriverGroup>
+                    <NumVar>4</NumVar>
+                    <NumChoices>2</NumChoices>
+                    <ChoiceVec>0, 2, </ChoiceVec>
+                  </XSecCurveDriverGroup>
+                </XSecCurve>
+                <FileAirfoil>
+                  <AirfoilName>1-180-30-00</AirfoilName>
+                  <UpperPnts>-0.000000000000000000e+00, -2.999999924213625491e-05, 0.000000000000000000e+00, 1.999999949475750327e-05, 1.520000048913061619e-03, 0.000000000000000000e+00, 1.699999993434175849e-04, 3.109999932348728180e-03, 0.000000000000000000e+00, 4.400000034365803003e-04, 4.739999771118164062e-03, 0.000000000000000000e+00, 8.299999753944575787e-04, 6.409999914467334747e-03, 0.000000000000000000e+00, 1.320000039413571358e-03, 8.129999972879886627e-03, 0.000000000000000000e+00, 1.939999987371265888e-03, 9.890000335872173309e-03, 0.000000000000000000e+00, 2.679999917745590210e-03, 1.171000022441148758e-02, 0.000000000000000000e+00, 3.539999946951866150e-03, 1.358999963849782944e-02, 0.000000000000000000e+00, 4.509999882429838181e-03, 1.554000005125999451e-02, 0.000000000000000000e+00, 5.619999952614307404e-03, 1.755000092089176178e-02, 0.000000000000000000e+00, 6.879999767988920212e-03, 1.962999999523162842e-02, 0.000000000000000000e+00, 8.320000022649765015e-03, 2.177000045776367188e-02, 0.000000000000000000e+00, 9.949999861419200897e-03, 2.397999912500381470e-02, 0.000000000000000000e+00, 1.178999990224838257e-02, 2.625999972224235535e-02, 0.000000000000000000e+00, 1.384999975562095642e-02, 2.862999960780143738e-02, 0.000000000000000000e+00, 1.617000065743923187e-02, 3.109000064432621002e-02, 0.000000000000000000e+00, 1.876999996602535248e-02, 3.364999964833259583e-02, 0.000000000000000000e+00, 2.167000062763690948e-02, 3.632000088691711426e-02, 0.000000000000000000e+00, 2.493000030517578125e-02, 3.911000117659568787e-02, 0.000000000000000000e+00, 2.857000008225440979e-02, 4.202000051736831665e-02, 0.000000000000000000e+00, 3.263000026345252991e-02, 4.506000131368637085e-02, 0.000000000000000000e+00, 3.717000037431716919e-02, 4.822999984025955200e-02, 0.000000000000000000e+00, 4.222999885678291321e-02, 5.152000114321708679e-02, 0.000000000000000000e+00, 4.786000028252601624e-02, 5.493000149726867676e-02, 0.000000000000000000e+00, 5.406999960541725159e-02, 5.844999849796295166e-02, 0.000000000000000000e+00, 6.089000031352043152e-02, 6.204999983310699463e-02, 0.000000000000000000e+00, 6.832999736070632935e-02, 6.571000069379806519e-02, 0.000000000000000000e+00, 7.636000216007232666e-02, 6.939999759197235107e-02, 0.000000000000000000e+00, 8.496999740600585938e-02, 7.308000326156616211e-02, 0.000000000000000000e+00, 9.408999979496002197e-02, 7.671000063419342041e-02, 0.000000000000000000e+00, 1.036999970674514771e-01, 8.026999980211257935e-02, 0.000000000000000000e+00, 1.137299984693527222e-01, 8.374000340700149536e-02, 0.000000000000000000e+00, 1.241300031542778015e-01, 8.708000183105468750e-02, 0.000000000000000000e+00, 1.348399966955184937e-01, 9.029000252485275269e-02, 0.000000000000000000e+00, 1.458400040864944458e-01, 9.334000200033187866e-02, 0.000000000000000000e+00, 1.570899933576583862e-01, 9.623999893665313721e-02, 0.000000000000000000e+00, 1.685400009155273438e-01, 9.898000210523605347e-02, 0.000000000000000000e+00, 1.801799982786178589e-01, 1.015499979257583618e-01, 0.000000000000000000e+00, 1.919700056314468384e-01, 1.039500012993812561e-01, 0.000000000000000000e+00, 2.038999944925308228e-01, 1.061900034546852112e-01, 0.000000000000000000e+00, 2.159499973058700562e-01, 1.082599982619285583e-01, 0.000000000000000000e+00, 2.280900031328201294e-01, 1.101500019431114197e-01, 0.000000000000000000e+00, 2.403399944305419922e-01, 1.118799969553947449e-01, 0.000000000000000000e+00, 2.526600062847137451e-01, 1.134399995207786560e-01, 0.000000000000000000e+00, 2.650400102138519287e-01, 1.148400008678436279e-01, 0.000000000000000000e+00, 2.774899899959564209e-01, 1.160600036382675171e-01, 0.000000000000000000e+00, 2.899900078773498535e-01, 1.171299964189529419e-01, 0.000000000000000000e+00, 3.025400042533874512e-01, 1.180199980735778809e-01, 0.000000000000000000e+00, 3.151499927043914795e-01, 1.187599971890449524e-01, 0.000000000000000000e+00, 3.278000056743621826e-01, 1.193299964070320129e-01, 0.000000000000000000e+00, 3.404799997806549072e-01, 1.197500005364418030e-01, 0.000000000000000000e+00, 3.532199859619140625e-01, 1.199999973177909851e-01, 0.000000000000000000e+00, 3.659999966621398926e-01, 1.200999990105628967e-01, 0.000000000000000000e+00, 3.788099884986877441e-01, 1.200599968433380127e-01, 0.000000000000000000e+00, 3.916400074958801270e-01, 1.198600009083747864e-01, 0.000000000000000000e+00, 4.044899940490722656e-01, 1.195200011134147644e-01, 0.000000000000000000e+00, 4.173600077629089355e-01, 1.190200001001358032e-01, 0.000000000000000000e+00, 4.302400052547454834e-01, 1.183800026774406433e-01, 0.000000000000000000e+00, 4.431200027465820312e-01, 1.176000013947486877e-01, 0.000000000000000000e+00, 4.559899866580963135e-01, 1.166699975728988647e-01, 0.000000000000000000e+00, 4.688400030136108398e-01, 1.155899986624717712e-01, 0.000000000000000000e+00, 4.817200005054473877e-01, 1.143700033426284790e-01, 0.000000000000000000e+00, 4.945999979972839355e-01, 1.129999980330467224e-01, 0.000000000000000000e+00, 5.074999928474426270e-01, 1.114799976348876953e-01, 0.000000000000000000e+00, 5.204300284385681152e-01, 1.098000034689903259e-01, 0.000000000000000000e+00, 5.334299802780151367e-01, 1.079899966716766357e-01, 0.000000000000000000e+00, 5.464800000190734863e-01, 1.060300022363662720e-01, 0.000000000000000000e+00, 5.596200227737426758e-01, 1.039400026202201843e-01, 0.000000000000000000e+00, 5.728300213813781738e-01, 1.017199978232383728e-01, 0.000000000000000000e+00, 5.861300230026245117e-01, 9.937000274658203125e-02, 0.000000000000000000e+00, 5.995000004768371582e-01, 9.691999852657318115e-02, 0.000000000000000000e+00, 6.129199862480163574e-01, 9.437999874353408813e-02, 0.000000000000000000e+00, 6.263499855995178223e-01, 9.176000207662582397e-02, 0.000000000000000000e+00, 6.397899985313415527e-01, 8.901999890804290771e-02, 0.000000000000000000e+00, 6.533100008964538574e-01, 8.619000017642974854e-02, 0.000000000000000000e+00, 6.668699979782104492e-01, 8.327999711036682129e-02, 0.000000000000000000e+00, 6.804299950599670410e-01, 8.030000329017639160e-02, 0.000000000000000000e+00, 6.940100193023681641e-01, 7.722000032663345337e-02, 0.000000000000000000e+00, 7.076900005340576172e-01, 7.406000047922134399e-02, 0.000000000000000000e+00, 7.214199900627136230e-01, 7.083000242710113525e-02, 0.000000000000000000e+00, 7.351800203323364258e-01, 6.753999739885330200e-02, 0.000000000000000000e+00, 7.490400075912475586e-01, 6.415999680757522583e-02, 0.000000000000000000e+00, 7.629799842834472656e-01, 6.074000149965286255e-02, 0.000000000000000000e+00, 7.769299745559692383e-01, 5.728999897837638855e-02, 0.000000000000000000e+00, 7.909299731254577637e-01, 5.380000174045562744e-02, 0.000000000000000000e+00, 8.049899935722351074e-01, 5.025999993085861206e-02, 0.000000000000000000e+00, 8.190799951553344727e-01, 4.672000184655189514e-02, 0.000000000000000000e+00, 8.331500291824340820e-01, 4.315999895334243774e-02, 0.000000000000000000e+00, 8.472099900245666504e-01, 3.959000110626220703e-02, 0.000000000000000000e+00, 8.612599968910217285e-01, 3.601999953389167786e-02, 0.000000000000000000e+00, 8.752400279045104980e-01, 3.246999904513359070e-02, 0.000000000000000000e+00, 8.891100287437438965e-01, 2.892999909818172455e-02, 0.000000000000000000e+00, 9.028499722480773926e-01, 2.539999969303607941e-02, 0.000000000000000000e+00, 9.164100289344787598e-01, 2.190000005066394806e-02, 0.000000000000000000e+00, 9.297000169754028320e-01, 1.844999939203262329e-02, 0.000000000000000000e+00, 9.426100254058837891e-01, 1.506999973207712173e-02, 0.000000000000000000e+00, 9.549499750137329102e-01, 1.183000020682811737e-02, 0.000000000000000000e+00, 9.664999842643737793e-01, 8.779999800026416779e-03, 0.000000000000000000e+00, 9.770399928092956543e-01, 6.049999967217445374e-03, 0.000000000000000000e+00, 9.865300059318542480e-01, 3.670000005513429642e-03, 0.000000000000000000e+00, 9.949600100517272949e-01, 1.539999968372285366e-03, 0.000000000000000000e+00, 1.000000000000000000e+00, 2.200000017182901502e-04, 0.000000000000000000e+00, </UpperPnts>
+                  <LowerPnts>-0.000000000000000000e+00, -2.999999924213625491e-05, 0.000000000000000000e+00, 1.199999969685450196e-04, -1.589999999850988388e-03, 0.000000000000000000e+00, 4.199999966658651829e-04, -3.169999923557043076e-03, 0.000000000000000000e+00, 9.599999757483601570e-04, -4.749999847263097763e-03, 0.000000000000000000e+00, 1.780000049620866776e-03, -6.269999779760837555e-03, 0.000000000000000000e+00, 2.769999904558062553e-03, -7.749999873340129852e-03, 0.000000000000000000e+00, 3.940000198781490326e-03, -9.189999662339687347e-03, 0.000000000000000000e+00, 5.289999768137931824e-03, -1.057999953627586365e-02, 0.000000000000000000e+00, 6.810000166296958923e-03, -1.190999988466501236e-02, 0.000000000000000000e+00, 8.500000461935997009e-03, -1.319999992847442627e-02, 0.000000000000000000e+00, 1.037999987602233887e-02, -1.443000044673681259e-02, 0.000000000000000000e+00, 1.245000027120113373e-02, -1.561000011861324310e-02, 0.000000000000000000e+00, 1.472000032663345337e-02, -1.675000041723251343e-02, 0.000000000000000000e+00, 1.720000058412551880e-02, -1.789000071585178375e-02, 0.000000000000000000e+00, 1.992000080645084381e-02, -1.903999969363212585e-02, 0.000000000000000000e+00, 2.291000075638294220e-02, -2.020999975502490997e-02, 0.000000000000000000e+00, 2.620000019669532776e-02, -2.140999957919120789e-02, 0.000000000000000000e+00, 2.985000051558017731e-02, -2.264999970793724060e-02, 0.000000000000000000e+00, 3.392000123858451843e-02, -2.394000068306922913e-02, 0.000000000000000000e+00, 3.847000002861022949e-02, -2.528000064194202423e-02, 0.000000000000000000e+00, 4.357999935746192932e-02, -2.669000066816806793e-02, 0.000000000000000000e+00, 4.935999959707260132e-02, -2.816000021994113922e-02, 0.000000000000000000e+00, 5.590000003576278687e-02, -2.972000092267990112e-02, 0.000000000000000000e+00, 6.330999732017517090e-02, -3.135000169277191162e-02, 0.000000000000000000e+00, 7.163999974727630615e-02, -3.305999934673309326e-02, 0.000000000000000000e+00, 8.093000203371047974e-02, -3.483999893069267273e-02, 0.000000000000000000e+00, 9.113000333309173584e-02, -3.664999827742576599e-02, 0.000000000000000000e+00, 1.021199971437454224e-01, -3.847000002861022949e-02, 0.000000000000000000e+00, 1.137899979948997498e-01, -4.024000093340873718e-02, 0.000000000000000000e+00, 1.260299980640411377e-01, -4.196000099182128906e-02, 0.000000000000000000e+00, 1.387200057506561279e-01, -4.363000020384788513e-02, 0.000000000000000000e+00, 1.516599953174591064e-01, -4.523000121116638184e-02, 0.000000000000000000e+00, 1.647900044918060303e-01, -4.670999944210052490e-02, 0.000000000000000000e+00, 1.781499981880187988e-01, -4.809999838471412659e-02, 0.000000000000000000e+00, 1.916799992322921753e-01, -4.941999912261962891e-02, 0.000000000000000000e+00, 2.052900046110153198e-01, -5.065999925136566162e-02, 0.000000000000000000e+00, 2.189500033855438232e-01, -5.181000009179115295e-02, 0.000000000000000000e+00, 2.327100038528442383e-01, -5.288000032305717468e-02, 0.000000000000000000e+00, 2.465199977159500122e-01, -5.387999862432479858e-02, 0.000000000000000000e+00, 2.603600025177001953e-01, -5.480000004172325134e-02, 0.000000000000000000e+00, 2.742500007152557373e-01, -5.564999952912330627e-02, 0.000000000000000000e+00, 2.881999909877777100e-01, -5.643000081181526184e-02, 0.000000000000000000e+00, 3.021500110626220703e-01, -5.714999884366989136e-02, 0.000000000000000000e+00, 3.161000013351440430e-01, -5.778999999165534973e-02, 0.000000000000000000e+00, 3.300999999046325684e-01, -5.837000161409378052e-02, 0.000000000000000000e+00, 3.440999984741210938e-01, -5.888999998569488525e-02, 0.000000000000000000e+00, 3.580699861049652100e-01, -5.934000015258789062e-02, 0.000000000000000000e+00, 3.720400035381317139e-01, -5.970999971032142639e-02, 0.000000000000000000e+00, 3.860400021076202393e-01, -6.002999842166900635e-02, 0.000000000000000000e+00, 4.000200033187866211e-01, -6.027999892830848694e-02, 0.000000000000000000e+00, 4.139699935913085938e-01, -6.046000123023986816e-02, 0.000000000000000000e+00, 4.279499948024749756e-01, -6.055999919772148132e-02, 0.000000000000000000e+00, 4.419200122356414795e-01, -6.061000004410743713e-02, 0.000000000000000000e+00, 4.558399915695190430e-01, -6.058999896049499512e-02, 0.000000000000000000e+00, 4.697400033473968506e-01, -6.049000099301338196e-02, 0.000000000000000000e+00, 4.836399853229522705e-01, -6.030999869108200073e-02, 0.000000000000000000e+00, 4.975099861621856689e-01, -6.007000058889389038e-02, 0.000000000000000000e+00, 5.113300085067749023e-01, -5.974999815225601196e-02, 0.000000000000000000e+00, 5.251200199127197266e-01, -5.934999883174896240e-02, 0.000000000000000000e+00, 5.388799905776977539e-01, -5.886000022292137146e-02, 0.000000000000000000e+00, 5.526000261306762695e-01, -5.829999968409538269e-02, 0.000000000000000000e+00, 5.662599802017211914e-01, -5.764999985694885254e-02, 0.000000000000000000e+00, 5.798599720001220703e-01, -5.691000074148178101e-02, 0.000000000000000000e+00, 5.934100151062011719e-01, -5.606999993324279785e-02, 0.000000000000000000e+00, 6.069099903106689453e-01, -5.513999983668327332e-02, 0.000000000000000000e+00, 6.203399896621704102e-01, -5.412999913096427917e-02, 0.000000000000000000e+00, 6.336699724197387695e-01, -5.299999937415122986e-02, 0.000000000000000000e+00, 6.469699740409851074e-01, -5.175999924540519714e-02, 0.000000000000000000e+00, 6.602100133895874023e-01, -5.040999874472618103e-02, 0.000000000000000000e+00, 6.733599901199340820e-01, -4.895000159740447998e-02, 0.000000000000000000e+00, 6.864600181579589844e-01, -4.735999926924705505e-02, 0.000000000000000000e+00, 6.995599865913391113e-01, -4.563999921083450317e-02, 0.000000000000000000e+00, 7.126399874687194824e-01, -4.380000010132789612e-02, 0.000000000000000000e+00, 7.256699800491333008e-01, -4.183999821543693542e-02, 0.000000000000000000e+00, 7.386800050735473633e-01, -3.974999859929084778e-02, 0.000000000000000000e+00, 7.517099976539611816e-01, -3.751000016927719116e-02, 0.000000000000000000e+00, 7.647799849510192871e-01, -3.514999896287918091e-02, 0.000000000000000000e+00, 7.778900265693664551e-01, -3.265000134706497192e-02, 0.000000000000000000e+00, 7.911000251770019531e-01, -3.000999987125396729e-02, 0.000000000000000000e+00, 8.044499754905700684e-01, -2.724000066518783569e-02, 0.000000000000000000e+00, 8.179299831390380859e-01, -2.436999976634979248e-02, 0.000000000000000000e+00, 8.314700126647949219e-01, -2.143999934196472168e-02, 0.000000000000000000e+00, 8.449699878692626953e-01, -1.848999969661235809e-02, 0.000000000000000000e+00, 8.582699894905090332e-01, -1.561999972909688950e-02, 0.000000000000000000e+00, 8.712499737739562988e-01, -1.288999989628791809e-02, 0.000000000000000000e+00, 8.838800191879272461e-01, -1.033999957144260406e-02, 0.000000000000000000e+00, 8.960999846458435059e-01, -8.009999990463256836e-03, 0.000000000000000000e+00, 9.079300165176391602e-01, -5.919999908655881882e-03, 0.000000000000000000e+00, 9.193500280380249023e-01, -4.100000020116567612e-03, 0.000000000000000000e+00, 9.303799867630004883e-01, -2.559999935328960419e-03, 0.000000000000000000e+00, 9.410099983215332031e-01, -1.300000003539025784e-03, 0.000000000000000000e+00, 9.512299895286560059e-01, -3.199999919161200523e-04, 0.000000000000000000e+00, 9.610000252723693848e-01, 3.499999875202775002e-04, 0.000000000000000000e+00, 9.703599810600280762e-01, 7.300000288523733616e-04, 0.000000000000000000e+00, 9.792500138282775879e-01, 9.299999801442027092e-04, 0.000000000000000000e+00, 9.874500036239624023e-01, 9.399999980814754963e-04, 0.000000000000000000e+00, 9.950600266456604004e-01, 4.100000078324228525e-04, 0.000000000000000000e+00, 1.000000000000000000e+00, -3.100000030826777220e-04, 0.000000000000000000e+00, </LowerPnts>
+                </FileAirfoil>
+              </XSecCurve>
+            </XSec>
+          </XSec>
+          <XSec>
+            <ParmContainer>
+              <ID>IOYECFMXYO</ID>
+              <Name>XSec</Name>
+              <XSec>
+                <Area Value="8.712499999999998579e+00" ID="YBXJAGSIVPZ"/>
+                <Aspect Value="1.929411764705882160e+00" ID="TUMHIMIFUBP"/>
+                <Avg_Chord Value="2.125000000000000000e+00" ID="QOGGIGIBNCT"/>
+                <Dihedral Value="1.000000000000000000e+00" ID="ODIYVWUGOBJ"/>
+                <InCluster Value="8.000000000000000444e-01" ID="DTIKWBGATOO"/>
+                <InLEDihedral Value="-1.427030913393833866e-01" ID="LIZADFJKMON"/>
+                <InLEMode Value="0.000000000000000000e+00" ID="PRQLOCAHCXZ"/>
+                <InLEStrength Value="1.000000000000000000e+00" ID="FIYXLMZRLNC"/>
+                <InLESweep Value="4.448166831012287048e+00" ID="CKHDSTRPZDD"/>
+                <InTEDihedral Value="7.160440203620382915e-01" ID="TCSSEFGPFTH"/>
+                <InTEMode Value="0.000000000000000000e+00" ID="JIVWJRHJMZD"/>
+                <InTEStrength Value="1.000000000000000000e+00" ID="VGCBZDSFLGV"/>
+                <InTESweep Value="-3.214336018189442257e+00" ID="NJJNSZHDUTV"/>
+                <OutCluster Value="8.000000000000000444e-01" ID="QGWXIKWVUKM"/>
+                <OutLEDihedral Value="1.131534633674774193e-01" ID="FUVDLTVCDJB"/>
+                <OutLEMode Value="0.000000000000000000e+00" ID="ZAMYZTNJOEH"/>
+                <OutLEStrength Value="1.000000000000000000e+00" ID="EITKXUULWAK"/>
+                <OutLESweep Value="6.997972917223222566e+00" ID="EBHUWKWJOHW"/>
+                <OutTEDihedral Value="1.207634864578560202e-01" ID="JKWNRRKXLOW"/>
+                <OutTEMode Value="0.000000000000000000e+00" ID="YUROEEKBNUP"/>
+                <OutTEStrength Value="1.000000000000000000e+00" ID="NLBVMLXXMWK"/>
+                <OutTESweep Value="-3.246863203036610912e+00" ID="ANTHWYVZAIH"/>
+                <ProjectedSpan Value="4.099375550141203917e+00" ID="XFYTQRYKQBG"/>
+                <Root_Chord Value="2.399999999999999911e+00" ID="IDVQGMVBCCR"/>
+                <RotateMatchDideralFlag Value="0.000000000000000000e+00" ID="BRHQSWTBOKO"/>
+                <Sec_Sweep Value="-3.223643971456543689e+00" ID="YOATABSRWNT"/>
+                <Sec_Sweep_Location Value="1.000000000000000000e+00" ID="UEODCCETGWY"/>
+                <SectTess_U Value="2.200000000000000000e+01" ID="VKZTMIFYSIY"/>
+                <Span Value="4.099999999999999645e+00" ID="VKFXBXTDCHR"/>
+                <Sweep Value="4.450000000000000178e+00" ID="CCJBUXMSDMU"/>
+                <Sweep_Location Value="0.000000000000000000e+00" ID="POWQTCPTSUA"/>
+                <Taper Value="7.708333333333333703e-01" ID="CQQONMUTCFE"/>
+                <Tip_Chord Value="1.850000000000000089e+00" ID="ZPLBIAPFOUA"/>
+                <Twist Value="1.500000000000000000e+00" ID="LPNNFQMYMIK"/>
+                <TwistInXZPlaneFlag Value="0.000000000000000000e+00" ID="FJBIQIIBYVI"/>
+                <Twist_Location Value="2.500000000000000000e-01" ID="CBMGBNZNLCD"/>
+              </XSec>
+            </ParmContainer>
+            <XSec>
+              <Type>2</Type>
+              <GroupName>XSec</GroupName>
+              <DriverGroup>
+                <NumVar>8</NumVar>
+                <NumChoices>3</NumChoices>
+                <ChoiceVec>1, 5, 6, </ChoiceVec>
+              </DriverGroup>
+              <XSecCurve>
+                <ParmContainer>
+                  <ID>NHAEVQZFRC</ID>
+                  <Name>FileAirfoil</Name>
+                  <Cap>
+                    <LE_Cap_Length Value="1.000000000000000000e+00" ID="EVXMQDIHWOV"/>
+                    <LE_Cap_Offset Value="0.000000000000000000e+00" ID="YECSAZQMHYJ"/>
+                    <LE_Cap_Strength Value="5.000000000000000000e-01" ID="UHGHAYOCESG"/>
+                    <LE_Cap_Type Value="1.000000000000000000e+00" ID="EXTRCYRFRVC"/>
+                    <TE_Cap_Length Value="1.000000000000000000e+00" ID="LCBIPMHFJNH"/>
+                    <TE_Cap_Offset Value="0.000000000000000000e+00" ID="XHYBTNXPWWV"/>
+                    <TE_Cap_Strength Value="5.000000000000000000e-01" ID="DCQDUDXNNFR"/>
+                    <TE_Cap_Type Value="1.000000000000000000e+00" ID="NEQJDFLTZQR"/>
+                  </Cap>
+                  <Chevron>
+                    <AllSym Value="1.000000000000000000e+00" ID="CMEJKVMDTDO"/>
+                    <BottomAmplitude Value="1.000000000000000000e+00" ID="QIGQWQPJKJT"/>
+                    <Bottom_Angle Value="0.000000000000000000e+00" ID="BLNRDIZITXX"/>
+                    <Bottom_Slew Value="0.000000000000000000e+00" ID="JHRSSJADCFC"/>
+                    <Chevron_Type Value="0.000000000000000000e+00" ID="BPKUPGOTXKY"/>
+                    <LeftAmplitude Value="1.000000000000000000e+00" ID="KLMBJDIXMYR"/>
+                    <Left_Angle Value="0.000000000000000000e+00" ID="GFBJYYICZKG"/>
+                    <Left_Slew Value="0.000000000000000000e+00" ID="BMNQJWSFUII"/>
+                    <Number Value="8.000000000000000000e+00" ID="JKOGODRBYKR"/>
+                    <Off_Duty Value="0.000000000000000000e+00" ID="GZJTWKWAFVD"/>
+                    <On_Duty Value="0.000000000000000000e+00" ID="VNSZENTANCG"/>
+                    <Peak_Radius Value="0.000000000000000000e+00" ID="LIGHTXAYCHT"/>
+                    <RLSym Value="1.000000000000000000e+00" ID="XKJYUMTVXUA"/>
+                    <RightAmplitude Value="1.000000000000000000e+00" ID="YLOKKTAEIKJ"/>
+                    <Right_Angle Value="0.000000000000000000e+00" ID="RTSYJRSLHAW"/>
+                    <Right_Slew Value="0.000000000000000000e+00" ID="UTLPDHDAEXU"/>
+                    <TBSym Value="1.000000000000000000e+00" ID="KNGUEOATIKN"/>
+                    <TopAmplitude Value="1.000000000000000000e+00" ID="FHLPOGUPVBJ"/>
+                    <Top_Angle Value="0.000000000000000000e+00" ID="GYBJZPISESQ"/>
+                    <Top_Slew Value="0.000000000000000000e+00" ID="RZBVXQDFPKK"/>
+                    <Valley_Radius Value="0.000000000000000000e+00" ID="HBFMNWBZZQG"/>
+                    <W01_Center Value="2.500000000000000000e-01" ID="VTILFHSHZPC"/>
+                    <W01_Center_Guide Value="5.000000000000000000e+00" ID="KCXZFZQGGQF"/>
+                    <W01_End Value="5.000000000000000000e-01" ID="XVKRRXVSWSF"/>
+                    <W01_End_Guide Value="5.000000000000000000e+00" ID="IELXNFEMVMY"/>
+                    <W01_Mode Value="0.000000000000000000e+00" ID="BRNJKIEYWPZ"/>
+                    <W01_Start Value="0.000000000000000000e+00" ID="WGYDFWFCCFP"/>
+                    <W01_Start_Guide Value="5.000000000000000000e+00" ID="UBSUUOZWRDL"/>
+                    <W01_Width Value="5.000000000000000000e-01" ID="LRDAKNPELRK"/>
+                  </Chevron>
+                  <Close>
+                    <LE_Close_AbsRel Value="0.000000000000000000e+00" ID="ZUFDBWQKJRS"/>
+                    <LE_Close_Thick Value="0.000000000000000000e+00" ID="UMDRCWCLLVE"/>
+                    <LE_Close_Thick_Chord Value="0.000000000000000000e+00" ID="EXGSSJBCIXK"/>
+                    <LE_Close_Type Value="0.000000000000000000e+00" ID="UEBBQQIZDTO"/>
+                    <TE_Close_AbsRel Value="0.000000000000000000e+00" ID="NFULPBIGVIK"/>
+                    <TE_Close_Thick Value="1.331999979811371304e-03" ID="JDQXVIUPYOX"/>
+                    <TE_Close_Thick_Chord Value="7.199999890872277319e-04" ID="XBYCQZZNNMX"/>
+                    <TE_Close_Type Value="0.000000000000000000e+00" ID="GVGBAIZYXOH"/>
+                  </Close>
+                  <Flap>
+                    <TE_Flap_AbsRel Value="1.000000000000000000e+00" ID="WQYBVJEQPYE"/>
+                    <TE_Flap_DT Value="0.000000000000000000e+00" ID="GWAMWDKGFOS"/>
+                    <TE_Flap_Deflection Value="0.000000000000000000e+00" ID="TSAEQMFDEPH"/>
+                    <TE_Flap_Flag Value="0.000000000000000000e+00" ID="THFCHLDFOLA"/>
+                    <TE_Flap_T Value="2.000000000000000111e-01" ID="WYGVOTNKENI"/>
+                    <TE_Flap_Type Value="0.000000000000000000e+00" ID="JZSMYHEQUWU"/>
+                    <TE_Flap_X Value="0.000000000000000000e+00" ID="ETXQCQTMSVN"/>
+                    <TE_Flap_X_Chord Value="2.000000000000000111e-01" ID="MLDOOQEUVBB"/>
+                    <TE_Flap_Y_Frc Value="5.000000000000000000e-01" ID="INXGOIGEPWJ"/>
+                  </Flap>
+                  <Trim>
+                    <LE_Trim_AbsRel Value="0.000000000000000000e+00" ID="ROGNRLTGEGI"/>
+                    <LE_Trim_Thick Value="0.000000000000000000e+00" ID="UWOBTFLCUHP"/>
+                    <LE_Trim_Thick_Chord Value="0.000000000000000000e+00" ID="HEBBEKUPNHK"/>
+                    <LE_Trim_Type Value="0.000000000000000000e+00" ID="WATRNBGTVZU"/>
+                    <LE_Trim_X Value="0.000000000000000000e+00" ID="EQIZQJYQLJW"/>
+                    <LE_Trim_X_Chord Value="0.000000000000000000e+00" ID="RJIFISALDQY"/>
+                    <TE_Trim_AbsRel Value="0.000000000000000000e+00" ID="RGUJVZHXHTZ"/>
+                    <TE_Trim_Thick Value="1.331999979811371304e-03" ID="REXVZMWQTND"/>
+                    <TE_Trim_Thick_Chord Value="7.199999890872277319e-04" ID="RXJAKSEGITS"/>
+                    <TE_Trim_Type Value="0.000000000000000000e+00" ID="EDWKRAJFCKK"/>
+                    <TE_Trim_X Value="0.000000000000000000e+00" ID="NSAUJTJDBAW"/>
+                    <TE_Trim_X_Chord Value="0.000000000000000000e+00" ID="UZCJXNPFIBT"/>
+                  </Trim>
+                  <XSecCurve>
+                    <Area Value="3.522677662877394256e-01" ID="NIEENAWPPWW"/>
+                    <BaseThickChord Value="1.507095832969362337e-01" ID="XHZADOVEWXE"/>
+                    <Chord Value="1.850000000000000089e+00" ID="DXJDUAOICBI"/>
+                    <DeltaX Value="0.000000000000000000e+00" ID="YYSGEJVFHOI"/>
+                    <DeltaY Value="0.000000000000000000e+00" ID="NZDRXWXLCSZ"/>
+                    <FitDegree Value="7.000000000000000000e+00" ID="QUVOSUVTLRS"/>
+                    <HWRatio Value="1.507095832969362337e-01" ID="QNFJYLQQHWZ"/>
+                    <Invert Value="0.000000000000000000e+00" ID="TODTPKTQZVJ"/>
+                    <Scale Value="1.000000000000000000e+00" ID="KPRGITHGGFE"/>
+                    <ShiftLE Value="0.000000000000000000e+00" ID="FDWBBQKEGBP"/>
+                    <Theta Value="0.000000000000000000e+00" ID="NPFJMUPTDPC"/>
+                    <ThickChord Value="1.507095832969362337e-01" ID="HXBMMJZLDPN"/>
+                  </XSecCurve>
+                  <XSecCurve_Background>
+                    <XSecFlipImageFlag Value="0.000000000000000000e+00" ID="JQFHDMLKCAK"/>
+                    <XSecImageFlag Value="0.000000000000000000e+00" ID="RRNBOJHBKTI"/>
+                    <XSecImageH Value="1.000000000000000000e+00" ID="PBESGCUBHKV"/>
+                    <XSecImagePreserveAR Value="1.000000000000000000e+00" ID="OOUVHIGSMZD"/>
+                    <XSecImageW Value="1.000000000000000000e+00" ID="GQPTKOCNAAJ"/>
+                    <XSecImageXOffset Value="0.000000000000000000e+00" ID="LCZRKOHLLCZ"/>
+                    <XSecImageYOffset Value="0.000000000000000000e+00" ID="UUAQSYPKQJH"/>
+                    <XSecLockImageFlag Value="0.000000000000000000e+00" ID="DCKWIRHVTUT"/>
+                  </XSecCurve_Background>
+                </ParmContainer>
+                <XSecCurve>
+                  <Type>12</Type>
+                  <GroupName>XSecCurve</GroupName>
+                  <XSecCurveDriverGroup>
+                    <NumVar>4</NumVar>
+                    <NumChoices>2</NumChoices>
+                    <ChoiceVec>0, 2, </ChoiceVec>
+                  </XSecCurveDriverGroup>
+                </XSecCurve>
+                <FileAirfoil>
+                  <AirfoilName>1-150-31-00</AirfoilName>
+                  <UpperPnts>4.999999873689375818e-05, 3.600000054575502872e-04, 0.000000000000000000e+00, 1.699999993434175849e-04, 1.780000049620866776e-03, 0.000000000000000000e+00, 4.400000034365803003e-04, 3.259999910369515419e-03, 0.000000000000000000e+00, 8.399999933317303658e-04, 4.800000227987766266e-03, 0.000000000000000000e+00, 1.359999994747340679e-03, 6.399999838322401047e-03, 0.000000000000000000e+00, 2.020000014454126358e-03, 8.080000057816505432e-03, 0.000000000000000000e+00, 2.820000052452087402e-03, 9.840000420808792114e-03, 0.000000000000000000e+00, 3.770000068470835686e-03, 1.168000046163797379e-02, 0.000000000000000000e+00, 4.869999829679727554e-03, 1.362000033259391785e-02, 0.000000000000000000e+00, 6.159999873489141464e-03, 1.565999910235404968e-02, 0.000000000000000000e+00, 7.689999882131814957e-03, 1.778000034391880035e-02, 0.000000000000000000e+00, 9.499999694526195526e-03, 1.999999955296516418e-02, 0.000000000000000000e+00, 1.161000039428472519e-02, 2.232000045478343964e-02, 0.000000000000000000e+00, 1.408999972045421600e-02, 2.476999908685684204e-02, 0.000000000000000000e+00, 1.696999929845333099e-02, 2.735999971628189087e-02, 0.000000000000000000e+00, 2.033000066876411438e-02, 3.013000078499317169e-02, 0.000000000000000000e+00, 2.424000017344951630e-02, 3.308000043034553528e-02, 0.000000000000000000e+00, 2.878000028431415558e-02, 3.624000027775764465e-02, 0.000000000000000000e+00, 3.401000052690505981e-02, 3.959000110626220703e-02, 0.000000000000000000e+00, 3.999000042676925659e-02, 4.312000051140785217e-02, 0.000000000000000000e+00, 4.676000028848648071e-02, 4.678000137209892273e-02, 0.000000000000000000e+00, 5.426999926567077637e-02, 5.054000020027160645e-02, 0.000000000000000000e+00, 6.247999891638755798e-02, 5.432000011205673218e-02, 0.000000000000000000e+00, 7.129999995231628418e-02, 5.807000026106834412e-02, 0.000000000000000000e+00, 8.062999695539474487e-02, 6.173999980092048645e-02, 0.000000000000000000e+00, 9.040000289678573608e-02, 6.528999656438827515e-02, 0.000000000000000000e+00, 1.005100011825561523e-01, 6.870000064373016357e-02, 0.000000000000000000e+00, 1.109300032258033752e-01, 7.196000218391418457e-02, 0.000000000000000000e+00, 1.216000020503997803e-01, 7.506000250577926636e-02, 0.000000000000000000e+00, 1.324699968099594116e-01, 7.800000160932540894e-02, 0.000000000000000000e+00, 1.435099989175796509e-01, 8.076000213623046875e-02, 0.000000000000000000e+00, 1.547199934720993042e-01, 8.336000144481658936e-02, 0.000000000000000000e+00, 1.660799980163574219e-01, 8.579999953508377075e-02, 0.000000000000000000e+00, 1.775300055742263794e-01, 8.809000253677368164e-02, 0.000000000000000000e+00, 1.890899986028671265e-01, 9.021999686956405640e-02, 0.000000000000000000e+00, 2.007299959659576416e-01, 9.218999743461608887e-02, 0.000000000000000000e+00, 2.124499976634979248e-01, 9.402000159025192261e-02, 0.000000000000000000e+00, 2.242400050163269043e-01, 9.570000320672988892e-02, 0.000000000000000000e+00, 2.360800057649612427e-01, 9.722000360488891602e-02, 0.000000000000000000e+00, 2.479899972677230835e-01, 9.860999882221221924e-02, 0.000000000000000000e+00, 2.599300146102905273e-01, 9.985999763011932373e-02, 0.000000000000000000e+00, 2.718999981880187988e-01, 1.009700000286102295e-01, 0.000000000000000000e+00, 2.839100062847137451e-01, 1.019299998879432678e-01, 0.000000000000000000e+00, 2.959600090980529785e-01, 1.027600020170211792e-01, 0.000000000000000000e+00, 3.080399930477142334e-01, 1.034599989652633667e-01, 0.000000000000000000e+00, 3.201499879360198975e-01, 1.040199995040893555e-01, 0.000000000000000000e+00, 3.322899937629699707e-01, 1.044500023126602173e-01, 0.000000000000000000e+00, 3.444499969482421875e-01, 1.047599986195564270e-01, 0.000000000000000000e+00, 3.566600084304809570e-01, 1.049299985170364380e-01, 0.000000000000000000e+00, 3.689100146293640137e-01, 1.049899980425834656e-01, 0.000000000000000000e+00, 3.811599910259246826e-01, 1.049299985170364380e-01, 0.000000000000000000e+00, 3.934299945831298828e-01, 1.047599986195564270e-01, 0.000000000000000000e+00, 4.057100117206573486e-01, 1.044699996709823608e-01, 0.000000000000000000e+00, 4.180000126361846924e-01, 1.040600016713142395e-01, 0.000000000000000000e+00, 4.303100109100341797e-01, 1.035400032997131348e-01, 0.000000000000000000e+00, 4.426299929618835449e-01, 1.029200032353401184e-01, 0.000000000000000000e+00, 4.549199938774108887e-01, 1.021799966692924500e-01, 0.000000000000000000e+00, 4.672099947929382324e-01, 1.013299971818923950e-01, 0.000000000000000000e+00, 4.795100092887878418e-01, 1.003699973225593567e-01, 0.000000000000000000e+00, 4.918200075626373291e-01, 9.929999709129333496e-02, 0.000000000000000000e+00, 5.041199922561645508e-01, 9.813000261783599854e-02, 0.000000000000000000e+00, 5.164499878883361816e-01, 9.684000164270401001e-02, 0.000000000000000000e+00, 5.287899971008300781e-01, 9.544999897480010986e-02, 0.000000000000000000e+00, 5.411499738693237305e-01, 9.396000206470489502e-02, 0.000000000000000000e+00, 5.535299777984619141e-01, 9.237000346183776855e-02, 0.000000000000000000e+00, 5.659400224685668945e-01, 9.068000316619873047e-02, 0.000000000000000000e+00, 5.783799886703491211e-01, 8.889999985694885254e-02, 0.000000000000000000e+00, 5.908499956130981445e-01, 8.703999966382980347e-02, 0.000000000000000000e+00, 6.033300161361694336e-01, 8.511000126600265503e-02, 0.000000000000000000e+00, 6.158099770545959473e-01, 8.310999721288681030e-02, 0.000000000000000000e+00, 6.282600164413452148e-01, 8.102999627590179443e-02, 0.000000000000000000e+00, 6.407200098037719727e-01, 7.886999845504760742e-02, 0.000000000000000000e+00, 6.532099843025207520e-01, 7.662999629974365234e-02, 0.000000000000000000e+00, 6.657099723815917969e-01, 7.432000339031219482e-02, 0.000000000000000000e+00, 6.782000064849853516e-01, 7.195000350475311279e-02, 0.000000000000000000e+00, 6.906899809837341309e-01, 6.950999796390533447e-02, 0.000000000000000000e+00, 7.032300233840942383e-01, 6.700000166893005371e-02, 0.000000000000000000e+00, 7.158200144767761230e-01, 6.441999971866607666e-02, 0.000000000000000000e+00, 7.284299731254577637e-01, 6.179999932646751404e-02, 0.000000000000000000e+00, 7.410799860954284668e-01, 5.911000072956085205e-02, 0.000000000000000000e+00, 7.537999749183654785e-01, 5.638999864459037781e-02, 0.000000000000000000e+00, 7.665399909019470215e-01, 5.363000184297561646e-02, 0.000000000000000000e+00, 7.793099880218505859e-01, 5.085000023245811462e-02, 0.000000000000000000e+00, 7.921000123023986816e-01, 4.803000018000602722e-02, 0.000000000000000000e+00, 8.049299716949462891e-01, 4.520000144839286804e-02, 0.000000000000000000e+00, 8.177800178527832031e-01, 4.236000031232833862e-02, 0.000000000000000000e+00, 8.306099772453308105e-01, 3.951000049710273743e-02, 0.000000000000000000e+00, 8.434299826622009277e-01, 3.664999827742576599e-02, 0.000000000000000000e+00, 8.562499880790710449e-01, 3.378000110387802124e-02, 0.000000000000000000e+00, 8.690400123596191406e-01, 3.091000020503997803e-02, 0.000000000000000000e+00, 8.817800283432006836e-01, 2.803000062704086304e-02, 0.000000000000000000e+00, 8.944699764251708984e-01, 2.514000050723552704e-02, 0.000000000000000000e+00, 9.071300029754638672e-01, 2.222999930381774902e-02, 0.000000000000000000e+00, 9.197099804878234863e-01, 1.930000074207782745e-02, 0.000000000000000000e+00, 9.321900010108947754e-01, 1.635999977588653564e-02, 0.000000000000000000e+00, 9.445099830627441406e-01, 1.343999989330768585e-02, 0.000000000000000000e+00, 9.564399719238281250e-01, 1.057999953627586365e-02, 0.000000000000000000e+00, 9.677399992942810059e-01, 7.849999703466892242e-03, 0.000000000000000000e+00, 9.781100153923034668e-01, 5.390000063925981522e-03, 0.000000000000000000e+00, 9.873099923133850098e-01, 3.250000067055225372e-03, 0.000000000000000000e+00, 9.953100085258483887e-01, 1.260000048205256462e-03, 0.000000000000000000e+00, 1.000000000000000000e+00, -1.999999949475750327e-05, 0.000000000000000000e+00, </UpperPnts>
+                  <LowerPnts>4.999999873689375818e-05, 3.600000054575502872e-04, 0.000000000000000000e+00, 9.000000136438757181e-05, -1.030000043101608753e-03, 0.000000000000000000e+00, 3.199999919161200523e-04, -2.439999952912330627e-03, 0.000000000000000000e+00, 7.900000200606882572e-04, -3.839999902993440628e-03, 0.000000000000000000e+00, 1.539999968372285366e-03, -5.179999861866235733e-03, 0.000000000000000000e+00, 2.529999939724802971e-03, -6.440000142902135849e-03, 0.000000000000000000e+00, 3.729999996721744537e-03, -7.650000043213367462e-03, 0.000000000000000000e+00, 5.150000099092721939e-03, -8.770000189542770386e-03, 0.000000000000000000e+00, 6.779999937862157822e-03, -9.829999879002571106e-03, 0.000000000000000000e+00, 8.620000444352626801e-03, -1.083999965339899063e-02, 0.000000000000000000e+00, 1.068999990820884705e-02, -1.183000020682811737e-02, 0.000000000000000000e+00, 1.300999987870454788e-02, -1.278000045567750931e-02, 0.000000000000000000e+00, 1.563999988138675690e-02, -1.374000031501054764e-02, 0.000000000000000000e+00, 1.861999928951263428e-02, -1.470999978482723236e-02, 0.000000000000000000e+00, 2.202999964356422424e-02, -1.570999994874000549e-02, 0.000000000000000000e+00, 2.596000023186206818e-02, -1.675999909639358521e-02, 0.000000000000000000e+00, 3.054000064730644226e-02, -1.785999909043312073e-02, 0.000000000000000000e+00, 3.592000156641006470e-02, -1.903999969363212585e-02, 0.000000000000000000e+00, 4.225999861955642700e-02, -2.029000036418437958e-02, 0.000000000000000000e+00, 4.969999939203262329e-02, -2.160999923944473267e-02, 0.000000000000000000e+00, 5.829000100493431091e-02, -2.300000004470348358e-02, 0.000000000000000000e+00, 6.798999756574630737e-02, -2.441000007092952728e-02, 0.000000000000000000e+00, 7.861000299453735352e-02, -2.583000063896179199e-02, 0.000000000000000000e+00, 8.991999924182891846e-02, -2.721999958157539368e-02, 0.000000000000000000e+00, 1.017099991440773010e-01, -2.854000031948089600e-02, 0.000000000000000000e+00, 1.138200014829635620e-01, -2.978999912738800049e-02, 0.000000000000000000e+00, 1.261799931526184082e-01, -3.098000027239322662e-02, 0.000000000000000000e+00, 1.386999934911727905e-01, -3.210999816656112671e-02, 0.000000000000000000e+00, 1.512999981641769409e-01, -3.319000080227851868e-02, 0.000000000000000000e+00, 1.639399975538253784e-01, -3.418999910354614258e-02, 0.000000000000000000e+00, 1.766699999570846558e-01, -3.514000028371810913e-02, 0.000000000000000000e+00, 1.894800066947937012e-01, -3.604000061750411987e-02, 0.000000000000000000e+00, 2.023199945688247681e-01, -3.691000118851661682e-02, 0.000000000000000000e+00, 2.151699960231781006e-01, -3.773000091314315796e-02, 0.000000000000000000e+00, 2.280399948358535767e-01, -3.849999979138374329e-02, 0.000000000000000000e+00, 2.409400045871734619e-01, -3.923999890685081482e-02, 0.000000000000000000e+00, 2.538599967956542969e-01, -3.993999958038330078e-02, 0.000000000000000000e+00, 2.668099999427795410e-01, -4.061000049114227295e-02, 0.000000000000000000e+00, 2.797600030899047852e-01, -4.123999923467636108e-02, 0.000000000000000000e+00, 2.927300035953521729e-01, -4.183999821543693542e-02, 0.000000000000000000e+00, 3.056899905204772949e-01, -4.241000115871429443e-02, 0.000000000000000000e+00, 3.186500072479248047e-01, -4.295000061392784119e-02, 0.000000000000000000e+00, 3.316400051116943359e-01, -4.345000162720680237e-02, 0.000000000000000000e+00, 3.446199893951416016e-01, -4.393000155687332153e-02, 0.000000000000000000e+00, 3.575800061225891113e-01, -4.438000172376632690e-02, 0.000000000000000000e+00, 3.705300092697143555e-01, -4.478000104427337646e-02, 0.000000000000000000e+00, 3.835000097751617432e-01, -4.515000060200691223e-02, 0.000000000000000000e+00, 3.964599967002868652e-01, -4.549999907612800598e-02, 0.000000000000000000e+00, 4.093999862670898438e-01, -4.580000042915344238e-02, 0.000000000000000000e+00, 4.223499894142150879e-01, -4.606999829411506653e-02, 0.000000000000000000e+00, 4.353100061416625977e-01, -4.630000144243240356e-02, 0.000000000000000000e+00, 4.482499957084655762e-01, -4.650000110268592834e-02, 0.000000000000000000e+00, 4.611699879169464111e-01, -4.665999859571456909e-02, 0.000000000000000000e+00, 4.740799963474273682e-01, -4.678000137209892273e-02, 0.000000000000000000e+00, 4.869799911975860596e-01, -4.685999825596809387e-02, 0.000000000000000000e+00, 4.998599886894226074e-01, -4.690000042319297791e-02, 0.000000000000000000e+00, 5.127300024032592773e-01, -4.689000174403190613e-02, 0.000000000000000000e+00, 5.255799889564514160e-01, -4.682999849319458008e-02, 0.000000000000000000e+00, 5.384100079536437988e-01, -4.672000184655189514e-02, 0.000000000000000000e+00, 5.512099862098693848e-01, -4.656999930739402771e-02, 0.000000000000000000e+00, 5.639700293540954590e-01, -4.636000096797943115e-02, 0.000000000000000000e+00, 5.767099857330322266e-01, -4.608000069856643677e-02, 0.000000000000000000e+00, 5.894100069999694824e-01, -4.574999958276748657e-02, 0.000000000000000000e+00, 6.020799875259399414e-01, -4.535000026226043701e-02, 0.000000000000000000e+00, 6.147000193595886230e-01, -4.487999901175498962e-02, 0.000000000000000000e+00, 6.272799968719482422e-01, -4.433000087738037109e-02, 0.000000000000000000e+00, 6.398000121116638184e-01, -4.371000081300735474e-02, 0.000000000000000000e+00, 6.522799730300903320e-01, -4.300000146031379700e-02, 0.000000000000000000e+00, 6.646999716758728027e-01, -4.219999909400939941e-02, 0.000000000000000000e+00, 6.770399808883666992e-01, -4.129999876022338867e-02, 0.000000000000000000e+00, 6.893299818038940430e-01, -4.030000045895576477e-02, 0.000000000000000000e+00, 7.015699744224548340e-01, -3.919000178575515747e-02, 0.000000000000000000e+00, 7.137500047683715820e-01, -3.796999901533126831e-02, 0.000000000000000000e+00, 7.258700132369995117e-01, -3.663999959826469421e-02, 0.000000000000000000e+00, 7.379400134086608887e-01, -3.517000004649162292e-02, 0.000000000000000000e+00, 7.499899864196777344e-01, -3.356999903917312622e-02, 0.000000000000000000e+00, 7.620300054550170898e-01, -3.184000030159950256e-02, 0.000000000000000000e+00, 7.740899920463562012e-01, -2.996999956667423248e-02, 0.000000000000000000e+00, 7.861899733543395996e-01, -2.796999923884868622e-02, 0.000000000000000000e+00, 7.983700037002563477e-01, -2.583000063896179199e-02, 0.000000000000000000e+00, 8.106600046157836914e-01, -2.356999926269054413e-02, 0.000000000000000000e+00, 8.230699896812438965e-01, -2.119999937713146210e-02, 0.000000000000000000e+00, 8.355900049209594727e-01, -1.875000074505805969e-02, 0.000000000000000000e+00, 8.481500148773193359e-01, -1.627000048756599426e-02, 0.000000000000000000e+00, 8.606500029563903809e-01, -1.379999984055757523e-02, 0.000000000000000000e+00, 8.729799985885620117e-01, -1.142999995499849319e-02, 0.000000000000000000e+00, 8.850600123405456543e-01, -9.180000051856040955e-03, 0.000000000000000000e+00, 8.968899846076965332e-01, -7.100000046193599701e-03, 0.000000000000000000e+00, 9.084600210189819336e-01, -5.229999776929616928e-03, 0.000000000000000000e+00, 9.197599887847900391e-01, -3.569999942556023598e-03, 0.000000000000000000e+00, 9.308000206947326660e-01, -2.169999992474913597e-03, 0.000000000000000000e+00, 9.415599703788757324e-01, -1.019999966956675053e-03, 0.000000000000000000e+00, 9.520000219345092773e-01, -1.400000037392601371e-04, 0.000000000000000000e+00, 9.619899988174438477e-01, 4.400000034365803003e-04, 0.000000000000000000e+00, 9.715700149536132812e-01, 7.200000109151005745e-04, 0.000000000000000000e+00, 9.805399775505065918e-01, 8.800000068731606007e-04, 0.000000000000000000e+00, 9.883999824523925781e-01, 8.200000156648457050e-04, 0.000000000000000000e+00, 9.954599738121032715e-01, 1.300000003539025784e-04, 0.000000000000000000e+00, 1.000000000000000000e+00, -7.399999885819852352e-04, 0.000000000000000000e+00, </LowerPnts>
+                </FileAirfoil>
+              </XSecCurve>
+            </XSec>
+          </XSec>
+          <XSec>
+            <ParmContainer>
+              <ID>ZVEJHWNFCD</ID>
+              <Name>XSec</Name>
+              <XSec>
+                <Area Value="5.849999999999999645e+00" ID="HYQUWBONJZO"/>
+                <Aspect Value="2.600000000000000089e+00" ID="ZRCOSMVSEVH"/>
+                <Avg_Chord Value="1.500000000000000000e+00" ID="QWTSEONARZJ"/>
+                <Dihedral Value="1.000000000000000000e+00" ID="JLWDLYZJSCU"/>
+                <InCluster Value="8.000000000000000444e-01" ID="FDMGMFJFBGE"/>
+                <InLEDihedral Value="1.131534633674774193e-01" ID="MPPGJZBYSVA"/>
+                <InLEMode Value="0.000000000000000000e+00" ID="EQPTDTSVNOT"/>
+                <InLEStrength Value="1.000000000000000000e+00" ID="ZJANLICPHJO"/>
+                <InLESweep Value="6.997972917223222566e+00" ID="GFKGZNKWLDW"/>
+                <InTEDihedral Value="1.207634864578560202e-01" ID="HBBJIQPBLUA"/>
+                <InTEMode Value="0.000000000000000000e+00" ID="YVKYNHHKUYC"/>
+                <InTEStrength Value="1.000000000000000000e+00" ID="VQSETCLEKLD"/>
+                <InTESweep Value="-3.246863203036610912e+00" ID="DWUMGUQCDSZ"/>
+                <OutCluster Value="2.500000000000000000e-01" ID="VLIARGKUQMY"/>
+                <OutLEDihedral Value="1.131534633674774193e-01" ID="KIAUBQFMPJE"/>
+                <OutLEMode Value="0.000000000000000000e+00" ID="NCTTHCXLFEV"/>
+                <OutLEStrength Value="1.000000000000000000e+00" ID="ZVZJOCKHEFX"/>
+                <OutLESweep Value="6.997972917223222566e+00" ID="YFMRRGTXTZU"/>
+                <OutTEDihedral Value="1.207634864578560202e-01" ID="BJBTYDYWAQQ"/>
+                <OutTEMode Value="0.000000000000000000e+00" ID="SLBYAYLMWRS"/>
+                <OutTEStrength Value="1.000000000000000000e+00" ID="QSWQBDONOGX"/>
+                <OutTESweep Value="-3.246863203036610912e+00" ID="JAFIZPPZTPN"/>
+                <ProjectedSpan Value="3.899406011109925796e+00" ID="NMHSMJRLXCC"/>
+                <Root_Chord Value="1.850000000000000089e+00" ID="TEWJVPWQBUT"/>
+                <RotateMatchDideralFlag Value="0.000000000000000000e+00" ID="NVNHLGUTGVF"/>
+                <Sec_Sweep Value="-3.245345578376225948e+00" ID="WSFQARKNAER"/>
+                <Sec_Sweep_Location Value="1.000000000000000000e+00" ID="BKLQWPWTTMP"/>
+                <SectTess_U Value="2.400000000000000000e+01" ID="RCAEGODEBTP"/>
+                <Span Value="3.899999999999999911e+00" ID="VTBFVRRRZEI"/>
+                <Sweep Value="7.000000000000000000e+00" ID="FNTBCPTVKTF"/>
+                <Sweep_Location Value="0.000000000000000000e+00" ID="QPSBCUQTXCN"/>
+                <Taper Value="6.216216216216214896e-01" ID="XGRARXGCSTM"/>
+                <Tip_Chord Value="1.149999999999999911e+00" ID="SWIBUKHRWAH"/>
+                <Twist Value="1.500000000000000000e+00" ID="JHWDZCNIYSO"/>
+                <TwistInXZPlaneFlag Value="0.000000000000000000e+00" ID="PODXQFIAKTU"/>
+                <Twist_Location Value="2.500000000000000000e-01" ID="RDAQONOURQS"/>
+              </XSec>
+            </ParmContainer>
+            <XSec>
+              <Type>2</Type>
+              <GroupName>XSec</GroupName>
+              <DriverGroup>
+                <NumVar>8</NumVar>
+                <NumChoices>3</NumChoices>
+                <ChoiceVec>1, 5, 6, </ChoiceVec>
+              </DriverGroup>
+              <XSecCurve>
+                <ParmContainer>
+                  <ID>IPUIHIXLRS</ID>
+                  <Name>FileAirfoil</Name>
+                  <Cap>
+                    <LE_Cap_Length Value="1.000000000000000000e+00" ID="MMVKDOGBPFL"/>
+                    <LE_Cap_Offset Value="0.000000000000000000e+00" ID="SBMCRNWCBBF"/>
+                    <LE_Cap_Strength Value="5.000000000000000000e-01" ID="ZIBEKVUVRUS"/>
+                    <LE_Cap_Type Value="1.000000000000000000e+00" ID="QOQYXSJSZMD"/>
+                    <TE_Cap_Length Value="1.000000000000000000e+00" ID="MNKIBRXPBKX"/>
+                    <TE_Cap_Offset Value="0.000000000000000000e+00" ID="FYXKTZDYUBD"/>
+                    <TE_Cap_Strength Value="5.000000000000000000e-01" ID="RIRREWNSQCT"/>
+                    <TE_Cap_Type Value="1.000000000000000000e+00" ID="DJQFBNJKLBE"/>
+                  </Cap>
+                  <Chevron>
+                    <AllSym Value="1.000000000000000000e+00" ID="IVYGKEZTHNV"/>
+                    <BottomAmplitude Value="1.000000000000000000e+00" ID="ZTGNXTZWTOE"/>
+                    <Bottom_Angle Value="0.000000000000000000e+00" ID="JCUOMNKULUK"/>
+                    <Bottom_Slew Value="0.000000000000000000e+00" ID="WAWBEFHBEVK"/>
+                    <Chevron_Type Value="0.000000000000000000e+00" ID="JRCUMBPDLKC"/>
+                    <LeftAmplitude Value="1.000000000000000000e+00" ID="AAXIDOVLARK"/>
+                    <Left_Angle Value="0.000000000000000000e+00" ID="TPDOIOJHZMV"/>
+                    <Left_Slew Value="0.000000000000000000e+00" ID="LBHZDZWKVDS"/>
+                    <Number Value="8.000000000000000000e+00" ID="YQQBXLBGWZW"/>
+                    <Off_Duty Value="0.000000000000000000e+00" ID="DTKEWCUVZJB"/>
+                    <On_Duty Value="0.000000000000000000e+00" ID="VIKYUWZJUGT"/>
+                    <Peak_Radius Value="0.000000000000000000e+00" ID="GVDIPGVNTHH"/>
+                    <RLSym Value="1.000000000000000000e+00" ID="TWWXEXKIOAZ"/>
+                    <RightAmplitude Value="1.000000000000000000e+00" ID="IDAJTUFTDAQ"/>
+                    <Right_Angle Value="0.000000000000000000e+00" ID="YIWPKMJRLGJ"/>
+                    <Right_Slew Value="0.000000000000000000e+00" ID="ZTNWBDTSCGV"/>
+                    <TBSym Value="1.000000000000000000e+00" ID="BCMMNRLWFAQ"/>
+                    <TopAmplitude Value="1.000000000000000000e+00" ID="QVTINHTLMBL"/>
+                    <Top_Angle Value="0.000000000000000000e+00" ID="PKSXPJIHUOZ"/>
+                    <Top_Slew Value="0.000000000000000000e+00" ID="LFZITBVPRRX"/>
+                    <Valley_Radius Value="0.000000000000000000e+00" ID="UFOOKECUIBW"/>
+                    <W01_Center Value="2.500000000000000000e-01" ID="JSWPXFFXAXO"/>
+                    <W01_Center_Guide Value="5.000000000000000000e+00" ID="DFMOSAGELTS"/>
+                    <W01_End Value="5.000000000000000000e-01" ID="GSBPZMZMOIH"/>
+                    <W01_End_Guide Value="5.000000000000000000e+00" ID="JVEJVFFPBUU"/>
+                    <W01_Mode Value="0.000000000000000000e+00" ID="JVVZNDIIZHS"/>
+                    <W01_Start Value="0.000000000000000000e+00" ID="MYLKXJHZAAF"/>
+                    <W01_Start_Guide Value="5.000000000000000000e+00" ID="DSUPQYTKJIK"/>
+                    <W01_Width Value="5.000000000000000000e-01" ID="ZXGFENXJLBD"/>
+                  </Chevron>
+                  <Close>
+                    <LE_Close_AbsRel Value="0.000000000000000000e+00" ID="RBWLHTNZNTW"/>
+                    <LE_Close_Thick Value="0.000000000000000000e+00" ID="RQSUJLQXXIT"/>
+                    <LE_Close_Thick_Chord Value="0.000000000000000000e+00" ID="QVAWHLGXFZX"/>
+                    <LE_Close_Type Value="0.000000000000000000e+00" ID="WORDCCIMEGG"/>
+                    <TE_Close_AbsRel Value="0.000000000000000000e+00" ID="GVUKHTGOMPS"/>
+                    <TE_Close_Thick Value="8.279999874503118917e-04" ID="CUCUCJXOJBB"/>
+                    <TE_Close_Thick_Chord Value="7.199999890872278404e-04" ID="LNKBEJAYGEI"/>
+                    <TE_Close_Type Value="0.000000000000000000e+00" ID="IHDXPPANKSW"/>
+                  </Close>
+                  <Flap>
+                    <TE_Flap_AbsRel Value="1.000000000000000000e+00" ID="THZNEXCZBUX"/>
+                    <TE_Flap_DT Value="0.000000000000000000e+00" ID="RCMKHARBPED"/>
+                    <TE_Flap_Deflection Value="0.000000000000000000e+00" ID="TJKSLPKKORC"/>
+                    <TE_Flap_Flag Value="0.000000000000000000e+00" ID="YEKKEQMETCH"/>
+                    <TE_Flap_T Value="2.000000000000000111e-01" ID="CHCZTHILNZV"/>
+                    <TE_Flap_Type Value="0.000000000000000000e+00" ID="CABGMBTATBS"/>
+                    <TE_Flap_X Value="0.000000000000000000e+00" ID="OMGZGFHXYMV"/>
+                    <TE_Flap_X_Chord Value="2.000000000000000111e-01" ID="YIAODABQJOF"/>
+                    <TE_Flap_Y_Frc Value="5.000000000000000000e-01" ID="XVPVHYEGGDZ"/>
+                  </Flap>
+                  <Trim>
+                    <LE_Trim_AbsRel Value="0.000000000000000000e+00" ID="ITXUEVMHPFW"/>
+                    <LE_Trim_Thick Value="0.000000000000000000e+00" ID="ZPWNHLPCYUD"/>
+                    <LE_Trim_Thick_Chord Value="0.000000000000000000e+00" ID="ZBYSDVJFEMB"/>
+                    <LE_Trim_Type Value="0.000000000000000000e+00" ID="ORHAUXQUDKA"/>
+                    <LE_Trim_X Value="0.000000000000000000e+00" ID="LHXKKMJLRIJ"/>
+                    <LE_Trim_X_Chord Value="0.000000000000000000e+00" ID="MSZEMGEMTNE"/>
+                    <TE_Trim_AbsRel Value="0.000000000000000000e+00" ID="WTNALZIBUWQ"/>
+                    <TE_Trim_Thick Value="8.279999874503118917e-04" ID="EMCKUQMJWIX"/>
+                    <TE_Trim_Thick_Chord Value="7.199999890872278404e-04" ID="CDMWJKWJTEJ"/>
+                    <TE_Trim_Type Value="0.000000000000000000e+00" ID="TCCIGGEZKTM"/>
+                    <TE_Trim_X Value="0.000000000000000000e+00" ID="TAEEAXYSPPK"/>
+                    <TE_Trim_X_Chord Value="0.000000000000000000e+00" ID="JEADWBIRSJX"/>
+                  </Trim>
+                  <XSecCurve>
+                    <Area Value="1.361209995370446513e-01" ID="PRQFFRWKGSF"/>
+                    <BaseThickChord Value="1.507095832969362337e-01" ID="MRLZYRXDXZN"/>
+                    <Chord Value="1.149999999999999911e+00" ID="MXMVQGCHJOY"/>
+                    <DeltaX Value="0.000000000000000000e+00" ID="WVPEOHGONNQ"/>
+                    <DeltaY Value="0.000000000000000000e+00" ID="SHKTGIIKEBY"/>
+                    <FitDegree Value="7.000000000000000000e+00" ID="VZXTORNDBAT"/>
+                    <HWRatio Value="1.507095832969362337e-01" ID="BPSXBAINYQE"/>
+                    <Invert Value="0.000000000000000000e+00" ID="NPNJYIWEKQQ"/>
+                    <Scale Value="1.000000000000000000e+00" ID="PMXRGULCJXP"/>
+                    <ShiftLE Value="0.000000000000000000e+00" ID="YAYMTVZUVAU"/>
+                    <Theta Value="0.000000000000000000e+00" ID="ZVPBMAFDCYS"/>
+                    <ThickChord Value="1.507095832969362337e-01" ID="LECENSREDTP"/>
+                  </XSecCurve>
+                  <XSecCurve_Background>
+                    <XSecFlipImageFlag Value="0.000000000000000000e+00" ID="VIMKVRZAHPN"/>
+                    <XSecImageFlag Value="0.000000000000000000e+00" ID="CQLQQTRNVPW"/>
+                    <XSecImageH Value="1.000000000000000000e+00" ID="JWOEAAKCYIZ"/>
+                    <XSecImagePreserveAR Value="1.000000000000000000e+00" ID="CAXZHXGESER"/>
+                    <XSecImageW Value="1.000000000000000000e+00" ID="EGENSGQNGPV"/>
+                    <XSecImageXOffset Value="0.000000000000000000e+00" ID="QETBWUFJYTN"/>
+                    <XSecImageYOffset Value="0.000000000000000000e+00" ID="AGPOXAGUAQJ"/>
+                    <XSecLockImageFlag Value="0.000000000000000000e+00" ID="EGHZOSUEMVL"/>
+                  </XSecCurve_Background>
+                </ParmContainer>
+                <XSecCurve>
+                  <Type>12</Type>
+                  <GroupName>XSecCurve</GroupName>
+                  <XSecCurveDriverGroup>
+                    <NumVar>4</NumVar>
+                    <NumChoices>2</NumChoices>
+                    <ChoiceVec>0, 2, </ChoiceVec>
+                  </XSecCurveDriverGroup>
+                </XSecCurve>
+                <FileAirfoil>
+                  <AirfoilName>1-150-31-00</AirfoilName>
+                  <UpperPnts>4.999999873689375818e-05, 3.600000054575502872e-04, 0.000000000000000000e+00, 1.699999993434175849e-04, 1.780000049620866776e-03, 0.000000000000000000e+00, 4.400000034365803003e-04, 3.259999910369515419e-03, 0.000000000000000000e+00, 8.399999933317303658e-04, 4.800000227987766266e-03, 0.000000000000000000e+00, 1.359999994747340679e-03, 6.399999838322401047e-03, 0.000000000000000000e+00, 2.020000014454126358e-03, 8.080000057816505432e-03, 0.000000000000000000e+00, 2.820000052452087402e-03, 9.840000420808792114e-03, 0.000000000000000000e+00, 3.770000068470835686e-03, 1.168000046163797379e-02, 0.000000000000000000e+00, 4.869999829679727554e-03, 1.362000033259391785e-02, 0.000000000000000000e+00, 6.159999873489141464e-03, 1.565999910235404968e-02, 0.000000000000000000e+00, 7.689999882131814957e-03, 1.778000034391880035e-02, 0.000000000000000000e+00, 9.499999694526195526e-03, 1.999999955296516418e-02, 0.000000000000000000e+00, 1.161000039428472519e-02, 2.232000045478343964e-02, 0.000000000000000000e+00, 1.408999972045421600e-02, 2.476999908685684204e-02, 0.000000000000000000e+00, 1.696999929845333099e-02, 2.735999971628189087e-02, 0.000000000000000000e+00, 2.033000066876411438e-02, 3.013000078499317169e-02, 0.000000000000000000e+00, 2.424000017344951630e-02, 3.308000043034553528e-02, 0.000000000000000000e+00, 2.878000028431415558e-02, 3.624000027775764465e-02, 0.000000000000000000e+00, 3.401000052690505981e-02, 3.959000110626220703e-02, 0.000000000000000000e+00, 3.999000042676925659e-02, 4.312000051140785217e-02, 0.000000000000000000e+00, 4.676000028848648071e-02, 4.678000137209892273e-02, 0.000000000000000000e+00, 5.426999926567077637e-02, 5.054000020027160645e-02, 0.000000000000000000e+00, 6.247999891638755798e-02, 5.432000011205673218e-02, 0.000000000000000000e+00, 7.129999995231628418e-02, 5.807000026106834412e-02, 0.000000000000000000e+00, 8.062999695539474487e-02, 6.173999980092048645e-02, 0.000000000000000000e+00, 9.040000289678573608e-02, 6.528999656438827515e-02, 0.000000000000000000e+00, 1.005100011825561523e-01, 6.870000064373016357e-02, 0.000000000000000000e+00, 1.109300032258033752e-01, 7.196000218391418457e-02, 0.000000000000000000e+00, 1.216000020503997803e-01, 7.506000250577926636e-02, 0.000000000000000000e+00, 1.324699968099594116e-01, 7.800000160932540894e-02, 0.000000000000000000e+00, 1.435099989175796509e-01, 8.076000213623046875e-02, 0.000000000000000000e+00, 1.547199934720993042e-01, 8.336000144481658936e-02, 0.000000000000000000e+00, 1.660799980163574219e-01, 8.579999953508377075e-02, 0.000000000000000000e+00, 1.775300055742263794e-01, 8.809000253677368164e-02, 0.000000000000000000e+00, 1.890899986028671265e-01, 9.021999686956405640e-02, 0.000000000000000000e+00, 2.007299959659576416e-01, 9.218999743461608887e-02, 0.000000000000000000e+00, 2.124499976634979248e-01, 9.402000159025192261e-02, 0.000000000000000000e+00, 2.242400050163269043e-01, 9.570000320672988892e-02, 0.000000000000000000e+00, 2.360800057649612427e-01, 9.722000360488891602e-02, 0.000000000000000000e+00, 2.479899972677230835e-01, 9.860999882221221924e-02, 0.000000000000000000e+00, 2.599300146102905273e-01, 9.985999763011932373e-02, 0.000000000000000000e+00, 2.718999981880187988e-01, 1.009700000286102295e-01, 0.000000000000000000e+00, 2.839100062847137451e-01, 1.019299998879432678e-01, 0.000000000000000000e+00, 2.959600090980529785e-01, 1.027600020170211792e-01, 0.000000000000000000e+00, 3.080399930477142334e-01, 1.034599989652633667e-01, 0.000000000000000000e+00, 3.201499879360198975e-01, 1.040199995040893555e-01, 0.000000000000000000e+00, 3.322899937629699707e-01, 1.044500023126602173e-01, 0.000000000000000000e+00, 3.444499969482421875e-01, 1.047599986195564270e-01, 0.000000000000000000e+00, 3.566600084304809570e-01, 1.049299985170364380e-01, 0.000000000000000000e+00, 3.689100146293640137e-01, 1.049899980425834656e-01, 0.000000000000000000e+00, 3.811599910259246826e-01, 1.049299985170364380e-01, 0.000000000000000000e+00, 3.934299945831298828e-01, 1.047599986195564270e-01, 0.000000000000000000e+00, 4.057100117206573486e-01, 1.044699996709823608e-01, 0.000000000000000000e+00, 4.180000126361846924e-01, 1.040600016713142395e-01, 0.000000000000000000e+00, 4.303100109100341797e-01, 1.035400032997131348e-01, 0.000000000000000000e+00, 4.426299929618835449e-01, 1.029200032353401184e-01, 0.000000000000000000e+00, 4.549199938774108887e-01, 1.021799966692924500e-01, 0.000000000000000000e+00, 4.672099947929382324e-01, 1.013299971818923950e-01, 0.000000000000000000e+00, 4.795100092887878418e-01, 1.003699973225593567e-01, 0.000000000000000000e+00, 4.918200075626373291e-01, 9.929999709129333496e-02, 0.000000000000000000e+00, 5.041199922561645508e-01, 9.813000261783599854e-02, 0.000000000000000000e+00, 5.164499878883361816e-01, 9.684000164270401001e-02, 0.000000000000000000e+00, 5.287899971008300781e-01, 9.544999897480010986e-02, 0.000000000000000000e+00, 5.411499738693237305e-01, 9.396000206470489502e-02, 0.000000000000000000e+00, 5.535299777984619141e-01, 9.237000346183776855e-02, 0.000000000000000000e+00, 5.659400224685668945e-01, 9.068000316619873047e-02, 0.000000000000000000e+00, 5.783799886703491211e-01, 8.889999985694885254e-02, 0.000000000000000000e+00, 5.908499956130981445e-01, 8.703999966382980347e-02, 0.000000000000000000e+00, 6.033300161361694336e-01, 8.511000126600265503e-02, 0.000000000000000000e+00, 6.158099770545959473e-01, 8.310999721288681030e-02, 0.000000000000000000e+00, 6.282600164413452148e-01, 8.102999627590179443e-02, 0.000000000000000000e+00, 6.407200098037719727e-01, 7.886999845504760742e-02, 0.000000000000000000e+00, 6.532099843025207520e-01, 7.662999629974365234e-02, 0.000000000000000000e+00, 6.657099723815917969e-01, 7.432000339031219482e-02, 0.000000000000000000e+00, 6.782000064849853516e-01, 7.195000350475311279e-02, 0.000000000000000000e+00, 6.906899809837341309e-01, 6.950999796390533447e-02, 0.000000000000000000e+00, 7.032300233840942383e-01, 6.700000166893005371e-02, 0.000000000000000000e+00, 7.158200144767761230e-01, 6.441999971866607666e-02, 0.000000000000000000e+00, 7.284299731254577637e-01, 6.179999932646751404e-02, 0.000000000000000000e+00, 7.410799860954284668e-01, 5.911000072956085205e-02, 0.000000000000000000e+00, 7.537999749183654785e-01, 5.638999864459037781e-02, 0.000000000000000000e+00, 7.665399909019470215e-01, 5.363000184297561646e-02, 0.000000000000000000e+00, 7.793099880218505859e-01, 5.085000023245811462e-02, 0.000000000000000000e+00, 7.921000123023986816e-01, 4.803000018000602722e-02, 0.000000000000000000e+00, 8.049299716949462891e-01, 4.520000144839286804e-02, 0.000000000000000000e+00, 8.177800178527832031e-01, 4.236000031232833862e-02, 0.000000000000000000e+00, 8.306099772453308105e-01, 3.951000049710273743e-02, 0.000000000000000000e+00, 8.434299826622009277e-01, 3.664999827742576599e-02, 0.000000000000000000e+00, 8.562499880790710449e-01, 3.378000110387802124e-02, 0.000000000000000000e+00, 8.690400123596191406e-01, 3.091000020503997803e-02, 0.000000000000000000e+00, 8.817800283432006836e-01, 2.803000062704086304e-02, 0.000000000000000000e+00, 8.944699764251708984e-01, 2.514000050723552704e-02, 0.000000000000000000e+00, 9.071300029754638672e-01, 2.222999930381774902e-02, 0.000000000000000000e+00, 9.197099804878234863e-01, 1.930000074207782745e-02, 0.000000000000000000e+00, 9.321900010108947754e-01, 1.635999977588653564e-02, 0.000000000000000000e+00, 9.445099830627441406e-01, 1.343999989330768585e-02, 0.000000000000000000e+00, 9.564399719238281250e-01, 1.057999953627586365e-02, 0.000000000000000000e+00, 9.677399992942810059e-01, 7.849999703466892242e-03, 0.000000000000000000e+00, 9.781100153923034668e-01, 5.390000063925981522e-03, 0.000000000000000000e+00, 9.873099923133850098e-01, 3.250000067055225372e-03, 0.000000000000000000e+00, 9.953100085258483887e-01, 1.260000048205256462e-03, 0.000000000000000000e+00, 1.000000000000000000e+00, -1.999999949475750327e-05, 0.000000000000000000e+00, </UpperPnts>
+                  <LowerPnts>4.999999873689375818e-05, 3.600000054575502872e-04, 0.000000000000000000e+00, 9.000000136438757181e-05, -1.030000043101608753e-03, 0.000000000000000000e+00, 3.199999919161200523e-04, -2.439999952912330627e-03, 0.000000000000000000e+00, 7.900000200606882572e-04, -3.839999902993440628e-03, 0.000000000000000000e+00, 1.539999968372285366e-03, -5.179999861866235733e-03, 0.000000000000000000e+00, 2.529999939724802971e-03, -6.440000142902135849e-03, 0.000000000000000000e+00, 3.729999996721744537e-03, -7.650000043213367462e-03, 0.000000000000000000e+00, 5.150000099092721939e-03, -8.770000189542770386e-03, 0.000000000000000000e+00, 6.779999937862157822e-03, -9.829999879002571106e-03, 0.000000000000000000e+00, 8.620000444352626801e-03, -1.083999965339899063e-02, 0.000000000000000000e+00, 1.068999990820884705e-02, -1.183000020682811737e-02, 0.000000000000000000e+00, 1.300999987870454788e-02, -1.278000045567750931e-02, 0.000000000000000000e+00, 1.563999988138675690e-02, -1.374000031501054764e-02, 0.000000000000000000e+00, 1.861999928951263428e-02, -1.470999978482723236e-02, 0.000000000000000000e+00, 2.202999964356422424e-02, -1.570999994874000549e-02, 0.000000000000000000e+00, 2.596000023186206818e-02, -1.675999909639358521e-02, 0.000000000000000000e+00, 3.054000064730644226e-02, -1.785999909043312073e-02, 0.000000000000000000e+00, 3.592000156641006470e-02, -1.903999969363212585e-02, 0.000000000000000000e+00, 4.225999861955642700e-02, -2.029000036418437958e-02, 0.000000000000000000e+00, 4.969999939203262329e-02, -2.160999923944473267e-02, 0.000000000000000000e+00, 5.829000100493431091e-02, -2.300000004470348358e-02, 0.000000000000000000e+00, 6.798999756574630737e-02, -2.441000007092952728e-02, 0.000000000000000000e+00, 7.861000299453735352e-02, -2.583000063896179199e-02, 0.000000000000000000e+00, 8.991999924182891846e-02, -2.721999958157539368e-02, 0.000000000000000000e+00, 1.017099991440773010e-01, -2.854000031948089600e-02, 0.000000000000000000e+00, 1.138200014829635620e-01, -2.978999912738800049e-02, 0.000000000000000000e+00, 1.261799931526184082e-01, -3.098000027239322662e-02, 0.000000000000000000e+00, 1.386999934911727905e-01, -3.210999816656112671e-02, 0.000000000000000000e+00, 1.512999981641769409e-01, -3.319000080227851868e-02, 0.000000000000000000e+00, 1.639399975538253784e-01, -3.418999910354614258e-02, 0.000000000000000000e+00, 1.766699999570846558e-01, -3.514000028371810913e-02, 0.000000000000000000e+00, 1.894800066947937012e-01, -3.604000061750411987e-02, 0.000000000000000000e+00, 2.023199945688247681e-01, -3.691000118851661682e-02, 0.000000000000000000e+00, 2.151699960231781006e-01, -3.773000091314315796e-02, 0.000000000000000000e+00, 2.280399948358535767e-01, -3.849999979138374329e-02, 0.000000000000000000e+00, 2.409400045871734619e-01, -3.923999890685081482e-02, 0.000000000000000000e+00, 2.538599967956542969e-01, -3.993999958038330078e-02, 0.000000000000000000e+00, 2.668099999427795410e-01, -4.061000049114227295e-02, 0.000000000000000000e+00, 2.797600030899047852e-01, -4.123999923467636108e-02, 0.000000000000000000e+00, 2.927300035953521729e-01, -4.183999821543693542e-02, 0.000000000000000000e+00, 3.056899905204772949e-01, -4.241000115871429443e-02, 0.000000000000000000e+00, 3.186500072479248047e-01, -4.295000061392784119e-02, 0.000000000000000000e+00, 3.316400051116943359e-01, -4.345000162720680237e-02, 0.000000000000000000e+00, 3.446199893951416016e-01, -4.393000155687332153e-02, 0.000000000000000000e+00, 3.575800061225891113e-01, -4.438000172376632690e-02, 0.000000000000000000e+00, 3.705300092697143555e-01, -4.478000104427337646e-02, 0.000000000000000000e+00, 3.835000097751617432e-01, -4.515000060200691223e-02, 0.000000000000000000e+00, 3.964599967002868652e-01, -4.549999907612800598e-02, 0.000000000000000000e+00, 4.093999862670898438e-01, -4.580000042915344238e-02, 0.000000000000000000e+00, 4.223499894142150879e-01, -4.606999829411506653e-02, 0.000000000000000000e+00, 4.353100061416625977e-01, -4.630000144243240356e-02, 0.000000000000000000e+00, 4.482499957084655762e-01, -4.650000110268592834e-02, 0.000000000000000000e+00, 4.611699879169464111e-01, -4.665999859571456909e-02, 0.000000000000000000e+00, 4.740799963474273682e-01, -4.678000137209892273e-02, 0.000000000000000000e+00, 4.869799911975860596e-01, -4.685999825596809387e-02, 0.000000000000000000e+00, 4.998599886894226074e-01, -4.690000042319297791e-02, 0.000000000000000000e+00, 5.127300024032592773e-01, -4.689000174403190613e-02, 0.000000000000000000e+00, 5.255799889564514160e-01, -4.682999849319458008e-02, 0.000000000000000000e+00, 5.384100079536437988e-01, -4.672000184655189514e-02, 0.000000000000000000e+00, 5.512099862098693848e-01, -4.656999930739402771e-02, 0.000000000000000000e+00, 5.639700293540954590e-01, -4.636000096797943115e-02, 0.000000000000000000e+00, 5.767099857330322266e-01, -4.608000069856643677e-02, 0.000000000000000000e+00, 5.894100069999694824e-01, -4.574999958276748657e-02, 0.000000000000000000e+00, 6.020799875259399414e-01, -4.535000026226043701e-02, 0.000000000000000000e+00, 6.147000193595886230e-01, -4.487999901175498962e-02, 0.000000000000000000e+00, 6.272799968719482422e-01, -4.433000087738037109e-02, 0.000000000000000000e+00, 6.398000121116638184e-01, -4.371000081300735474e-02, 0.000000000000000000e+00, 6.522799730300903320e-01, -4.300000146031379700e-02, 0.000000000000000000e+00, 6.646999716758728027e-01, -4.219999909400939941e-02, 0.000000000000000000e+00, 6.770399808883666992e-01, -4.129999876022338867e-02, 0.000000000000000000e+00, 6.893299818038940430e-01, -4.030000045895576477e-02, 0.000000000000000000e+00, 7.015699744224548340e-01, -3.919000178575515747e-02, 0.000000000000000000e+00, 7.137500047683715820e-01, -3.796999901533126831e-02, 0.000000000000000000e+00, 7.258700132369995117e-01, -3.663999959826469421e-02, 0.000000000000000000e+00, 7.379400134086608887e-01, -3.517000004649162292e-02, 0.000000000000000000e+00, 7.499899864196777344e-01, -3.356999903917312622e-02, 0.000000000000000000e+00, 7.620300054550170898e-01, -3.184000030159950256e-02, 0.000000000000000000e+00, 7.740899920463562012e-01, -2.996999956667423248e-02, 0.000000000000000000e+00, 7.861899733543395996e-01, -2.796999923884868622e-02, 0.000000000000000000e+00, 7.983700037002563477e-01, -2.583000063896179199e-02, 0.000000000000000000e+00, 8.106600046157836914e-01, -2.356999926269054413e-02, 0.000000000000000000e+00, 8.230699896812438965e-01, -2.119999937713146210e-02, 0.000000000000000000e+00, 8.355900049209594727e-01, -1.875000074505805969e-02, 0.000000000000000000e+00, 8.481500148773193359e-01, -1.627000048756599426e-02, 0.000000000000000000e+00, 8.606500029563903809e-01, -1.379999984055757523e-02, 0.000000000000000000e+00, 8.729799985885620117e-01, -1.142999995499849319e-02, 0.000000000000000000e+00, 8.850600123405456543e-01, -9.180000051856040955e-03, 0.000000000000000000e+00, 8.968899846076965332e-01, -7.100000046193599701e-03, 0.000000000000000000e+00, 9.084600210189819336e-01, -5.229999776929616928e-03, 0.000000000000000000e+00, 9.197599887847900391e-01, -3.569999942556023598e-03, 0.000000000000000000e+00, 9.308000206947326660e-01, -2.169999992474913597e-03, 0.000000000000000000e+00, 9.415599703788757324e-01, -1.019999966956675053e-03, 0.000000000000000000e+00, 9.520000219345092773e-01, -1.400000037392601371e-04, 0.000000000000000000e+00, 9.619899988174438477e-01, 4.400000034365803003e-04, 0.000000000000000000e+00, 9.715700149536132812e-01, 7.200000109151005745e-04, 0.000000000000000000e+00, 9.805399775505065918e-01, 8.800000068731606007e-04, 0.000000000000000000e+00, 9.883999824523925781e-01, 8.200000156648457050e-04, 0.000000000000000000e+00, 9.954599738121032715e-01, 1.300000003539025784e-04, 0.000000000000000000e+00, 1.000000000000000000e+00, -7.399999885819852352e-04, 0.000000000000000000e+00, </LowerPnts>
+                </FileAirfoil>
+              </XSecCurve>
+            </XSec>
+          </XSec>
+        </XSecSurf>
+      </WingGeom>
+    </Geom>
+  </Vehicle>
+  <Materials/>
+  <UserParmContainer>
+    <NumUserParms>16</NumUserParms>
+    <UserParm Value="0.000000000000000000e+00" ID="User_0" Name="User_0" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_1" Name="User_1" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_2" Name="User_2" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_3" Name="User_3" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_4" Name="User_4" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_5" Name="User_5" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_6" Name="User_6" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_7" Name="User_7" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_8" Name="User_8" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_9" Name="User_9" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_10" Name="User_10" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_11" Name="User_11" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_12" Name="User_12" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_13" Name="User_13" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_14" Name="User_14" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_15" Name="User_15" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+  </UserParmContainer>
+  <LinkMgr/>
+  <AdvLinkMgr/>
+  <VSPAEROSettings>
+    <ParmContainer>
+      <ID>JEPCVMGTJR</ID>
+      <Name>VSPAEROSettings</Name>
+      <VSPAERO>
+        <AdjointGMRESConvergenceFactor Value="1.000000000000000000e+00" ID="KPMBDXYBEZI"/>
+        <AlphaEnd Value="1.000000000000000000e+01" ID="UGQZEHZEYZO"/>
+        <AlphaNpts Value="3.000000000000000000e+00" ID="XKVKBZJZYFI"/>
+        <AlphaStart Value="0.000000000000000000e+00" ID="OLQCLDDJGUC"/>
+        <AutoTimeNumRevs Value="5.000000000000000000e+00" ID="CDXFVNGORNO"/>
+        <AutoTimeStepFlag Value="1.000000000000000000e+00" ID="LRVKYLURBFC"/>
+        <BetaEnd Value="0.000000000000000000e+00" ID="YVADMRAUTWH"/>
+        <BetaNpts Value="1.000000000000000000e+00" ID="TQOWMNHISBM"/>
+        <BetaStart Value="0.000000000000000000e+00" ID="RBSDSJLMTCK"/>
+        <CGUseMode Value="0.000000000000000000e+00" ID="HSAIMILKZUP"/>
+        <CLMax2D Value="1.000000000000000000e+00" ID="OHZYJQFFIOL"/>
+        <CleanIntersections Value="0.000000000000000000e+00" ID="UAXGOZIWCEL"/>
+        <CleanIntersectionsLenRatio Value="1.000000000000000056e-01" ID="ITOVDFTBLJR"/>
+        <Clo2D Value="0.000000000000000000e+00" ID="JYCUXYSGBJE"/>
+        <ConvergenceLegend Value="0.000000000000000000e+00" ID="OQQUOOUDWCC"/>
+        <ConvergenceShowLines Value="1.000000000000000000e+00" ID="ERHEJNKAISX"/>
+        <ConvergenceShowPoints Value="1.000000000000000000e+00" ID="CSKOYEPRVMK"/>
+        <CoreSizeFactor Value="1.000000000000000000e+00" ID="MLUDWGKXVMD"/>
+        <CpSliceFlag Value="1.000000000000000000e+00" ID="OTEXVSTSNDI"/>
+        <CpSliceLegend Value="0.000000000000000000e+00" ID="FIZDTTRTMFX"/>
+        <CpSlicePlotLinesFlag Value="1.000000000000000000e+00" ID="KTQFPQWDCDP"/>
+        <CpSliceShowPoints Value="1.000000000000000000e+00" ID="YYVUHORMEYX"/>
+        <CpSliceYAxisFlipFlag Value="0.000000000000000000e+00" ID="DKUNJBNHSQO"/>
+        <CullFrac Value="2.999999999999999889e-02" ID="LPEBLFBSUTX"/>
+        <CullFracFlag Value="0.000000000000000000e+00" ID="KNGDQNDSKOK"/>
+        <FarAway Value="5.000000000000000000e+00" ID="JGDQTFONJUZ"/>
+        <FarDist Value="-1.000000000000000000e+00" ID="DKFVNUOXFZV"/>
+        <FarDistToggle Value="0.000000000000000000e+00" ID="DNQZGLVTBRU"/>
+        <FindBodyWakesFlag Value="0.000000000000000000e+00" ID="IQVSEHBCVFK"/>
+        <FixedWakeFlag Value="0.000000000000000000e+00" ID="IMMGPZXREAZ"/>
+        <ForwardGMRESConvergenceFactor Value="1.000000000000000000e+00" ID="YDHXHHBCWFW"/>
+        <FreezeMultiPoleAtIteration Value="1.000000000000000000e+04" ID="RSNKPYDUQOF"/>
+        <FreezeWakeRootVortices Value="0.000000000000000000e+00" ID="KPUXOIKHEIU"/>
+        <FromSteadyState Value="0.000000000000000000e+00" ID="DLJQVHBOFMP"/>
+        <GeomSet Value="-1.000000000000000000e+00" ID="ELRWWLWBEOC"/>
+        <GroundEffect Value="-1.000000000000000000e+00" ID="CZPETCJUCBJ"/>
+        <GroundEffectToggle Value="0.000000000000000000e+00" ID="MJJDJABXJVR"/>
+        <HoverRamp Value="0.000000000000000000e+00" ID="UTFDDYZKHST"/>
+        <HoverRampFlag Value="0.000000000000000000e+00" ID="BCGYGSBPFXQ"/>
+        <ImplicitWake Value="0.000000000000000000e+00" ID="HMECKFABZWJ"/>
+        <ImplicitWakeStartIteration Value="0.000000000000000000e+00" ID="GDOUHYQUPBQ"/>
+        <LoadDistLegend Value="0.000000000000000000e+00" ID="IFMTFSEIXVC"/>
+        <LoadDistSelectType Value="0.000000000000000000e+00" ID="RHYKFUFOXZD"/>
+        <LoadDistShowLines Value="1.000000000000000000e+00" ID="ZGNZVLYGLNM"/>
+        <LoadDistShowPoints Value="1.000000000000000000e+00" ID="QREASODARGC"/>
+        <MACFlag Value="0.000000000000000000e+00" ID="UAQPYUPATBE"/>
+        <MachEnd Value="0.000000000000000000e+00" ID="UQKUTUFFQEP"/>
+        <MachNpts Value="1.000000000000000000e+00" ID="EIAHDNIWRUU"/>
+        <MachStart Value="0.000000000000000000e+00" ID="RFAKNUURWMD"/>
+        <Machref Value="2.999999999999999889e-01" ID="SXKZJFIWERN"/>
+        <ManualVrefFlag Value="0.000000000000000000e+00" ID="VGYPVWWGISZ"/>
+        <MassDegenSet Value="-1.000000000000000000e+00" ID="IWLHNBBUULV"/>
+        <MassSet Value="1.000000000000000000e+00" ID="IGSIRDYOSVI"/>
+        <MassSliceDir Value="0.000000000000000000e+00" ID="VLNODKJIIJM"/>
+        <MergeDegenTriRegions Value="0.000000000000000000e+00" ID="QCWWZRBSPUI"/>
+        <NCPU Value="4.000000000000000000e+00" ID="PDFDHZHXYBT"/>
+        <NRef Value="0.000000000000000000e+00" ID="QQBPOXTIFLG"/>
+        <NoiseCalcFlag Value="0.000000000000000000e+00" ID="FKJVEMWSVKM"/>
+        <NoiseCalcType Value="0.000000000000000000e+00" ID="OBZKSJBOIIY"/>
+        <NoiseUnits Value="0.000000000000000000e+00" ID="CFJZPWXDETV"/>
+        <NonLinearConvergenceFactor Value="1.000000000000000000e+00" ID="COYXGVXJRAQ"/>
+        <NumMassSlice Value="1.000000000000000000e+01" ID="ADMMIGHXLCM"/>
+        <NumTimeSteps Value="2.500000000000000000e+01" ID="WNOSTBLSNPY"/>
+        <QuadTreeBufferLevels Value="0.000000000000000000e+00" ID="GPYJBYBFVAP"/>
+        <ReCref Value="1.000000000000000000e+07" ID="QSYNYHNHXQJ"/>
+        <ReCrefEnd Value="2.000000000000000000e+07" ID="YVIIMNFEMPO"/>
+        <ReCrefNpts Value="1.000000000000000000e+00" ID="MEGNHRXKTMJ"/>
+        <RefFlag Value="0.000000000000000000e+00" ID="QGFQMNKCAHJ"/>
+        <Rho Value="2.377000000000000206e-03" ID="MDAMCNVVHPE"/>
+        <RootWakeNodes Value="8.000000000000000000e+00" ID="FUAALLINRRF"/>
+        <SCurveFlag Value="0.000000000000000000e+00" ID="LGOOTFXKNKO"/>
+        <Sref Value="1.000000000000000000e+02" ID="TYRXGQZPBGI"/>
+        <StallModel Value="0.000000000000000000e+00" ID="KJAKESJSNQK"/>
+        <StartAveragingTimeStep Value="1.000000000000000000e+00" ID="WOORCEHRWEA"/>
+        <SweepLegend Value="0.000000000000000000e+00" ID="MAWBHCBYWVH"/>
+        <SweepShowLines Value="1.000000000000000000e+00" ID="GJSEIVSUTZM"/>
+        <SweepShowPoints Value="1.000000000000000000e+00" ID="LVNJGHFTOPF"/>
+        <Symmetry Value="0.000000000000000000e+00" ID="KSWNJIEPKTV"/>
+        <ThinGeomSet Value="1.000000000000000000e+00" ID="KVIQZLSNPPG"/>
+        <TimeStepSize Value="1.000000000000000021e-03" ID="XMWWUCTBFBT"/>
+        <UniformPropRPMFlag Value="1.000000000000000000e+00" ID="XBSYVBEZEKU"/>
+        <UnsteadyGroupSelectType Value="0.000000000000000000e+00" ID="XDNEITVCDMQ"/>
+        <UnsteadyLegend Value="0.000000000000000000e+00" ID="MPZDRZOFAZI"/>
+        <UnsteadyShowLines Value="1.000000000000000000e+00" ID="YIRVBDAMEKR"/>
+        <UnsteadyShowPoints Value="1.000000000000000000e+00" ID="DNKXECZFLRM"/>
+        <UnsteadyType Value="0.000000000000000000e+00" ID="CKKZNGPCSWF"/>
+        <UpdateMatrixPreconditioner Value="0.000000000000000000e+00" ID="BCOLGIAAIZK"/>
+        <UseMode Value="0.000000000000000000e+00" ID="QQIOBPGKQXT"/>
+        <UseWakeNodeMatrixPreconditioner Value="0.000000000000000000e+00" ID="WMJRWVYBDMV"/>
+        <Vinf Value="1.000000000000000000e+02" ID="XZLVFHVNHFY"/>
+        <Vref Value="1.000000000000000000e+02" ID="RAXQBGUDXAE"/>
+        <WakeNumIter Value="5.000000000000000000e+00" ID="BLABLNYNPQZ"/>
+        <WakeRelax Value="1.000000000000000000e+00" ID="UUFIRARBSXJ"/>
+        <Write2DFEMFlag Value="0.000000000000000000e+00" ID="BCNLGRLTHSI"/>
+        <WriteTecplotFlag Value="0.000000000000000000e+00" ID="CYMJUMRQSVZ"/>
+        <Xcg Value="0.000000000000000000e+00" ID="PZPNJOQTFOG"/>
+        <Ycg Value="0.000000000000000000e+00" ID="VNKQAXIHEMK"/>
+        <Zcg Value="0.000000000000000000e+00" ID="MXXAZNMDQVN"/>
+        <bref Value="1.000000000000000000e+00" ID="SZLWXICPWJW"/>
+        <cref Value="1.000000000000000000e+00" ID="UGCWCWDJLZZ"/>
+        <m_ConvergenceXMax Value="1.000000000000000000e+00" ID="WJHEDDZJOPK"/>
+        <m_ConvergenceXMaxIsManual Value="0.000000000000000000e+00" ID="ENNLTMQYCPW"/>
+        <m_ConvergenceXMin Value="-1.000000000000000000e+00" ID="WDWJLZYEAPX"/>
+        <m_ConvergenceXMinIsManual Value="0.000000000000000000e+00" ID="NHGXDVSEZAO"/>
+        <m_ConvergenceYMax Value="1.000000000000000000e+00" ID="CTTEWSRLBHC"/>
+        <m_ConvergenceYMaxIsManual Value="0.000000000000000000e+00" ID="HXLAOLSZYIY"/>
+        <m_ConvergenceYMin Value="-1.000000000000000000e+00" ID="SOEHTDJOMBC"/>
+        <m_ConvergenceYMinIsManual Value="0.000000000000000000e+00" ID="LYMGTEOHXZV"/>
+        <m_CpSliceXMax Value="1.000000000000000000e+00" ID="BRVELJQEMBW"/>
+        <m_CpSliceXMaxIsManual Value="0.000000000000000000e+00" ID="JZAUCMLTZDO"/>
+        <m_CpSliceXMin Value="-1.000000000000000000e+00" ID="KWZORPQSWFB"/>
+        <m_CpSliceXMinIsManual Value="0.000000000000000000e+00" ID="JGSVCDAELUU"/>
+        <m_CpSliceYMax Value="1.000000000000000000e+00" ID="UHILNKBSAIT"/>
+        <m_CpSliceYMaxIsManual Value="0.000000000000000000e+00" ID="XTWCRJSXZLV"/>
+        <m_CpSliceYMin Value="-1.000000000000000000e+00" ID="MJWIYYWGRFO"/>
+        <m_CpSliceYMinIsManual Value="0.000000000000000000e+00" ID="TNHAQWECJXA"/>
+        <m_FreezeWakeAtIteration Value="1.000000000000000000e+04" ID="JNNIXZFBLGC"/>
+        <m_LoadDistTimeIndex Value="-1.000000000000000000e+00" ID="EHPMZEJTTOU"/>
+        <m_LoadDistXMax Value="1.000000000000000000e+00" ID="CKXXOCKVRXA"/>
+        <m_LoadDistXMaxIsManual Value="0.000000000000000000e+00" ID="XDADHPFUJYV"/>
+        <m_LoadDistXMin Value="-1.000000000000000000e+00" ID="PXWHSQZIGDS"/>
+        <m_LoadDistXMinIsManual Value="0.000000000000000000e+00" ID="BPUSXZMLCAF"/>
+        <m_LoadDistYMax Value="1.000000000000000000e+00" ID="BGPCPTZGLAH"/>
+        <m_LoadDistYMaxIsManual Value="0.000000000000000000e+00" ID="YHZRTMREHDD"/>
+        <m_LoadDistYMin Value="-1.000000000000000000e+00" ID="NUHTBTSQYGZ"/>
+        <m_LoadDistYMinIsManual Value="0.000000000000000000e+00" ID="QTXWMKUUVVP"/>
+        <m_PropBladesMode Value="0.000000000000000000e+00" ID="QJLFSEYBAJE"/>
+        <m_SweepXMax Value="1.000000000000000000e+00" ID="NERQYCDDQHH"/>
+        <m_SweepXMaxIsManual Value="0.000000000000000000e+00" ID="DNDWWCYRRDA"/>
+        <m_SweepXMin Value="-1.000000000000000000e+00" ID="ECYKIDNXVUM"/>
+        <m_SweepXMinIsManual Value="0.000000000000000000e+00" ID="YPVUHIIBUZZ"/>
+        <m_SweepYMax Value="1.000000000000000000e+00" ID="BMDONLWVLCH"/>
+        <m_SweepYMaxIsManual Value="0.000000000000000000e+00" ID="FAQCMYZBKYV"/>
+        <m_SweepYMin Value="-1.000000000000000000e+00" ID="JIHASKKLGVW"/>
+        <m_SweepYMinIsManual Value="0.000000000000000000e+00" ID="WIRATWVEPLC"/>
+        <m_UnsteadyXMax Value="1.000000000000000000e+00" ID="DBXZNPDQJDS"/>
+        <m_UnsteadyXMaxIsManual Value="0.000000000000000000e+00" ID="CUGXCFCYIKA"/>
+        <m_UnsteadyXMin Value="-1.000000000000000000e+00" ID="QSEIHSKHZLI"/>
+        <m_UnsteadyXMinIsManual Value="0.000000000000000000e+00" ID="QMTCJQDQPQK"/>
+        <m_UnsteadyYMax Value="1.000000000000000000e+00" ID="KPRZAANBQVS"/>
+        <m_UnsteadyYMaxIsManual Value="0.000000000000000000e+00" ID="UHUCKOGYIWB"/>
+        <m_UnsteadyYMin Value="-1.000000000000000000e+00" ID="PLIVRGAUEYF"/>
+        <m_UnsteadyYMinIsManual Value="0.000000000000000000e+00" ID="YTQLFUTHAWF"/>
+      </VSPAERO>
+    </ParmContainer>
+    <RefGeomID/>
+    <ModeID/>
+    <CGModeID/>
+    <ControlSurfaceGroupCount>0</ControlSurfaceGroupCount>
+    <RotorDiskCount>0</RotorDiskCount>
+    <CpSliceCount>1</CpSliceCount>
+    <CpSlice>
+      <ParmContainer>
+        <ID>YDFGNSOUYF</ID>
+        <Name>Y = 0</Name>
+        <CpSlice>
+          <CutPosition Value="0.000000000000000000e+00" ID="CIMTTTTFEZC"/>
+          <CutType Value="1.000000000000000000e+00" ID="PFZJVBHRWEE"/>
+          <DrawCutFlag Value="1.000000000000000000e+00" ID="OPYBGZUXWCG"/>
+        </CpSlice>
+      </ParmContainer>
+    </CpSlice>
+    <UnsteadyGroupCount>1</UnsteadyGroupCount>
+    <Unsteady_Group>
+      <NumberOfComponents>2</NumberOfComponents>
+      <Component>
+        <CompID>MRZZNOFWWD</CompID>
+        <SurfIndex>1</SurfIndex>
+      </Component>
+      <Component>
+        <CompID>MRZZNOFWWD</CompID>
+        <SurfIndex>2</SurfIndex>
+      </Component>
+      <ParmContainer>
+        <ID>MBQUOKJVTU</ID>
+        <Name>Fixed_Group</Name>
+        <UnsteadyGroup>
+          <Ax Value="0.000000000000000000e+00" ID="YLDWRDDEZGI"/>
+          <Ay Value="0.000000000000000000e+00" ID="LAFYHHWOBKR"/>
+          <Az Value="0.000000000000000000e+00" ID="BYFGIJFOLFU"/>
+          <GeomPropertyType Value="0.000000000000000000e+00" ID="JMGOTCNDWSG"/>
+          <Ixx Value="0.000000000000000000e+00" ID="NPRZLOUEWWZ"/>
+          <Ixy Value="0.000000000000000000e+00" ID="IHVXMCBIXGX"/>
+          <Ixz Value="0.000000000000000000e+00" ID="TPKTEUHCCAN"/>
+          <Iyy Value="0.000000000000000000e+00" ID="ZADKXXYVVMR"/>
+          <Iyz Value="0.000000000000000000e+00" ID="EHRLQTBKTGI"/>
+          <Izz Value="0.000000000000000000e+00" ID="LOKPPFIURAQ"/>
+          <Mass Value="0.000000000000000000e+00" ID="VLVHGNYCLKX"/>
+          <Ox Value="0.000000000000000000e+00" ID="IIDIGLKFEWP"/>
+          <Oy Value="0.000000000000000000e+00" ID="OOMBYBDFGPY"/>
+          <Oz Value="0.000000000000000000e+00" ID="UTAWEHXXIFI"/>
+          <RPM Value="0.000000000000000000e+00" ID="YFABDKDZWMG"/>
+          <RotorDia Value="0.000000000000000000e+00" ID="ANDYYFETAZH"/>
+          <Rx Value="0.000000000000000000e+00" ID="JTMEFJMOYZQ"/>
+          <Ry Value="0.000000000000000000e+00" ID="ZXTWZXXXXXB"/>
+          <Rz Value="0.000000000000000000e+00" ID="ZAXYPPWFBMQ"/>
+          <Vx Value="0.000000000000000000e+00" ID="UFKDFSFWLHD"/>
+          <Vy Value="0.000000000000000000e+00" ID="ITDLOCOYIZB"/>
+          <Vz Value="0.000000000000000000e+00" ID="CXWVTYTFSQL"/>
+        </UnsteadyGroup>
+      </ParmContainer>
+    </Unsteady_Group>
+  </VSPAEROSettings>
+  <VariablePresets/>
+  <Modes/>
+  <CFDMeshSettings>
+    <FarGeomID/>
+    <ModeID/>
+    <ParmContainer>
+      <ID>DITQRQAVQI</ID>
+      <Name>CFDMeshSettings</Name>
+      <DrawMesh>
+        <ColorReasonFlag Value="0.000000000000000000e+00" ID="ZNZCSHOMUIB"/>
+        <ColorTagsFlag Value="1.000000000000000000e+00" ID="OPRVERIMNNT"/>
+        <DrawBadElementsFlag Value="1.000000000000000000e+00" ID="FCBDRCVHWMH"/>
+        <DrawBorderFlag Value="0.000000000000000000e+00" ID="NAGMVBVUILE"/>
+        <DrawCurveFlag Value="1.000000000000000000e+00" ID="YEDGBGIRTME"/>
+        <DrawFarField Value="1.000000000000000000e+00" ID="GTQVZLXECYC"/>
+        <DrawFarFieldPreview Value="1.000000000000000000e+00" ID="CZCRIGRANGO"/>
+        <DrawIsectFlag Value="0.000000000000000000e+00" ID="AJHPCMYRUIG"/>
+        <DrawJoinFlag Value="0.000000000000000000e+00" ID="CKYAUMXRAJH"/>
+        <DrawMeshFlag Value="1.000000000000000000e+00" ID="NMMUNJRELKZ"/>
+        <DrawPntsFlag Value="1.000000000000000000e+00" ID="LZWYXIPTUTY"/>
+        <DrawSourceWake Value="1.000000000000000000e+00" ID="OFMOXCJTALS"/>
+        <DrawSymmetryPlane Value="1.000000000000000000e+00" ID="VDIMZOMEZGK"/>
+        <DrawWake Value="1.000000000000000000e+00" ID="DAOBKQUUJNC"/>
+      </DrawMesh>
+      <ExportCFD>
+        <DAT_Export Value="1.000000000000000000e+00" ID="KAWTSZESQLQ"/>
+        <FACET_Export Value="1.000000000000000000e+00" ID="OLAVRXSTJEV"/>
+        <GMSH_Export Value="1.000000000000000000e+00" ID="HQXEVIEWLOQ"/>
+        <KEY_Export Value="1.000000000000000000e+00" ID="ZFOYPTHDZAW"/>
+        <OBJ_Export Value="1.000000000000000000e+00" ID="MULOUWEAQUX"/>
+        <POGS_Export Value="0.000000000000000000e+00" ID="EMYSBFJGGYO"/>
+        <POLY_Export Value="1.000000000000000000e+00" ID="MSZWZMGMURD"/>
+        <STL_Export Value="1.000000000000000000e+00" ID="VLHAESCESDI"/>
+        <TKEY_Export Value="1.000000000000000000e+00" ID="GSGEVTHCECV"/>
+        <TRI_Export Value="1.000000000000000000e+00" ID="TREABVRPWOR"/>
+        <VSPGEOM_Export Value="1.000000000000000000e+00" ID="FJFLWQHUYYV"/>
+      </ExportCFD>
+      <FarField>
+        <FarAbsSize Value="0.000000000000000000e+00" ID="KXOEOAJSCSW"/>
+        <FarComp Value="0.000000000000000000e+00" ID="GJJPCHCEPEV"/>
+        <FarHeight Value="4.000000000000000000e+00" ID="ATKPHADIWFO"/>
+        <FarLength Value="4.000000000000000000e+00" ID="GHTAOHEWMKI"/>
+        <FarManualLoc Value="0.000000000000000000e+00" ID="VKYQMPPKPXX"/>
+        <FarMesh Value="0.000000000000000000e+00" ID="ZMABIWEKVJH"/>
+        <FarWidth Value="4.000000000000000000e+00" ID="NIAEHWJYAZR"/>
+        <FarXLocation Value="0.000000000000000000e+00" ID="DLEYPBIQCAA"/>
+        <FarXScale Value="4.000000000000000000e+00" ID="FQZAAZJQAGX"/>
+        <FarYLocation Value="0.000000000000000000e+00" ID="SYKHAEJLZYD"/>
+        <FarYScale Value="4.000000000000000000e+00" ID="WSZKXGRDQML"/>
+        <FarZLocation Value="0.000000000000000000e+00" ID="DDREMPPDOVQ"/>
+        <FarZScale Value="4.000000000000000000e+00" ID="SCVXQXRLLKN"/>
+        <HalfMesh Value="0.000000000000000000e+00" ID="YETBZVWDYQM"/>
+        <SymmetrySplitting Value="0.000000000000000000e+00" ID="NVEJJGQTQGT"/>
+      </FarField>
+      <Global>
+        <ConvertToQuadsFlag Value="0.000000000000000000e+00" ID="VFIOTGSTXUV"/>
+        <CubicSurfTolerance Value="9.999999999999999547e-07" ID="DYUBGHNDEMU"/>
+        <DegenSet Value="-1.000000000000000000e+00" ID="EQAVKXTXHLJ"/>
+        <DemoteSurfsCubicFlag Value="0.000000000000000000e+00" ID="DTXZRKCEGJS"/>
+        <HighOrderElementFlag Value="0.000000000000000000e+00" ID="EESXBNOEOSD"/>
+        <IntersectSubSurfs Value="1.000000000000000000e+00" ID="ANKJNCXXNYO"/>
+        <POGSNRef Value="0.000000000000000000e+00" ID="QDTKPEZIKCB"/>
+        <ParallelMeshFlag Value="1.000000000000000000e+00" ID="NRHQVHYJNTC"/>
+        <RelCurveTol Value="5.000000000000000104e-03" ID="GXGWMHXAVZK"/>
+        <Set Value="1.000000000000000000e+00" ID="AOOZWNGAXVF"/>
+        <SplitJoinSurfsFlag Value="0.000000000000000000e+00" ID="LWJRKKWPFOM"/>
+        <TopoInteriorFlag Value="1.000000000000000000e+00" ID="PFNQTMKJXXB"/>
+        <UseMode Value="0.000000000000000000e+00" ID="WXRDXKOXPFX"/>
+      </Global>
+    </ParmContainer>
+  </CFDMeshSettings>
+  <SurfaceIntersectSettings>
+    <ModeID/>
+    <ParmContainer>
+      <ID>OJZTKDEDUR</ID>
+      <Name>SurfaceIntersectSettings</Name>
+      <DrawMesh>
+        <ColorReasonFlag Value="0.000000000000000000e+00" ID="CDODCTUUQVH"/>
+        <ColorTagsFlag Value="1.000000000000000000e+00" ID="JJDFKWILHHU"/>
+        <DrawBorderFlag Value="1.000000000000000000e+00" ID="BKVVGDLRMHD"/>
+        <DrawCubicFlag Value="1.000000000000000000e+00" ID="CFTVVOAWJPC"/>
+        <DrawCurveFlag Value="1.000000000000000000e+00" ID="FUGMOFMTJAZ"/>
+        <DrawIsectFlag Value="1.000000000000000000e+00" ID="ZQUCHNMEOPM"/>
+        <DrawJoinFlag Value="1.000000000000000000e+00" ID="MGYHBHXFDSZ"/>
+        <DrawMeshFlag Value="1.000000000000000000e+00" ID="RUTRNHJYGFG"/>
+        <DrawPntsFlag Value="1.000000000000000000e+00" ID="KFEEESXTSKG"/>
+        <DrawRawFlag Value="0.000000000000000000e+00" ID="GVKUZEYLJXF"/>
+        <DrawSourceWake Value="1.000000000000000000e+00" ID="OGAXIIBELTO"/>
+      </DrawMesh>
+      <ExportIntersect>
+        <CADLabelDelim Value="0.000000000000000000e+00" ID="CPRDPICFIBM"/>
+        <CADLabelID Value="1.000000000000000000e+00" ID="TJTMBIIJSZV"/>
+        <CADLabelName Value="1.000000000000000000e+00" ID="KOXUTFQPAVM"/>
+        <CADLabelSplitNo Value="1.000000000000000000e+00" ID="TNVCHDOIBUL"/>
+        <CADLabelSurfNo Value="1.000000000000000000e+00" ID="CLARQIZVNQR"/>
+        <CADLenUnit Value="4.000000000000000000e+00" ID="QPBEMMFYNUF"/>
+        <IGES_Export Value="1.000000000000000000e+00" ID="GFNWDAXJLJD"/>
+        <STEPMergePoints Value="0.000000000000000000e+00" ID="GWHQECJDPLB"/>
+        <STEPRepresentation Value="1.000000000000000000e+00" ID="JJUDHWTAEZS"/>
+        <STEPTol Value="9.999999999999999547e-07" ID="ZNOTYYHDCRG"/>
+        <STEP_Export Value="1.000000000000000000e+00" ID="ASJLAFRWYPZ"/>
+      </ExportIntersect>
+      <FarField>
+        <FarComp Value="0.000000000000000000e+00" ID="KIDSRUVVGDA"/>
+        <FarMesh Value="0.000000000000000000e+00" ID="ERSUDOEGNAQ"/>
+        <HalfMesh Value="0.000000000000000000e+00" ID="GALNWBJPIRW"/>
+        <SymmetrySplitting Value="0.000000000000000000e+00" ID="PETSSIXAPOZ"/>
+      </FarField>
+      <Global>
+        <ConvertToQuadsFlag Value="0.000000000000000000e+00" ID="KVNXMOFVGCF"/>
+        <CubicSurfTolerance Value="9.999999999999999547e-07" ID="EMNYZJVBIRQ"/>
+        <DegenSet Value="-1.000000000000000000e+00" ID="DCIRESQFWXS"/>
+        <DemoteSurfsCubicFlag Value="0.000000000000000000e+00" ID="JCZDPPUVEBD"/>
+        <HighOrderElementFlag Value="0.000000000000000000e+00" ID="TXWBNWDWCNB"/>
+        <IntersectSubSurfs Value="1.000000000000000000e+00" ID="NWJBQLOHZMB"/>
+        <ParallelMeshFlag Value="1.000000000000000000e+00" ID="KZNTCJILBNU"/>
+        <Set Value="1.000000000000000000e+00" ID="XQHEOPGBUYH"/>
+        <SplitJoinSurfsFlag Value="0.000000000000000000e+00" ID="RCDWFJNHEUZ"/>
+        <UseMode Value="0.000000000000000000e+00" ID="RGEHDLATQNP"/>
+      </Global>
+    </ParmContainer>
+  </SurfaceIntersectSettings>
+  <CFDGridDensity>
+    <ParmContainer>
+      <ID>BGUPWQNLNF</ID>
+      <Name>CFDGridDensity</Name>
+      <CFDGridDensity>
+        <BaseAbsRel Value="0.000000000000000000e+00" ID="YKOVPNHIDIP"/>
+        <BaseLen Value="5.000000000000000000e-01" ID="KXGFRKQPOVP"/>
+        <BaseLenFrac Value="1.000000000000000021e-02" ID="AJQYRSXNNSX"/>
+        <FarAbsRel Value="0.000000000000000000e+00" ID="CCNXGWDOBSZ"/>
+        <FarFrac Value="2.000000000000000000e+00" ID="GQETNGKIJWH"/>
+        <FarMaxGapAbsRel Value="0.000000000000000000e+00" ID="SJOASTPSHQB"/>
+        <FarMaxGapFrac Value="5.000000000000000278e-02" ID="MSOKTLMVXLV"/>
+        <FarNCircSeg Value="1.600000000000000000e+01" ID="FBKLDUXOMHI"/>
+        <GrowRatio Value="1.300000000000000044e+00" ID="CQPPWDPWMWV"/>
+        <MaxFar Value="2.000000000000000000e+00" ID="CTEZYOAUHWJ"/>
+        <MaxFarGap Value="2.000000000000000042e-02" ID="QNPQMUFSPZZ"/>
+        <MaxGap Value="5.000000000000000104e-03" ID="DVWDOPCAGJV"/>
+        <MaxGapAbsRel Value="0.000000000000000000e+00" ID="GJMBZWYJNYB"/>
+        <MaxGapFrac Value="5.000000000000000278e-02" ID="PVGNWIWLWDA"/>
+        <MinAbsRel Value="0.000000000000000000e+00" ID="VDQGFTZFWOZ"/>
+        <MinFrac Value="5.000000000000000278e-02" ID="OPNFOPORVXY"/>
+        <MinLen Value="2.500000000000000139e-02" ID="NSXAKTISNNL"/>
+        <NCircSeg Value="1.600000000000000000e+01" ID="AFCWBPLDLNA"/>
+        <NWidthSeg Value="1.000000000000000000e+00" ID="AYWNQZWFSVO"/>
+        <RigorLimit Value="0.000000000000000000e+00" ID="KFLOJFCDRBU"/>
+        <WidthLimit Value="1.000000000000000000e+00" ID="BZRGDJLCZIS"/>
+      </CFDGridDensity>
+    </ParmContainer>
+  </CFDGridDensity>
+  <StructureMgr>
+    <ParmContainer>
+      <ID>KRGVHXMFZW</ID>
+      <Name>Default</Name>
+      <Struct>
+        <CurrStructIndex Value="-1.000000000000000000e+00" ID="NEXQCYSKJXW"/>
+      </Struct>
+    </ParmContainer>
+  </StructureMgr>
+  <GeometryAnalysisMgr/>
+  <ResultsPlotMgr>
+    <CurrIndex>-1</CurrIndex>
+  </ResultsPlotMgr>
+  <ClippingMgr>
+    <ParmContainer>
+      <ID>KILLBUZGOW</ID>
+      <Name>ClippingMgr</Name>
+      <Clipping>
+        <XGTClip Value="1.000000000000000000e+00" ID="CIVCKTZZGAC"/>
+        <XGTClipFlag Value="0.000000000000000000e+00" ID="ELCTQUBZMNB"/>
+        <XLTClip Value="-1.000000000000000000e+00" ID="JDBVLAVMNMF"/>
+        <XLTClipFlag Value="0.000000000000000000e+00" ID="WKQLKWXGAKX"/>
+        <YGTClip Value="1.000000000000000000e+00" ID="FTJFVSUPDHW"/>
+        <YGTClipFlag Value="0.000000000000000000e+00" ID="ORTPFUQQZPC"/>
+        <YLTClip Value="-1.000000000000000000e+00" ID="AZXABSZWMBR"/>
+        <YLTClipFlag Value="0.000000000000000000e+00" ID="NUQQTDHVQIY"/>
+        <ZGTClip Value="1.000000000000000000e+00" ID="ODAGDNCTTKP"/>
+        <ZGTClipFlag Value="0.000000000000000000e+00" ID="AQEJIYOVIHP"/>
+        <ZLTClip Value="-1.000000000000000000e+00" ID="RCKVYQVFGGV"/>
+        <ZLTClipFlag Value="0.000000000000000000e+00" ID="WRMHVQBFDII"/>
+      </Clipping>
+    </ParmContainer>
+  </ClippingMgr>
+  <WaveDragMgr>
+    <ParmContainer>
+      <ID>RQOFVMSLTJ</ID>
+      <Name>WaveDragSettings</Name>
+      <WaveDrag>
+        <AreaPlotType Value="0.000000000000000000e+00" ID="JZUAISWFVUJ"/>
+        <Legend Value="0.000000000000000000e+00" ID="CTNYRUXRLKJ"/>
+        <MachNumber Value="1.500000000000000000e+00" ID="SIPPTTBOZAJ"/>
+        <NumRotSects Value="1.000000000000000000e+01" ID="CWBUFOXWLBC"/>
+        <NumSlices Value="2.000000000000000000e+01" ID="OBOFCQSMBES"/>
+        <PlaneFlag Value="0.000000000000000000e+00" ID="SGMJPKDUZWA"/>
+        <PointPlotFlag Value="1.000000000000000000e+00" ID="YXNZYFQJHBH"/>
+        <RefFlag Value="0.000000000000000000e+00" ID="ODLSYILDWUS"/>
+        <SelBodyIndex Value="0.000000000000000000e+00" ID="SFCBJPEZICB"/>
+        <SelSetIndex Value="1.000000000000000000e+00" ID="CKJVCZTFQET"/>
+        <SlicingLoc Value="0.000000000000000000e+00" ID="DWUUFSWPSTN"/>
+        <Sref Value="1.000000000000000000e+02" ID="NZAKQHPOYDI"/>
+        <SymmFlag Value="1.000000000000000000e+00" ID="GUVGOOMPSQO"/>
+        <ThetaIndex Value="1.000000000000000000e+00" ID="NELQKYCNCZF"/>
+        <UseMode Value="0.000000000000000000e+00" ID="MAJZGBOYTMX"/>
+      </WaveDrag>
+    </ParmContainer>
+    <ReferenceGeomID/>
+    <ModeID/>
+    <FlowSS_List/>
+  </WaveDragMgr>
+  <ParasiteDragMgr>
+    <ParmContainer>
+      <ID>DHPOFVKCGT</ID>
+      <Name>ParasiteDragSettings</Name>
+      <ParasiteDrag>
+        <Alt Value="2.000000000000000000e+04" ID="BHKGRQTHUFW"/>
+        <AltLengthUnit Value="0.000000000000000000e+00" ID="YLHRTFTUDXV"/>
+        <DeltaTemp Value="0.000000000000000000e+00" ID="NYHWPFSKHMQ"/>
+        <Density Value="1.266412590332830759e-03" ID="KGTDLCHSLOH"/>
+        <DynaVisc Value="3.323942381921151671e-07" ID="WGSTWJFAHZI"/>
+        <ExcresType Value="0.000000000000000000e+00" ID="SMYNDLBDPLE"/>
+        <ExcresVal Value="0.000000000000000000e+00" ID="VMGMNZPKJYI"/>
+        <ExportSubCompFlag Value="0.000000000000000000e+00" ID="VOXCZDVCVEK"/>
+        <FreestreamType Value="0.000000000000000000e+00" ID="SQVONVMUYWL"/>
+        <LamCfEqnType Value="0.000000000000000000e+00" ID="KQFITRKZIDP"/>
+        <LengthUnit Value="4.000000000000000000e+00" ID="MTEQHYAFVRA"/>
+        <Mach Value="4.822255386125843812e-01" ID="IDCLZHIUTNK"/>
+        <Pres Value="9.724938058607042421e+02" ID="ILYEBFZYJRW"/>
+        <PresUnit Value="0.000000000000000000e+00" ID="ZHEOSGEHMED"/>
+        <Re_L Value="1.904985774153036764e+06" ID="UIVNAUCFAUG"/>
+        <RefFlag Value="0.000000000000000000e+00" ID="GJKMONXYBVX"/>
+        <Set Value="1.000000000000000000e+00" ID="KTBYDUEMAGI"/>
+        <SortBy Value="0.000000000000000000e+00" ID="IJJSPJRVNBG"/>
+        <SpecificHeatRatio Value="1.399999999999999911e+00" ID="NOXXCTONEAC"/>
+        <Sref Value="1.000000000000000000e+02" ID="VLYUYYEFMJL"/>
+        <Temp Value="-1.232320000000004256e+01" ID="GCZGYDWOWAD"/>
+        <TempUnit Value="2.000000000000000000e+00" ID="YVMLQANSEIO"/>
+        <TurbCfEqnType Value="1.000000000000000000e+01" ID="TOJSXPQXELT"/>
+        <UseModeMassFlag Value="0.000000000000000000e+00" ID="NFYTJTWDLVR"/>
+        <Vinf Value="5.000000000000000000e+02" ID="JYGALVZNOIP"/>
+        <VinfUnitType Value="0.000000000000000000e+00" ID="QQIMURMLDKW"/>
+      </ParasiteDrag>
+    </ParmContainer>
+    <ReferenceGeomID/>
+    <ModeID/>
+    <Excrescence>
+      <NumExcres>0</NumExcres>
+    </Excrescence>
+  </ParasiteDragMgr>
+  <AeroStructMgr>
+    <ParmContainer>
+      <ID>NGSBICIZSA</ID>
+      <Name>AeroStructSettings</Name>
+      <AeroStructure>
+        <CurrStructAssyIndex Value="-1.000000000000000000e+00" ID="PBTISESNWHG"/>
+        <DynamicPressure Value="0.000000000000000000e+00" ID="YROPNGWPWZS"/>
+      </AeroStructure>
+    </ParmContainer>
+  </AeroStructMgr>
+  <Background3D>
+    <Num_of_Background3Ds>0</Num_of_Background3Ds>
+  </Background3D>
+  <ProjectionMgr>
+    <TargetSetIndex>1</TargetSetIndex>
+    <BoundarySetIndex>1</BoundarySetIndex>
+    <ModeID/>
+    <TargetGeomID/>
+    <BoundaryGeomID/>
+    <DirectionGeomID/>
+  </ProjectionMgr>
+  <VehicleModes>
+    <CompGeomModeID/>
+    <MassPropModeID/>
+    <DegenGeomModeID/>
+    <PlanarSlicesModeID/>
+    <ExportModeID/>
+  </VehicleModes>
+  <SetNames>
+    <Set>All</Set>
+    <Set>Shown</Set>
+    <Set>Not_Shown</Set>
+    <Set>Set_0</Set>
+    <Set>Set_1</Set>
+    <Set>Set_2</Set>
+    <Set>Set_3</Set>
+    <Set>Set_4</Set>
+    <Set>Set_5</Set>
+    <Set>Set_6</Set>
+    <Set>Set_7</Set>
+    <Set>Set_8</Set>
+    <Set>Set_9</Set>
+    <Set>Set_10</Set>
+    <Set>Set_11</Set>
+    <Set>Set_12</Set>
+    <Set>Set_13</Set>
+    <Set>Set_14</Set>
+    <Set>Set_15</Set>
+    <Set>Set_16</Set>
+    <Set>Set_17</Set>
+    <Set>Set_18</Set>
+    <Set>Set_19</Set>
+  </SetNames>
+  <SetAttrs/>
+</Vsp_Geometry>

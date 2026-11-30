@@ -8,6 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from data import SiValue
+from formulas.geometry import calc_multi_trapezoid_le_positions
 
 if TYPE_CHECKING:
     from aircraft import BatteryAircraft
@@ -107,8 +108,12 @@ def print_aircraft_summary(
     print(
         f"Mean Aerodynamic Chord:      {aircraft.wing.mean_aerodynamic_chord:.2f} (Ref: {ref_aircraft.mean_aerodynamic_chord:.2f})"
     )
+    wing_stations = aircraft.wing.openvsp_model.stations
     print(
-        f"Wing Root Thickness (16%):   {aircraft.wing.root_thickness:.2f} (Ref: {ref_aircraft.wing_root_thickness:.2f})"
+        f"Wing Root Chord (c_root):    {aircraft.wing.root_chord:.2f} (Ref: {ref_aircraft.data.dimensions.wingRootChord:.2f} | Kink: {wing_stations[-2][1]:.2f}, Tip: {wing_stations[-1][1]:.2f})"
+    )
+    print(
+        f"Wing Root Thickness:         {aircraft.wing.root_thickness:.2f} ({aircraft.wing.openvsp_model.root_rel_thickness * 100:.1f}%) (Ref: {ref_aircraft.wing_root_thickness:.2f}, {ref_aircraft.data.assumptions.relWingThickness * 100:.1f}%)"
     )
     print(
         f"Fuselage (L x W x H):        {aircraft.fuselage.length:.2f} x {aircraft.fuselage.width:.2f} x {aircraft.fuselage.height:.2f}"
@@ -422,12 +427,28 @@ def plot_aircraft_geometry(
     )
 
     b_el = aircraft.wing.span
-    c_el = aircraft.wing.mean_aerodynamic_chord
-    x_w_el_le = aircraft.wing.x_lemac
-    x_w_el_te = x_w_el_le + c_el
+    wing_model = aircraft.wing.openvsp_model
+    stations = wing_model.stations
+    root_le_x = aircraft.wing.root_le_x
+    le_offsets = calc_multi_trapezoid_le_positions(
+        stations,
+        wing_model.section_sweeps_deg,
+        wing_model.section_sweep_locations,
+    )
+    station_le = [
+        (y, root_le_x + dx_le, c) for (y, c), dx_le in zip(stations, le_offsets)
+    ]
+
+    le_points = [(-y, x_le) for y, x_le, _ in reversed(station_le)] + [
+        (y, x_le) for y, x_le, _ in station_le[1:]
+    ]
+    te_points = [(y, x_le + c) for y, x_le, c in reversed(station_le)] + [
+        (-y, x_le + c) for y, x_le, c in station_le[1:]
+    ]
+    poly_points = le_points + te_points
     ax1.fill(
-        [-b_el / 2, b_el / 2, b_el / 2, -b_el / 2],
-        [x_w_el_le, x_w_el_le, x_w_el_te, x_w_el_te],
+        [pt[0] for pt in poly_points],
+        [pt[1] for pt in poly_points],
         color="#27ae60",
         alpha=0.35,
         edgecolor="#1e8449",

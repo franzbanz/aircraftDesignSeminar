@@ -1,19 +1,100 @@
 """Aerodynamic and geometric formulas for preliminary aircraft design."""
 
+import math
+
 from data import SiValue
 
 
-def calc_mean_aerodynamic_chord(wing_area: SiValue, wingspan: SiValue) -> SiValue:
-    """Calculates mean aerodynamic chord c_mu [m] (geometric mean chord S / b).
+def calc_multi_trapezoid_le_positions(
+    stations: list[tuple[SiValue, SiValue]],
+    section_sweeps_deg: tuple[float, ...],
+    section_sweep_locations: tuple[float, ...],
+) -> list[SiValue]:
+    """Calculates root-relative leading-edge longitudinal offsets at each wing station [m].
 
     Args:
-        wing_area: Wing reference area S_W [m^2].
-        wingspan: Wingspan b_W [m].
+        stations: Ordered list of (spanwise_y, chord) stations from centerline to tip [m].
+        section_sweeps_deg: Sweep angle per wing segment [deg].
+        section_sweep_locations: Chord fraction per segment along which ``section_sweeps_deg`` is measured [-].
 
     Returns:
-        Mean aerodynamic chord c_mu [m].
+        Leading-edge longitudinal offsets relative to the wing root [m].
     """
-    return SiValue(wing_area / wingspan, "m")
+    le_offsets = [SiValue(0.0, "m")]
+    for idx, ((y0, c0), (y1, c1)) in enumerate(zip(stations, stations[1:])):
+        dy = y1 - y0
+        if dy <= 0.0:
+            le_offsets.append(le_offsets[-1])
+            continue
+        tan_sweep = math.tan(math.radians(section_sweeps_deg[idx]))
+        dx_le = dy * tan_sweep - section_sweep_locations[idx] * (c1 - c0)
+        le_offsets.append(SiValue(le_offsets[-1] + dx_le, "m"))
+    return le_offsets
+
+
+def calc_multi_trapezoid_root_le_x(
+    stations: list[tuple[SiValue, SiValue]],
+    x_lemac: SiValue,
+    section_sweeps_deg: tuple[float, ...],
+    section_sweep_locations: tuple[float, ...],
+) -> SiValue:
+    """Calculates root leading-edge longitudinal position from LEMAC and segment sweeps [m].
+
+    Args:
+        stations: Ordered list of (spanwise_y, chord) stations from centerline to tip [m].
+        x_lemac: Leading edge of the Mean Aerodynamic Chord (LEMAC) [m].
+        section_sweeps_deg: Sweep angle per wing segment [deg].
+        section_sweep_locations: Chord fraction per segment along which ``section_sweeps_deg`` is measured [-].
+
+    Returns:
+        Longitudinal station of the wing root leading edge [m].
+    """
+    le_offsets = calc_multi_trapezoid_le_positions(
+        stations, section_sweeps_deg, section_sweep_locations
+    )
+    half_area = 0.0
+    le_moment = 0.0
+    for idx, ((y0, c0), (y1, c1)) in enumerate(zip(stations, stations[1:])):
+        dy = y1 - y0
+        if dy <= 0.0:
+            continue
+        x0 = le_offsets[idx]
+        x1 = le_offsets[idx + 1]
+        half_area += 0.5 * (c0 + c1) * dy
+        le_moment += (dy / 6.0) * (x0 * (2.0 * c0 + c1) + x1 * (c0 + 2.0 * c1))
+    dx_le_mac = le_moment / half_area
+    return SiValue(x_lemac - dx_le_mac, "m")
+
+
+def calc_effective_half_chord_sweep(
+    stations: list[tuple[SiValue, SiValue]],
+    section_sweeps_deg: tuple[float, ...],
+    section_sweep_locations: tuple[float, ...],
+) -> float:
+    """Calculates area-weighted effective half-chord sweep angle across segments [deg].
+
+    Args:
+        stations: Ordered list of (spanwise_y, chord) stations from centerline to tip [m].
+        section_sweeps_deg: Sweep angle per wing segment [deg].
+        section_sweep_locations: Chord fraction per segment along which ``section_sweeps_deg`` is measured [-].
+
+    Returns:
+        Effective half-chord sweep angle [deg].
+    """
+    half_area = 0.0
+    weighted_tan_50 = 0.0
+    for idx, ((y0, c0), (y1, c1)) in enumerate(zip(stations, stations[1:])):
+        dy = y1 - y0
+        if dy <= 0.0:
+            continue
+        seg_area = 0.5 * (c0 + c1) * dy
+        tan_50 = (
+            math.tan(math.radians(section_sweeps_deg[idx]))
+            + (0.5 - section_sweep_locations[idx]) * (c1 - c0) / dy
+        )
+        half_area += seg_area
+        weighted_tan_50 += seg_area * tan_50
+    return math.degrees(math.atan(weighted_tan_50 / half_area))
 
 
 def calc_horizontal_tail_volume_coefficient(

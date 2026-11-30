@@ -12,9 +12,6 @@
     "maxLandingLiftCoefficient": [2.6, ""],
     // maximum 10.63 if wingspan should be lower than 24m with 54.15m^2 wing area
     "aspectRatio": [10.5, ""],
-    "relWingThickness": [0.18, ""],
-    // rectangular wing
-    "wingSweepHalfChord": [0.0, "deg"],
     // 2 engines (-5%) and no landing gear on wing (-5%)
     "wingMassPenaltyFactor": [-0.10, ""],
     "batteryWingMassFraction": [0.0, ""],
@@ -22,7 +19,9 @@
     // Baseline uses conventional all-metal structure (factor 1.0)
     "technologyFactor": [1.0, ""],
     "leadingEdgeMeanAerodynamicChordPosition": [6.2, "m"],
-    "batteryLeadingEdgeOffset": [0.57, "m"]
+    "batteryLeadingEdgeOffset": [0.57, "m"],
+    // Planform, airfoils, thickness, sweeps, twist, dihedral, and mesh come from this OpenVSP template
+    "vspTemplate": "config/wing_template.vsp3"
   },
   "empennage": {
     // "transport" [Strohmayer II | p. 120] or "small" (v_D < 250 kts)
