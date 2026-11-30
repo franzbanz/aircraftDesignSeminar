@@ -19,6 +19,8 @@ OPENVSP_DIR = Path(
 )
 _OPENVSP_SUBDIRS = ("openvsp", "openvsp_config", "degen_geom", "utilities")
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_VSP3_PATH = _PROJECT_ROOT / "output" / "wing.vsp3"
+DEFAULT_PLOT3D_PATH = _PROJECT_ROOT / "output" / "wing.p3d"
 
 
 def load_openvsp(vsp_dir: Path = OPENVSP_DIR) -> Any:
@@ -238,27 +240,26 @@ class OpenVSPWingModel:
 
     def export(
         self,
-        output_path: Path,
-        root_le_x: SiValue = SiValue(0.0, "m"),
+        output_path: Path | None = None,
         export_plot3d: Path | None = None,
+        root_le_x: SiValue = SiValue(0.0, "m"),
     ) -> None:
-        """Writes the OpenVSP ``.vsp3`` model and optionally exports Plot3D."""
+        """Writes the OpenVSP ``.vsp3`` model and Plot3D surface mesh."""
         vsp, _, _ = self._ensure_built(root_le_x=root_le_x)
 
-        resolved_output = output_path.expanduser().resolve()
+        resolved_output = (output_path or DEFAULT_VSP3_PATH).expanduser().resolve()
         resolved_output.parent.mkdir(parents=True, exist_ok=True)
         vsp.WriteVSPFile(str(resolved_output), vsp.SET_ALL)
 
-        if export_plot3d is not None:
-            p3d_path = export_plot3d.expanduser().resolve()
-            p3d_path.parent.mkdir(parents=True, exist_ok=True)
-            vsp.ExportFile(str(p3d_path), vsp.SET_ALL, vsp.EXPORT_PLOT3D)
+        p3d_path = (export_plot3d or DEFAULT_PLOT3D_PATH).expanduser().resolve()
+        p3d_path.parent.mkdir(parents=True, exist_ok=True)
+        vsp.ExportFile(str(p3d_path), vsp.SET_ALL, vsp.EXPORT_PLOT3D)
 
 
 def print_openvsp_summary(
     wing: WingDesign,
-    output_path: Path,
-    plot3d_path: Path | None = None,
+    output_path: Path = DEFAULT_VSP3_PATH,
+    plot3d_path: Path | None = DEFAULT_PLOT3D_PATH,
 ) -> None:
     """Prints OpenVSP wing geometry comparison, mesh metrics, and output file paths."""
     model = wing.openvsp_model
@@ -300,10 +301,8 @@ if __name__ == "__main__":
 
     aircraft = BatteryAircraft(constraints, design_params, ref_aircraft)
 
-    output_path = Path("output/wing.vsp3")
-    plot3d_path = Path("output/wing.p3d")
-    aircraft.wing.export_openvsp(output_path, export_plot3d=plot3d_path)
-    print_openvsp_summary(aircraft.wing, output_path, plot3d_path=plot3d_path)
+    aircraft.wing.export_openvsp()
+    print_openvsp_summary(aircraft.wing)
 
     if "--gui" in sys.argv[1:]:
         vsp_exe = OPENVSP_DIR / "vsp.exe"
@@ -311,4 +310,4 @@ if __name__ == "__main__":
             raise FileNotFoundError(
                 f"Could not locate vsp.exe at '{vsp_exe}'. Check OPENVSP_DIR."
             )
-        subprocess.Popen([str(vsp_exe), str(output_path.resolve())])
+        subprocess.Popen([str(vsp_exe), str(DEFAULT_VSP3_PATH.resolve())])

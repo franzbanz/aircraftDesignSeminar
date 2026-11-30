@@ -105,11 +105,11 @@ class WingDesign:
 
     def export_openvsp(
         self,
-        output_path: Path,
+        output_path: Path | None = None,
         export_plot3d: Path | None = None,
         vsp_dir: Path = OPENVSP_DIR,
     ) -> OpenVSPWingModel:
-        """Exports the OpenVSP 3D wing model to ``.vsp3`` and optional Plot3D."""
+        """Exports the OpenVSP 3D wing model to ``.vsp3`` and Plot3D."""
         model = (
             self.openvsp_model
             if vsp_dir == OPENVSP_DIR
@@ -122,8 +122,8 @@ class WingDesign:
         )
         model.export(
             output_path=output_path,
-            root_le_x=self.root_le_x,
             export_plot3d=export_plot3d,
+            root_le_x=self.root_le_x,
         )
         return model
 

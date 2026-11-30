@@ -45,6 +45,7 @@ if __name__ == "__main__":
     # Initialize unified aircraft model at design MTOM
     aircraft = BatteryAircraft(constraints, design_params, ref_aircraft)
     aircraft.converge_mtom()
+    aircraft.wing.export_openvsp()
 
     print_aircraft_summary(aircraft, ref_aircraft)
     interactive_plot_menu(aircraft, ref_aircraft)
