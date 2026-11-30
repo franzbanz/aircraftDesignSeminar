@@ -1,6 +1,8 @@
 {
   "initialSizing": {
-    "maximumTakeOffMass": [8618, "kg"]
+    "maximumTakeOffMass": [8618, "kg"],
+    "zeroLiftDragCoefficient": [0.025, ""],
+    "liftToDragRatioCruise": [14.0, ""]
   },
   "aerodynamics": {
     // null = calculate from polar, "reference" = use reference aircraft L/D, or [value, ""] = fixed L/D

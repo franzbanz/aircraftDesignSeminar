@@ -10,6 +10,8 @@ class DesignInitialSizingParameters:
     """Initial sizing parameters (e.g. maximum take-off mass)."""
 
     maximumTakeOffMass: UnitValue
+    zeroLiftDragCoefficient: UnitValue
+    liftToDragRatioCruise: UnitValue
 
 
 @dataclass(frozen=True)

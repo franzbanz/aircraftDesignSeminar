@@ -1,6 +1,8 @@
 {
   "initialSizing": {
-    "maximumTakeOffMass": [8618, "kg"]
+    "maximumTakeOffMass": [8618, "kg"],
+    "zeroLiftDragCoefficient": [0.025, ""],
+    "liftToDragRatioCruise": [14.0, ""]
   },
   "aerodynamics": {
     // Baseline uses the reference aircraft cruise L/D (12.1)
