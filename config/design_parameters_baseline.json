@@ -1,6 +1,8 @@
 {
   "initialSizing": {
-    "maximumTakeOffMass": [8618, "kg"]
+    "maximumTakeOffMass": [8618, "kg"],
+    "zeroLiftDragCoefficient": [0.025, ""],
+    "liftToDragRatioCruise": [14.0, ""]
   },
   "aerodynamics": {
     // Baseline uses the reference aircraft cruise L/D (12.1)
@@ -32,7 +34,10 @@
     "horizontalTailAspectRatio": [4.5, ""],
     "verticalTailAspectRatio": [1.6, ""],
     "horizontalTailSweepHalfChord": [0.0, "deg"],
-    "verticalTailSweepHalfChord": [15.0, "deg"]
+    "verticalTailSweepHalfChord": [15.0, "deg"],
+    // Standard placeholder (0.12) until tailplane airfoil is selected
+    "horizontalTailRelThickness": [0.12, ""],
+    "verticalTailRelThickness": [0.12, ""]
   },
   "propulsion": {
     // assumption of engine magni 650 (scaled to 1200kW)

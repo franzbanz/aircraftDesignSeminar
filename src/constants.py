@@ -9,6 +9,10 @@ RHO_0 = SiValue(1.225, "kg/m^3")  # Sea level air density
 T_0 = SiValue(288.15, "K")  # Sea level standard temperature
 GAMMA_AIR = 1.4  # Heat capacity ratio of dry air
 R_AIR = 287.05  # Specific gas constant for dry air [J/(kg*K)]
+# Equivalent sand-grain roughness [Strohmayer - Flugzeugentwurf 2 | p. 86]:
+# 0.4..0.65e-5 m smooth paint, 0.05e-5 m smooth composite.
+# At cruise (170 kts @ 10000 ft), Re_cutoff > Re so roughness does not limit Re_eff.
+SURFACE_ROUGHNESS = SiValue(6.34e-6, "m")
 
 
 def isa_temperature(h: SiValue) -> SiValue:

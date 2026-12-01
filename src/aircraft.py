@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from aerodynamics import AerodynamicDesign
 from cog import CenterOfGravity
 from constants import GRAVITY
 from data import Constraints, DesignParameters, SiValue
@@ -168,59 +169,58 @@ class BatteryAircraft:
         )
         self.m_battery_required: SiValue = SiValue(0.0, "kg")
         self.sizing_mode: SizingMode = sizing_mode
-        self._sizing_diagrams: dict[tuple[SizingMode, float], SizingDiagram] = {}
+        self.fuselage = FuselageDesign(self.constraints, self.design, self.ref)
+        self._update_components()
+
+    def _update_components(self) -> None:
+        """Rebuilds sizing diagram and coupled aircraft subsystems once per iteration."""
+        self._sizing = SizingDiagram(
+            self.constraints,
+            self.design,
+            mode=self.sizing_mode,
+            mtom=self.mtom,
+            aero=getattr(self, "aerodynamics", None),
+        )
+        self._sizing_by_mode: dict[SizingMode, SizingDiagram] = {
+            self.sizing_mode: self._sizing
+        }
+        self.wing = WingDesign(
+            self.constraints,
+            self.design,
+            self.ref,
+            self.mtom,
+            self._sizing.design_wing_loading,
+            self.fuselage.width,
+            self.m_battery_required,
+        )
+        self.empennage = EmpennageDesign(self.design, self.ref, self.wing)
+        self.aerodynamics = AerodynamicDesign(
+            self.design,
+            self.ref,
+            self.wing,
+            self.fuselage,
+            self.empennage,
+        )
+        self.cog = CenterOfGravity(self)
+        self.mass = AircraftMass(self)
 
     @property
     def eta_cruise(self) -> float:
         """Total propulsive efficiency in cruise (eta_electric * eta_prop_cruise) [-]."""
         return self.design.propulsion.etaElectric * self.design.propulsion.etaPropCruise
 
-    @property
-    def wing(self) -> WingDesign:
-        """Wing and aerodynamic design calculator bound to current aircraft state."""
-        return WingDesign(
-            self.constraints,
-            self.design,
-            self.ref,
-            self.mtom,
-            self.wing_loading_design,
-            self.fuselage.width,
-            self.m_battery_required,
-        )
-
-    @property
-    def fuselage(self) -> FuselageDesign:
-        """Fuselage geometry and cabin layout design calculator."""
-        return FuselageDesign(self.constraints, self.design, self.ref)
-
-    @property
-    def empennage(self) -> EmpennageDesign:
-        """Empennage sizing and mass calculator bound to current wing state."""
-        return EmpennageDesign(self.design, self.ref, self.wing)
-
-    @property
-    def cog(self) -> CenterOfGravity:
-        """Longitudinal Center of Gravity (CoG) and loading excursion analyzer."""
-        return CenterOfGravity(self)
-
-    @property
-    def mass(self) -> AircraftMass:
-        """Calibrated component and group mass breakdown bound to current aircraft state."""
-        return AircraftMass(self)
-
     def sizing_diagram(self, mode: SizingMode | None = None) -> SizingDiagram:
-        """Builds or returns a cached sizing diagram for the active mode and MTOM."""
+        """Returns the sizing diagram for the requested mode built from the active state."""
         active_mode = mode or self.sizing_mode
-        key = (active_mode, self.mtom)
-        if key not in self._sizing_diagrams:
-            self._sizing_diagrams[key] = SizingDiagram(
+        if active_mode not in self._sizing_by_mode:
+            self._sizing_by_mode[active_mode] = SizingDiagram(
                 self.constraints,
                 self.design,
-                self.ref,
                 mode=active_mode,
                 mtom=self.mtom,
+                aero=self._sizing.aero,
             )
-        return self._sizing_diagrams[key]
+        return self._sizing_by_mode[active_mode]
 
     @property
     def wing_loading_design(self) -> float:
@@ -271,7 +271,7 @@ class BatteryAircraft:
         return calc_electric_range(
             self.battery_pack_energy_density,
             self.eta_cruise,
-            self.wing.lift_to_drag_cruise,
+            self.aerodynamics.lift_to_drag_cruise,
             self.mass.battery,
             self.mass.mission_takeoff,
         )
@@ -284,7 +284,7 @@ class BatteryAircraft:
             self.design,
             self.ref.data,
             self.mass.mission_takeoff,
-            lift_to_drag_cruise=self.wing.lift_to_drag_cruise,
+            lift_to_drag_cruise=self.aerodynamics.lift_to_drag_cruise,
         )
 
     def calc_required_battery_mass(self) -> SiValue:
@@ -321,10 +321,16 @@ class BatteryAircraft:
             )
             history.append(new_mtom)
 
-            if abs(new_mtom - self.mtom) < tolerance:
-                self.mtom = new_mtom
-                break
-
+            converged = (
+                abs(new_mtom - self.mtom) < tolerance
+                and abs(
+                    self.aerodynamics.zero_lift_drag_coefficient - self._sizing.c_w0
+                )
+                < 1e-5
+            )
             self.mtom = new_mtom
+            self._update_components()
+            if converged:
+                break
 
         return history

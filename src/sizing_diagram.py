@@ -1,7 +1,9 @@
 """Sizing diagram (Matching Chart) for wing loading and thrust or specific shaft power determination."""
 
+from __future__ import annotations
+
 import warnings
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 import numpy as np
 
@@ -13,8 +15,10 @@ from data import (
     load_constraints,
     load_design_parameters,
 )
-from formulas.aerodynamics import calc_cruise_lift_coefficient, calc_dynamic_pressure
-from reference_aircraft import ReferenceAircraft, load_reference_aircraft
+from formulas.aerodynamics import calc_dynamic_pressure
+
+if TYPE_CHECKING:
+    from aerodynamics import AerodynamicDesign
 
 SizingMode = Literal["thrust", "power"]
 _YELLOW = "\033[93m"
@@ -219,9 +223,9 @@ class SizingDiagram:
         self,
         constraints: Constraints | None = None,
         design: DesignParameters | None = None,
-        ref: ReferenceAircraft | None = None,
         mode: SizingMode = "thrust",
         mtom: SiValue | None = None,
+        aero: AerodynamicDesign | None = None,
     ) -> None:
         if mode not in ("thrust", "power"):
             raise ValueError(f"Unsupported sizing mode: {mode!r}")
@@ -229,12 +233,17 @@ class SizingDiagram:
         # TODO remove inline loader
         self.constraints = constraints or load_constraints()
         self.design = design or load_design_parameters()
-        self.ref = ref or load_reference_aircraft()
         self.mode: SizingMode = mode
         self.mtom: SiValue = (
             mtom
             if mtom is not None
             else self.design.initialSizing.maximumTakeOffMass.si
+        )
+        self.aero = aero
+        self.c_w0: float = (
+            aero.zero_lift_drag_coefficient
+            if aero is not None
+            else self.design.initialSizing.zeroLiftDragCoefficient
         )
 
         self._load_parameters()
@@ -253,7 +262,11 @@ class SizingDiagram:
         self.v_cruise = mission.cruiseSpeedTAS.si
         self.c_a_max_to = self.design.wing.maxTakeOffLiftCoefficient
         self.c_a_max_l = self.design.wing.maxLandingLiftCoefficient
-        self.aspect_ratio = self.design.wing.aspectRatio
+        self.aspect_ratio = (
+            self.aero.wing.aspect_ratio
+            if self.aero is not None
+            else self.design.wing.aspectRatio
+        )
         self.power_ratio = (
             propulsion.engineTakeOffPower.si / propulsion.engineMaxContinousPower.si
         )
@@ -283,10 +296,12 @@ class SizingDiagram:
             "stall" if self.x_stall < self.x_landing else "landing"
         )
 
-        # Evaluate cruise L/D from polar at limiting wing loading
-        x_lim = float(min(self.x_stall, self.x_landing))
-        c_l_cruise = calc_cruise_lift_coefficient(x_lim, self.v_cruise, self.h_cruise)
-        self.l_d_cruise = self.ref.lift_to_drag_from_polar(c_l_cruise)
+        # Evaluate cruise L/D from active aero state or initialSizing estimate
+        self.l_d_cruise = (
+            self.aero.lift_to_drag_cruise
+            if self.aero is not None
+            else self.design.initialSizing.liftToDragRatioCruise
+        )
         self.eps = 1.0 / self.l_d_cruise
 
     def _calc_constraint_curves(self) -> None:
@@ -303,7 +318,7 @@ class SizingDiagram:
         )
         y_cruise_thrust_req = calc_cruise_thrust_loading(
             1.0,
-            self.ref.zero_lift_drag_coefficient,
+            self.c_w0,
             self.q_cruise,
             self.aspect_ratio,
             self.design.aerodynamics.oswaldFactor,
@@ -374,11 +389,6 @@ class SizingDiagram:
             )
         self.design_point = (self.wing_loadings[idx], self.y_req[idx])
         self.design_thrust_ratio = float(self.thrust_ratio[idx])
-
-        c_l_cruise = calc_cruise_lift_coefficient(
-            self.design_point[0], self.v_cruise, self.h_cruise
-        )
-        self.l_d_cruise = self.ref.lift_to_drag_from_polar(c_l_cruise)
 
         constraints_names = ["take-off", "OEI climb", "cruise"]
         self.active_constraint = constraints_names[
