@@ -30,10 +30,16 @@ class EmpennageDesign:
         design: DesignParameters,
         ref: ReferenceAircraft,
         wing: WingDesign,
+        vertical_tail_area_stability: SiValue | None = None,
     ) -> None:
         self.design = design
         self.ref = ref
         self.wing = wing
+        self._vertical_tail_area_stability = (
+            vertical_tail_area_stability
+            if self.design.empennage.verticalVolumeCoefficient == "stability"
+            else None
+        )
 
     @staticmethod
     def _resolve_volume_coefficient(
@@ -60,20 +66,28 @@ class EmpennageDesign:
             self.ref.horizontal_tail_volume_coefficient,
             "horizontalVolumeCoefficient",
         )
-        r_h = self.ref.horizontal_tail_lever_arm.si
+        r_h = self.design.empennage.horizontalTailLeverArm.si
         return calc_horizontal_tail_area(
             c_ht, r_h, self.wing.area, self.wing.mean_aerodynamic_chord
         )
 
     @property
     def vertical_tail_area(self) -> SiValue:
-        """Vertical tailplane area S_VTP scaled via volume coefficient [m^2]."""
+        """Vertical tailplane area S_VTP from directional stability or volume coefficient [m^2]."""
+        if self.design.empennage.verticalVolumeCoefficient == "stability":
+            if self._vertical_tail_area_stability is None:
+                msg = (
+                    "verticalVolumeCoefficient='stability' requires "
+                    "vertical_tail_area_stability to be provided."
+                )
+                raise ValueError(msg)
+            return self._vertical_tail_area_stability
         c_vt = self._resolve_volume_coefficient(
             self.design.empennage.verticalVolumeCoefficient,
             self.ref.vertical_tail_volume_coefficient,
             "verticalVolumeCoefficient",
         )
-        r_v = self.ref.vertical_tail_lever_arm.si
+        r_v = self.design.empennage.verticalTailLeverArm.si
         return calc_vertical_tail_area(c_vt, r_v, self.wing.area, self.wing.span)
 
     @property
@@ -97,7 +111,9 @@ class EmpennageDesign:
     @property
     def x_htp_ac(self) -> SiValue:
         """Aerodynamic center of the horizontal tailplane at 25% HTP MAC [m]."""
-        return SiValue(self.wing.x_ac + self.ref.horizontal_tail_lever_arm.si, "m")
+        return SiValue(
+            self.wing.x_ac + self.design.empennage.horizontalTailLeverArm.si, "m"
+        )
 
     @property
     def htp_cog(self) -> SiValue:
@@ -109,7 +125,7 @@ class EmpennageDesign:
         """Vertical tailplane center of gravity at 42% VTP MAC [m] [Torenbeek - Synthesis of Subsonic Airplane Design | p. 294, Table 8-15] / [Strohmayer - Flugzeugentwurf 2 | p. 131]."""
         return SiValue(
             self.wing.x_ac
-            + self.ref.vertical_tail_lever_arm.si
+            + self.design.empennage.verticalTailLeverArm.si
             + 0.17 * self.vertical_tail_mac,
             "m",
         )

@@ -11,6 +11,10 @@ from visualizations.aircraft import (
     print_aircraft_summary,
 )
 from visualizations.center_of_gravity import plot_cog_excursion, print_cog_summary
+from visualizations.directional_stability import (
+    plot_directional_stability,
+    print_directional_stability_summary,
+)
 from visualizations.fuselage import (
     plot_fuselage_sizing,
     print_fuselage_summary,
@@ -44,6 +48,7 @@ def interactive_plot_menu(
   [6] Fuselage Sizing & Cabin Layout (1+1)
   [7] Center of Gravity (CoG) & Loading Diagram
   [8] Aerodynamics (Drag Buildup & Cruise Polar)
+  [9] Directional Stability & OEI Control (SLW / VTP)
   [A] Show All Plots
   [Q] Exit Menu
 ======================================================================
@@ -96,6 +101,10 @@ def interactive_plot_menu(
             print("Opening Aerodynamics (Drag Buildup & Cruise Polar)...")
             print_aerodynamics_summary(aircraft, ref_aircraft)
             plot_aerodynamics(aircraft, ref_aircraft)
+        elif choice in ("9", "dir", "stability", "slw", "vtp"):
+            print("Opening Directional Stability & OEI Control Analysis...")
+            print_directional_stability_summary(aircraft.directional_stability)
+            plot_directional_stability(aircraft.directional_stability)
         elif choice in ("a", "all"):
             print("Opening all diagrams sequentially...")
             plot_sizing_diagram(aircraft.sizing_diagram(mode="thrust"))
@@ -107,7 +116,8 @@ def interactive_plot_menu(
             plot_fuselage_sizing(aircraft.fuselage)
             plot_cog_excursion(aircraft.cog)
             plot_aerodynamics(aircraft, ref_aircraft)
+            plot_directional_stability(aircraft.directional_stability)
         else:
             print(
-                f"Unknown option '{choice}'. Please choose 1, 1p, 2, 3, 4, 5, 6, 7, 8, A or Q."
+                f"Unknown option '{choice}'. Please choose 1, 1p, 2, 3, 4, 5, 6, 7, 8, 9, A or Q."
             )

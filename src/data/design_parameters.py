@@ -58,6 +58,8 @@ class DesignEmpennageParameters:
     verticalTailRelThickness: UnitValue
     horizontalTailTaperRatio: UnitValue
     verticalTailTaperRatio: UnitValue
+    horizontalTailLeverArm: UnitValue
+    verticalTailLeverArm: UnitValue
 
 
 @dataclass(frozen=True)
@@ -75,6 +77,7 @@ class DesignPropulsionParameters:
     engineLeadingEdgeOffset: UnitValue
     pylonLeadingEdgeOffset: UnitValue
     pylonsTechnologyFactor: UnitValue
+    engineSpanwisePosition: UnitValue
 
 
 @dataclass(frozen=True)
@@ -151,6 +154,25 @@ class DesignHighLiftParameters:
 
 
 @dataclass(frozen=True)
+class DesignDirectionalStabilityParameters:
+    """Directional static stability and OEI yaw-control VTP sizing parameters."""
+
+    minDirectionalStability: UnitValue
+    propellerDirectionalShift: UnitValue
+    verticalTailEfficiency: UnitValue
+    verticalTailMaxSideForceCoefficient: UnitValue
+    oeiDragFactor: UnitValue
+    vmcStallSpeedFactor: UnitValue
+
+
+@dataclass(frozen=True)
+class DesignStabilityParameters:
+    """Stability and control parameter groups."""
+
+    directional: DesignDirectionalStabilityParameters
+
+
+@dataclass(frozen=True)
 class DesignParameters:
     """Top-level container for all battery-powered aircraft design parameters."""
 
@@ -164,3 +186,4 @@ class DesignParameters:
     mission: DesignMissionParameters
     assumptions: DesignAssumptionsParameters
     highLift: DesignHighLiftParameters
+    stability: DesignStabilityParameters

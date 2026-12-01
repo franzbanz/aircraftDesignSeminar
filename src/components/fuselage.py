@@ -289,7 +289,7 @@ class FuselageDesign:
         v_d = SiValue(1.25 * self.design.mission.cruiseSpeedTAS.si, "m/s")
         raw = calc_fuselage_mass(
             v_d,
-            self.ref.horizontal_tail_lever_arm.si,
+            self.design.empennage.horizontalTailLeverArm.si,
             self.width,
             self.height,
             self.wetted_area,

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from analysis.aerodynamics import AerodynamicDesign
 from analysis.center_of_gravity import CenterOfGravity
+from analysis.directional_stability import DirectionalStabilityAnalyzer
 from analysis.high_lift import HighLiftAnalyzer
 from analysis.mission_energy import MissionEnergyCalculator
 from analysis.reference_aircraft import ReferenceAircraft
@@ -209,7 +210,12 @@ class BatteryAircraft:
             self.fuselage.width,
             self.m_battery_required,
         )
-        self.empennage = EmpennageDesign(self.design, self.ref, self.wing)
+        self.empennage = EmpennageDesign(
+            self.design,
+            self.ref,
+            self.wing,
+            vertical_tail_area_stability=self.directional_stability.required_vtp_area,
+        )
         self.high_lift = HighLiftAnalyzer(self.design, self.wing)
         self.aerodynamics = AerodynamicDesign(
             self.design,
@@ -221,6 +227,11 @@ class BatteryAircraft:
         )
         self.cog = CenterOfGravity(self)
         self.mass = AircraftMass(self)
+
+    @property
+    def directional_stability(self) -> DirectionalStabilityAnalyzer:
+        """Directional static stability and OEI VTP sizing analyzer."""
+        return DirectionalStabilityAnalyzer(self)
 
     @property
     def eta_cruise(self) -> float:
@@ -330,25 +341,16 @@ class BatteryAircraft:
         history = [self.mtom]
 
         for _ in range(max_iterations):
+            self._update_components()
             self.m_battery_required = self.calc_required_battery_mass()
-            new_mtom = SiValue(
+            self.mtom = SiValue(
                 self.mass.operating_empty
                 + self.mass.max_structural_payload
                 + self.m_battery_required,
                 "kg",
             )
-            history.append(new_mtom)
-
-            converged = (
-                abs(new_mtom - self.mtom) < tolerance
-                and abs(
-                    self.aerodynamics.zero_lift_drag_coefficient - self._sizing.c_d0
-                )
-                < 1e-5
-            )
-            self.mtom = new_mtom
-            self._update_components()
-            if converged:
+            history.append(self.mtom)
+            if abs(self.mtom - history[-2]) < tolerance:
                 break
 
         return history

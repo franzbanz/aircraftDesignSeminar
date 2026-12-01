@@ -23,6 +23,7 @@ from data.constraints import (
 from data.design_parameters import (
     DesignAerodynamicParameters,
     DesignAssumptionsParameters,
+    DesignDirectionalStabilityParameters,
     DesignEmpennageParameters,
     DesignFlapSettingParameters,
     DesignFuselageParameters,
@@ -32,6 +33,7 @@ from data.design_parameters import (
     DesignMissionParameters,
     DesignParameters,
     DesignPropulsionParameters,
+    DesignStabilityParameters,
     DesignWingParameters,
 )
 from data.reference_aircraft import (
@@ -244,6 +246,12 @@ def load_design_parameters(path: Path | str | None = None) -> DesignParameters:
         ),
         highLift=instantiate_dataclass_with_extra_warning(
             DesignHighLiftParameters, high_lift_raw
+        ),
+        stability=DesignStabilityParameters(
+            directional=instantiate_dataclass_with_extra_warning(
+                DesignDirectionalStabilityParameters,
+                _parameter_group(data["stability"]["directional"]),
+            ),
         ),
     )
 

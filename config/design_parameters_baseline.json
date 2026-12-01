@@ -34,7 +34,7 @@
   "empennage": {
     // "transport" or "small" (v_D < 250 kts)
     "massMethod": "transport",
-    // "reference" or [value, ""]
+    // "reference", "stability", or [value, ""]
     "horizontalVolumeCoefficient": "reference",
     "verticalVolumeCoefficient": "reference",
     "technologyFactor": [1.0, ""],
@@ -46,7 +46,9 @@
     "horizontalTailRelThickness": [0.12, ""],
     "verticalTailRelThickness": [0.12, ""],
     "horizontalTailTaperRatio": [0.8, ""],
-    "verticalTailTaperRatio": [0.55, ""]
+    "verticalTailTaperRatio": [0.55, ""],
+    "horizontalTailLeverArm": [9.15, "m"],
+    "verticalTailLeverArm": [8.5, "m"]
   },
   "propulsion": {
     // assumption of engine magni 650 (scaled to 1200kW)
@@ -60,7 +62,8 @@
     "etaElectric": [0.85, ""],
     "engineLeadingEdgeOffset": [-0.79, "m"],
     "pylonLeadingEdgeOffset": [-0.23, "m"],
-    "pylonsTechnologyFactor": [1.0, ""]
+    "pylonsTechnologyFactor": [1.0, ""],
+    "engineSpanwisePosition": [2.47, "m"]
   },
   "fuselage": {
     // "single_door" (1x LH rear door) or "dual_door" (1x RH front door + 1x LH rear door, no overwing exits)
@@ -118,6 +121,16 @@
       "k1": [1.0, ""],
       "k2": [1.0, ""],
       "k3": [1.0, ""]
+    }
+  },
+  "stability": {
+    "directional": {
+      "minDirectionalStability": [0.08, ""],
+      "propellerDirectionalShift": [-0.02, ""],
+      "verticalTailEfficiency": [0.95, ""],
+      "verticalTailMaxSideForceCoefficient": [0.60, ""],
+      "oeiDragFactor": [1.25, ""],
+      "vmcStallSpeedFactor": [1.2, ""]
     }
   }
 }
