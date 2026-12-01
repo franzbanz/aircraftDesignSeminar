@@ -70,10 +70,45 @@ def calc_takeoff_thrust_loading(
     return k_to / (c_l_max_to * (rho_takeoff / RHO_0) * s_tofl) * wing_loading
 
 
+def calc_oei_climb_drag_to_lift(
+    c_d0_clean: float,
+    c_l_max_to: float,
+    aspect_ratio: float,
+    oswald_factor: float,
+    delta_c_d0_climb: float,
+    delta_e_climb: float = 0.0,
+) -> float:
+    """Calculates inverse glide ratio eps = C_D / C_L in 2nd-segment OEI climb at V_2 = 1.2 * V_S,TO [-].
+
+    Uses parabolic polar with take-off flap and OEI drag increments
+    [Torenbeek - Synthesis of Subsonic Airplane Design | p. 162] / [Strohmayer - Flugzeugentwurf 2 | p. 86].
+
+    Args:
+        c_d0_clean: Clean zero-lift drag coefficient C_D0,clean [-].
+        c_l_max_to: Maximum take-off lift coefficient C_L,max,TO [-].
+        aspect_ratio: Wing aspect ratio AR [-].
+        oswald_factor: Clean Oswald efficiency factor e [-].
+        delta_c_d0_climb: Zero-lift drag increment for take-off flaps and OEI trim/propeller [-].
+        delta_e_climb: Oswald factor change in take-off flap configuration [-]. Defaults to 0.0.
+
+    Returns:
+        Inverse glide ratio eps = C_D / C_L in 2nd-segment OEI climb [-].
+    """
+    c_l_climb = c_l_max_to / (1.2**2)
+    e_climb = oswald_factor + delta_e_climb
+    if e_climb <= 0.0:
+        msg = f"Effective climb Oswald factor must be positive, got {e_climb}"
+        raise ValueError(msg)
+    c_d_climb = (
+        c_d0_clean + delta_c_d0_climb + c_l_climb**2 / (np.pi * aspect_ratio * e_climb)
+    )
+    return c_d_climb / c_l_climb
+
+
 def calc_oei_climb_thrust_loading(
     n_engines: int,
     gamma_min_oei: float,
-    eps: float,
+    eps_climb: float,
     wing_loading: np.ndarray,
     m_climb_ratio: float = 1.0,
 ) -> np.ndarray:
@@ -82,7 +117,7 @@ def calc_oei_climb_thrust_loading(
     Args:
         n_engines: Number of engines n [-].
         gamma_min_oei: Minimum climb gradient with one engine inoperative [-].
-        eps: Inverse glide ratio in climb eps = c_D / c_L [-].
+        eps_climb: Inverse glide ratio in OEI climb eps_climb = c_D / c_L [-].
         wing_loading: Wing loading array m_0 / S [kg/m^2].
         m_climb_ratio: Ratio of climb mass to take-off mass m_climb / m_0 [-] (defaults to 1.0 for electric aircraft).
 
@@ -93,7 +128,7 @@ def calc_oei_climb_thrust_loading(
         m_climb_ratio
         * n_engines
         / (n_engines - 1)
-        * (gamma_min_oei + eps)
+        * (gamma_min_oei + eps_climb)
         * np.ones_like(wing_loading)
     )
 
@@ -302,7 +337,15 @@ class SizingDiagram:
             if self.aero is not None
             else self.design.initialSizing.liftToDragRatioCruise
         )
-        self.eps = 1.0 / self.l_d_cruise
+        self.eps_climb = calc_oei_climb_drag_to_lift(
+            c_d0_clean=self.c_d0,
+            c_l_max_to=self.c_l_max_to,
+            aspect_ratio=self.aspect_ratio,
+            oswald_factor=self.design.aerodynamics.oswaldFactor,
+            delta_c_d0_climb=self.design.aerodynamics.takeOffClimbDragIncrement,
+            delta_e_climb=self.design.aerodynamics.takeOffClimbOswaldDelta,
+        )
+        self.l_d_climb = 1.0 / self.eps_climb
 
     def _calc_constraint_curves(self) -> None:
         """Computes take-off, OEI climb, and cruise constraint curves for the active mode."""
@@ -314,7 +357,7 @@ class SizingDiagram:
             self.wing_loadings,
         )
         y_climb_thrust = calc_oei_climb_thrust_loading(
-            self.n_engines, self.gamma_min_oei, self.eps, self.wing_loadings
+            self.n_engines, self.gamma_min_oei, self.eps_climb, self.wing_loadings
         )
         y_cruise_thrust_req = calc_cruise_thrust_loading(
             1.0,

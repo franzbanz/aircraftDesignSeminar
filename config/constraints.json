@@ -27,6 +27,6 @@
   },
   "cs23": {
     "maxStallSpeed": [61, "kts"],
-    "minClimbGradient": [0.015, ""]
+    "minClimbGradient": [0.02, ""]
   }
 }

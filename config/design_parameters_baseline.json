@@ -7,7 +7,11 @@
   "aerodynamics": {
     // Baseline uses the reference aircraft cruise L/D (12.1)
     "liftToDragRatioCruise": "reference",
-    "oswaldFactor": [0.85, ""]
+    "oswaldFactor": [0.85, ""],
+    // Delta C_D0 in 2nd-segment OEI climb: take-off flaps (~0.015) + OEI trim/propeller (~0.005) [Roskam Part I Table 3.6 | p. 127]
+    "takeOffClimbDragIncrement": [0.020, ""],
+    // Oswald factor delta for take-off flaps [Roskam Part I Table 3.6 | p. 127]
+    "takeOffClimbOswaldDelta": [-0.10, ""]
   },
   "wing": {
     "maxTakeOffLiftCoefficient": [1.7, ""],
