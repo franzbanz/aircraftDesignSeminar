@@ -142,8 +142,8 @@ class WingDesign:
 
     @property
     def cog(self) -> SiValue:
-        """Wing structural center of gravity at 42% MAC [m] [Strohmayer - Flugzeugentwurf 2 | p. 131]."""
-        return SiValue(self.x_lemac + 0.42 * self.mean_aerodynamic_chord, "m")
+        """Wing structural center of gravity at 40% MAC (midpoint of 38-42% MAC) [Torenbeek - Synthesis of Subsonic Airplane Design | p. 294, Table 8-15] / [Strohmayer - Flugzeugentwurf 2 | p. 131] [m]."""
+        return SiValue(self.x_lemac + 0.40 * self.mean_aerodynamic_chord, "m")
 
     @property
     def root_thickness(self) -> SiValue:

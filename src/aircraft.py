@@ -324,7 +324,7 @@ class BatteryAircraft:
             converged = (
                 abs(new_mtom - self.mtom) < tolerance
                 and abs(
-                    self.aerodynamics.zero_lift_drag_coefficient - self._sizing.c_w0
+                    self.aerodynamics.zero_lift_drag_coefficient - self._sizing.c_d0
                 )
                 < 1e-5
             )

@@ -79,12 +79,12 @@ class EmpennageDesign:
 
     @property
     def htp_cog(self) -> SiValue:
-        """Horizontal tailplane center of gravity at 42% HTP MAC [m] [Strohmayer - Flugzeugentwurf 2 | p. 131]."""
+        """Horizontal tailplane center of gravity at 42% HTP MAC [m] [Torenbeek - Synthesis of Subsonic Airplane Design | p. 294, Table 8-15] / [Strohmayer - Flugzeugentwurf 2 | p. 131]."""
         return SiValue(self.x_htp_ac + 0.17 * self.horizontal_tail_mac, "m")
 
     @property
     def vtp_cog(self) -> SiValue:
-        """Vertical tailplane center of gravity at 42% VTP MAC [m] [Strohmayer - Flugzeugentwurf 2 | p. 131]."""
+        """Vertical tailplane center of gravity at 42% VTP MAC [m] [Torenbeek - Synthesis of Subsonic Airplane Design | p. 294, Table 8-15] / [Strohmayer - Flugzeugentwurf 2 | p. 131]."""
         return SiValue(
             self.wing.x_ac
             + self.ref.vertical_tail_lever_arm.si

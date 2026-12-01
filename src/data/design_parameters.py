@@ -20,6 +20,8 @@ class DesignAerodynamicParameters:
 
     liftToDragRatioCruise: UnitValue | str | None
     oswaldFactor: UnitValue
+    takeOffClimbDragIncrement: UnitValue
+    takeOffClimbOswaldDelta: UnitValue
 
 
 @dataclass(frozen=True)

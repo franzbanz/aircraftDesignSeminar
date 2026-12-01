@@ -7,7 +7,11 @@
   "aerodynamics": {
     // Baseline uses the reference aircraft cruise L/D (12.1)
     "liftToDragRatioCruise": "reference",
-    "oswaldFactor": [0.85, ""]
+    "oswaldFactor": [0.85, ""],
+    // Delta C_D0 in 2nd-segment OEI climb: take-off flaps (~0.015) + OEI trim/propeller (~0.005) [Roskam Part I Table 3.6 | p. 127]
+    "takeOffClimbDragIncrement": [0.020, ""],
+    // Oswald factor delta for take-off flaps [Roskam Part I Table 3.6 | p. 127]
+    "takeOffClimbOswaldDelta": [-0.10, ""]
   },
   "wing": {
     "maxTakeOffLiftCoefficient": [1.7, ""],
@@ -26,7 +30,7 @@
     "vspTemplate": "config/wing_template.vsp3"
   },
   "empennage": {
-    // "transport" [Strohmayer II | p. 120] or "small" (v_D < 250 kts)
+    // "transport" or "small" (v_D < 250 kts)
     "massMethod": "transport",
     // the reference aircraft has a very high coefficient, the reference table [Strohmayer I | p. 213] has a maximum value of 1.0
     "maxHorizontalVolumeCoefficient": [1.5, ""],
@@ -73,7 +77,7 @@
     "forwardBaggageVolume": [0.0, "m^3"],
     "forwardBaggagePosition": [0.84, "m"],
     "crewPosition": [1.44, "m"],
-    // null = calculate via Torenbeek Eq. (B-6), or [value, "m^2"] = CAD override
+    // null = calculate analytically, or [value, "m^2"] = CAD override
     "wettedArea": null,
     // fuselage-mounted landing gear (+7%)
     "fuselageMassPenaltyFactor": [0.07, ""],
