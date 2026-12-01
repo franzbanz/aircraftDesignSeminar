@@ -16,6 +16,7 @@ from constants import (
     isa_speed_of_sound,
 )
 from data import SiValue
+from formulas.geometry import calc_trapezoid_mac
 
 
 def calc_dynamic_pressure(velocity: SiValue, altitude: SiValue) -> SiValue:
@@ -365,6 +366,7 @@ def calc_tailplane_drag_area(
     altitude: SiValue,
     area: SiValue,
     aspect_ratio: float,
+    taper_ratio: float = 1.0,
     rel_thickness: float = 0.12,
     sweep_deg: float = 0.0,
     x_d_over_l: float = 0.30,
@@ -379,6 +381,7 @@ def calc_tailplane_drag_area(
         altitude: Flight altitude [m].
         area: Tailplane reference area S_HTP or S_VTP [m^2].
         aspect_ratio: Tailplane aspect ratio [-].
+        taper_ratio: Tailplane taper ratio lambda = c_tip / c_root [-]. Defaults to 1.0.
         rel_thickness: Relative airfoil thickness t/c [-]. Defaults to 0.12.
         sweep_deg: Sweep angle at maximum thickness / half-chord line [deg]. Defaults to 0.0.
         x_d_over_l: Chordwise location of maximum thickness (x/c)_tmax [-]. Defaults to 0.30.
@@ -389,7 +392,7 @@ def calc_tailplane_drag_area(
     Returns:
         Tailplane parasite drag area [m^2].
     """
-    mean_chord = SiValue(math.sqrt(area / aspect_ratio), "m")
+    mean_chord = calc_trapezoid_mac(area, aspect_ratio, taper_ratio)
     c_w0_tail = calc_wing_zero_lift_drag_coefficient(
         velocity=velocity,
         altitude=altitude,

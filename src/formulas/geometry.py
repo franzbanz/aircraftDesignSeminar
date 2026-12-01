@@ -203,6 +203,39 @@ def calc_wingspan(s_ref: SiValue, ar: float) -> SiValue:
     return SiValue((s_ref * ar) ** 0.5, "m")
 
 
+def calc_trapezoid_mac(
+    area: SiValue,
+    aspect_ratio: float,
+    taper_ratio: float = 1.0,
+) -> SiValue:
+    """Calculates mean aerodynamic chord (MAC) of a single trapezoidal lifting surface [m].
+
+    For a single trapezoid with root chord c_r, tip chord c_t = lambda * c_r, and
+    mean geometric chord S / b = sqrt(S / AR) = c_r * (1 + lambda) / 2:
+    c_MAC = (2 / 3) * c_r * (1 + lambda + lambda^2) / (1 + lambda)
+          = (4 / 3) * sqrt(S / AR) * (1 + lambda + lambda^2) / (1 + lambda)^2
+
+    Args:
+        area: Planform area S [m^2].
+        aspect_ratio: Aspect ratio AR [-].
+        taper_ratio: Taper ratio lambda = c_tip / c_root [-]. Defaults to 1.0.
+
+    Returns:
+        Mean aerodynamic chord c_MAC [m].
+    """
+    if not 0.0 <= taper_ratio <= 1.0:
+        msg = f"taper_ratio must be in [0, 1], got {taper_ratio}"
+        raise ValueError(msg)
+    mean_geom_chord = math.sqrt(area / aspect_ratio)
+    mac = (
+        (4.0 / 3.0)
+        * mean_geom_chord
+        * (1.0 + taper_ratio + taper_ratio**2)
+        / (1.0 + taper_ratio) ** 2
+    )
+    return SiValue(mac, "m")
+
+
 def calc_fuselage_wetted_area(
     perimeter: SiValue,
     length: SiValue,

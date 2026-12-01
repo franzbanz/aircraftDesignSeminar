@@ -37,7 +37,9 @@
     "verticalTailSweepHalfChord": [15.0, "deg"],
     // Standard placeholder (0.12) until tailplane airfoil is selected
     "horizontalTailRelThickness": [0.12, ""],
-    "verticalTailRelThickness": [0.12, ""]
+    "verticalTailRelThickness": [0.12, ""],
+    "horizontalTailTaperRatio": [0.8, ""],
+    "verticalTailTaperRatio": [0.55, ""]
   },
   "propulsion": {
     // assumption of engine magni 650 (scaled to 1200kW)

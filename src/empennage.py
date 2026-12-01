@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
-import math
 from typing import TYPE_CHECKING
 
 from data import SiValue
 from formulas.aerodynamics import calc_tailplane_drag_area
-from formulas.geometry import calc_horizontal_tail_area, calc_vertical_tail_area
+from formulas.geometry import (
+    calc_horizontal_tail_area,
+    calc_trapezoid_mac,
+    calc_vertical_tail_area,
+)
 from formulas.mass import (
     calc_empennage_mass,
     calc_tailplane_mass,
@@ -54,22 +57,19 @@ class EmpennageDesign:
     @property
     def horizontal_tail_mac(self) -> SiValue:
         """Horizontal tailplane mean aerodynamic chord c_mu,HTP [m]."""
-        return SiValue(
-            math.sqrt(
-                self.horizontal_tail_area
-                / self.design.empennage.horizontalTailAspectRatio
-            ),
-            "m",
+        return calc_trapezoid_mac(
+            area=self.horizontal_tail_area,
+            aspect_ratio=self.design.empennage.horizontalTailAspectRatio,
+            taper_ratio=self.design.empennage.horizontalTailTaperRatio,
         )
 
     @property
     def vertical_tail_mac(self) -> SiValue:
         """Vertical tailplane mean aerodynamic chord c_mu,VTP [m]."""
-        return SiValue(
-            math.sqrt(
-                self.vertical_tail_area / self.design.empennage.verticalTailAspectRatio
-            ),
-            "m",
+        return calc_trapezoid_mac(
+            area=self.vertical_tail_area,
+            aspect_ratio=self.design.empennage.verticalTailAspectRatio,
+            taper_ratio=self.design.empennage.verticalTailTaperRatio,
         )
 
     @property
@@ -157,6 +157,7 @@ class EmpennageDesign:
             altitude=self.design.mission.cruiseAltitude.si,
             area=self.horizontal_tail_area,
             aspect_ratio=self.design.empennage.horizontalTailAspectRatio,
+            taper_ratio=self.design.empennage.horizontalTailTaperRatio,
             rel_thickness=self.design.empennage.horizontalTailRelThickness,
             sweep_deg=self.design.empennage.horizontalTailSweepHalfChord,
         )
@@ -169,6 +170,7 @@ class EmpennageDesign:
             altitude=self.design.mission.cruiseAltitude.si,
             area=self.vertical_tail_area,
             aspect_ratio=self.design.empennage.verticalTailAspectRatio,
+            taper_ratio=self.design.empennage.verticalTailTaperRatio,
             rel_thickness=self.design.empennage.verticalTailRelThickness,
             sweep_deg=self.design.empennage.verticalTailSweepHalfChord,
         )

@@ -79,6 +79,8 @@ class ReferenceAssumptionsParameters:
     verticalTailAspectRatio: UnitValue
     horizontalTailSweepHalfChord: UnitValue
     verticalTailSweepHalfChord: UnitValue
+    horizontalTailTaperRatio: UnitValue
+    verticalTailTaperRatio: UnitValue
     fuselageWettedArea: UnitValue
 
 

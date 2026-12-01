@@ -84,6 +84,10 @@
     "horizontalTailSweepHalfChord": [0.0, "deg"],
     // measured from 3-view (trapezoid without dorsal fin)
     "verticalTailSweepHalfChord": [15.0, "deg"],
+    // measured from 3-view (nearly rectangular except tips)
+    "horizontalTailTaperRatio": [1.0, ""],
+    // measured from 3-view (c_tip / c_root = 1.23 m / 2.73 m)
+    "verticalTailTaperRatio": [0.45, ""],
     // sideview ~ 2*27.50m^2 + topview ~ 2*21.0m^2
     "fuselageWettedArea": [97, "m^2"]
   }

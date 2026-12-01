@@ -51,6 +51,8 @@ class DesignEmpennageParameters:
     verticalTailSweepHalfChord: UnitValue
     horizontalTailRelThickness: UnitValue
     verticalTailRelThickness: UnitValue
+    horizontalTailTaperRatio: UnitValue
+    verticalTailTaperRatio: UnitValue
 
 
 @dataclass(frozen=True)
