@@ -16,7 +16,7 @@
     "takeOffClimbOswaldDelta": [-0.10, ""]
   },
   "wing": {
-    // null = calculate from highLift (FE II), or [value, ""] = fixed C_L,max
+    // null = calculate from highLift (FE II), or [value, ""] = fixed C_L,max (1.7-2.1 TO / 1.9-3.3 L [Roskam - Airplane Design, Part I | Table 3.1, p. 91])
     "maxTakeOffLiftCoefficient": null,
     "maxLandingLiftCoefficient": null,
     // maximum 10.63 if wingspan should be lower than 24m with 54.15m^2 wing area
@@ -36,7 +36,7 @@
   "empennage": {
     // "transport" or "small" (v_D < 250 kts)
     "massMethod": "transport",
-    // "reference" or [value, ""] (future: "stability"); Twin-Turboprop values [Strohmayer - Flugzeugentwurf 1 | p. 213, p. 218]
+    // "reference" or [value, ""] (future: "stability"); Twin-Turboprop values [Raymer (2018) | Table 6.4, p. 160] / [Strohmayer - Flugzeugentwurf 1 | p. 213, p. 218]
     "horizontalVolumeCoefficient": [0.9, ""],
     "verticalVolumeCoefficient": [0.08, ""],
     // Composite technology factor (0.83-0.88 for CFRP; Raymer Table 15.4, p. 580)
