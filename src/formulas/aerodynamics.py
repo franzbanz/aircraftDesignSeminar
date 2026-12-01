@@ -91,7 +91,7 @@ def calc_cf_flat_plate(
     mach: float = 0.0,
     laminar_fraction: float = 0.0,
 ) -> float:
-    """Calculates mixed laminar/turbulent skin friction coefficient for flat plates [Strohmayer - Flugzeugentwurf 2 | p. 83].
+    """Calculates mixed laminar/turbulent skin friction coefficient for flat plates [Raymer - Aircraft Design: A Conceptual Approach | Eq. (12.26)-(12.27)] / [Strohmayer - Flugzeugentwurf 2 | p. 83].
 
     Combines Blasius laminar friction and Prandtl-Schlichting turbulent friction
     (with compressibility correction for Ma > 0.3) weighted by `laminar_fraction`.
@@ -126,7 +126,7 @@ def calc_delta_cf_body(
     l_over_d: float,
     laminar_fraction: float = 0.0,
 ) -> float:
-    """Calculates additional 3D skin friction increment for slender bodies [Strohmayer - Flugzeugentwurf 2 | p. 83].
+    """Calculates additional 3D skin friction increment for slender bodies [Hoerner - Fluid-Dynamic Drag | Ch. II, Friction of 3-Dimensional Bodies] / [Strohmayer - Flugzeugentwurf 2 | p. 83].
 
     Args:
         re: Reynolds number Re [-].
@@ -152,14 +152,14 @@ def calc_effective_reynolds_number(
     k: SiValue,
     mach: float = 0.0,
 ) -> float:
-    """Calculates effective Reynolds number considering surface roughness cutoff [Strohmayer - Flugzeugentwurf 2 | p. 85].
+    """Calculates effective Reynolds number considering surface roughness cutoff [Raymer - Aircraft Design: A Conceptual Approach | Eq. (12.28)-(12.29)] / [Strohmayer - Flugzeugentwurf 2 | p. 85].
 
     Uses the transonic/supersonic cutoff formula for Ma > 0.9 and the subsonic formula for Ma <= 0.9.
 
     Args:
         re: Actual flight Reynolds number Re [-].
         length: Characteristic length (e.g. chord or body length) [m].
-        k: Equivalent sand grain roughness height [Strohmayer - Flugzeugentwurf 2 | p. 86] [m].
+        k: Equivalent sand grain roughness height [Raymer - Aircraft Design: A Conceptual Approach | Table 12.5] / [Strohmayer - Flugzeugentwurf 2 | p. 86] [m].
         mach: Mach number Ma [-]. Defaults to 0.0 (subsonic).
 
     Returns:
@@ -189,7 +189,7 @@ def calc_form_factor_wing(
 ) -> float:
     """Calculates form factor for lifting surfaces (wing, tailplane).
 
-    Based on Raymer / Nikolai formulation [Strohmayer - Flugzeugentwurf 2 | p. 89].
+    Based on Raymer / Nikolai formulation [Raymer - Aircraft Design: A Conceptual Approach | Eq. (12.30)] / [Strohmayer - Flugzeugentwurf 2 | p. 89].
 
     Args:
         d_over_l: Relative airfoil thickness d/l = t/c [-].
@@ -216,7 +216,7 @@ def calc_form_factor_wing(
 def calc_form_factor_fuselage(l_over_d: float) -> float:
     """Calculates form factor for fuselage / 3D body of revolution.
 
-    Based on Raymer / Nikolai formulation [Strohmayer - Flugzeugentwurf 2 | p. 89].
+    Based on Raymer / Nikolai formulation [Raymer - Aircraft Design: A Conceptual Approach | Eq. (12.31)] / [Strohmayer - Flugzeugentwurf 2 | p. 89].
 
     Args:
         l_over_d: Fineness ratio l/d (fuselage length over diameter) [-].
@@ -235,12 +235,12 @@ def calc_component_drag_area(
     interference_factor: float,
     wetted_area: SiValue,
 ) -> SiValue:
-    """Calculates component parasite drag area [Strohmayer - Flugzeugentwurf 2 | p. 88] [m^2].
+    """Calculates component parasite drag area [Raymer - Aircraft Design: A Conceptual Approach | Eq. (12.24)] / [Strohmayer - Flugzeugentwurf 2 | p. 88] [m^2].
 
     Args:
         c_f: Skin friction coefficient [-].
         form_factor: Component form factor FF [-].
-        interference_factor: Component aerodynamic interference factor IF_i [Strohmayer - Flugzeugentwurf 2 | p. 91] [-]:
+        interference_factor: Component aerodynamic interference factor IF_i [Raymer - Aircraft Design: A Conceptual Approach | Section 12.5.5] / [Strohmayer - Flugzeugentwurf 2 | p. 91] [-]:
             - High/mid wing with fairing: 1.0
             - Low wing without fairing: 1.1 - 1.4 (typical: 1.25)
             - Conventional winglet: 1.04
@@ -262,7 +262,7 @@ def calc_wing_wetted_area(
     exposed_area: SiValue,
     rel_thickness: float,
 ) -> SiValue:
-    """Calculates lifting surface wetted area from exposed planform area [Strohmayer - Flugzeugentwurf 2 | p. 77] [m^2].
+    """Calculates lifting surface wetted area from exposed planform area [Raymer - Aircraft Design: A Conceptual Approach | Eq. (7.12)] / [Strohmayer - Flugzeugentwurf 2 | p. 77] [m^2].
 
     Uses Raymer's thickness-dependent wetted area approximation:
     - S_wet = 2.003 * S_exposed for t/c < 0.05
@@ -294,7 +294,7 @@ def calc_wing_zero_lift_drag_coefficient(
     k_roughness: SiValue = SURFACE_ROUGHNESS,
     laminar_fraction: float = 0.0,
 ) -> float:
-    """Calculates wing zero-lift drag coefficient c_W0,wing = (S_wet / S_ref) * c_f * FF_wing * IF_wing [Strohmayer - Flugzeugentwurf 2 | p. 88] [-].
+    """Calculates wing zero-lift drag coefficient c_W0,wing = (S_wet / S_ref) * c_f * FF_wing * IF_wing [Raymer - Aircraft Design: A Conceptual Approach | Eq. (12.24)] / [Strohmayer - Flugzeugentwurf 2 | p. 88] [-].
 
     Args:
         velocity: True airspeed (TAS) [m/s].
@@ -336,7 +336,7 @@ def calc_fuselage_drag_area(
     k_roughness: SiValue = SURFACE_ROUGHNESS,
     laminar_fraction: float = 0.0,
 ) -> SiValue:
-    """Calculates fuselage parasite drag area [Strohmayer - Flugzeugentwurf 2 | p. 88] [m^2].
+    """Calculates fuselage parasite drag area [Raymer - Aircraft Design: A Conceptual Approach | Eq. (12.24)] / [Strohmayer - Flugzeugentwurf 2 | p. 88] [m^2].
 
     Args:
         velocity: True airspeed (TAS) [m/s].
@@ -374,7 +374,7 @@ def calc_tailplane_drag_area(
     k_roughness: SiValue = SURFACE_ROUGHNESS,
     laminar_fraction: float = 0.0,
 ) -> SiValue:
-    """Calculates tailplane parasite drag area [Strohmayer - Flugzeugentwurf 2 | p. 88] [m^2].
+    """Calculates tailplane parasite drag area [Raymer - Aircraft Design: A Conceptual Approach | Eq. (12.24)] / [Strohmayer - Flugzeugentwurf 2 | p. 88] [m^2].
 
     Args:
         velocity: True airspeed (TAS) [m/s].
