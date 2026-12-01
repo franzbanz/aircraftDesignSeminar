@@ -3,9 +3,9 @@
 import argparse
 from pathlib import Path
 
-from aircraft import BatteryAircraft
+from analysis.aircraft import BatteryAircraft
+from analysis.reference_aircraft import load_reference_aircraft
 from data import load_constraints, load_design_parameters
-from reference_aircraft import load_reference_aircraft
 from visualizations import interactive_plot_menu
 from visualizations.aircraft import print_aircraft_summary
 

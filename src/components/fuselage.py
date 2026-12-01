@@ -18,8 +18,8 @@ from formulas.geometry import calc_fuselage_wetted_area
 from formulas.mass import calc_fuselage_mass
 
 if TYPE_CHECKING:
+    from analysis.reference_aircraft import ReferenceAircraft
     from data import Constraints, DesignParameters
-    from reference_aircraft import ReferenceAircraft
 
 
 class BaggageDesign:
@@ -369,8 +369,8 @@ class FuselageDesign:
 
 
 if __name__ == "__main__":
+    from analysis.reference_aircraft import load_reference_aircraft
     from data import load_constraints, load_design_parameters
-    from reference_aircraft import load_reference_aircraft
     from visualizations.fuselage import (
         plot_fuselage_sizing,
         print_fuselage_summary,

@@ -25,11 +25,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from cl_max import project_imports
 
 with project_imports():
-    from aircraft import BatteryAircraft
+    from analysis.aircraft import BatteryAircraft
+    from analysis.reference_aircraft import load_reference_aircraft
     from data import SiValue, loader
     from formulas.propulsion import calc_thrust_loading_from_power
-    from reference_aircraft import load_reference_aircraft
-    from sizing_diagram import calc_takeoff_safety_speed
+    from formulas.sizing import calc_takeoff_safety_speed
 
 
 def snapshot(design_name, constraints_path=None, reference_path=None):

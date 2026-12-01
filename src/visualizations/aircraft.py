@@ -11,8 +11,8 @@ from data import SiValue
 from formulas.geometry import calc_multi_trapezoid_le_positions
 
 if TYPE_CHECKING:
-    from aircraft import BatteryAircraft
-    from reference_aircraft import ReferenceAircraft
+    from analysis.aircraft import BatteryAircraft
+    from analysis.reference_aircraft import ReferenceAircraft
 
 
 def print_aircraft_summary(

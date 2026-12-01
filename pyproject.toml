@@ -32,13 +32,12 @@ ignore = [
 
 [tool.ruff.lint.isort]
 known-first-party = [
-    "aircraft",
+    "analysis",
+    "components",
     "constants",
     "data",
     "formulas",
-    "mission_energy",
-    "sizing_diagram",
-    "visualization",
+    "visualizations",
 ]
 
 [tool.ruff.format]

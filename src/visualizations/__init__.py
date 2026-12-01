@@ -10,7 +10,7 @@ from visualizations.aircraft import (
     plot_mass_breakdown,
     print_aircraft_summary,
 )
-from visualizations.cog import plot_cog_excursion, print_cog_summary
+from visualizations.center_of_gravity import plot_cog_excursion, print_cog_summary
 from visualizations.fuselage import (
     plot_fuselage_sizing,
     print_fuselage_summary,
@@ -23,8 +23,8 @@ from visualizations.mission_energy import (
 from visualizations.sizing_diagram import plot_sizing_diagram, print_sizing_diagram
 
 if TYPE_CHECKING:
-    from aircraft import BatteryAircraft
-    from reference_aircraft import ReferenceAircraft
+    from analysis.aircraft import BatteryAircraft
+    from analysis.reference_aircraft import ReferenceAircraft
 
 
 def interactive_plot_menu(

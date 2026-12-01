@@ -10,8 +10,8 @@ import numpy as np
 from data import SiValue
 
 if TYPE_CHECKING:
-    from aircraft import BatteryAircraft
-    from mission_energy import MissionEnergyCalculator
+    from analysis.aircraft import BatteryAircraft
+    from analysis.mission_energy import MissionEnergyCalculator
 
 
 def print_mission_energy_breakdown(calc: MissionEnergyCalculator) -> None:

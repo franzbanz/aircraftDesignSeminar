@@ -17,9 +17,9 @@ from formulas.mass import (
 )
 
 if TYPE_CHECKING:
+    from analysis.reference_aircraft import ReferenceAircraft
+    from components.wing import WingDesign
     from data import DesignParameters
-    from reference_aircraft import ReferenceAircraft
-    from wing import WingDesign
 
 
 class EmpennageDesign:

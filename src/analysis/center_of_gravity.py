@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Literal
 from data import SiValue
 
 if TYPE_CHECKING:
-    from aircraft import BatteryAircraft
+    from analysis.aircraft import BatteryAircraft
 
 
 @dataclass(frozen=True)
@@ -152,7 +152,9 @@ class CenterOfGravity:
             "Empty + Battery (0 PAX)",
             [
                 *self.empty_components,
-                ComponentCG("Battery Pack", self.aircraft.mass.battery, self.x_battery_cg),
+                ComponentCG(
+                    "Battery Pack", self.aircraft.mass.battery, self.x_battery_cg
+                ),
             ],
         )
 
@@ -196,7 +198,9 @@ class CenterOfGravity:
 
         def _append(item: ComponentCG, label: str) -> None:
             items.append(item)
-            states.append(self._state_from(f"{prefix} +{label}", items, added_item=item))
+            states.append(
+                self._state_from(f"{prefix} +{label}", items, added_item=item)
+            )
 
         ordered_bays = bays if is_fwd else list(reversed(bays))
         for bay in ordered_bays:
@@ -204,10 +208,15 @@ class CenterOfGravity:
                 _append(bay, bay.name)
 
         pax_count = 0
-        for count, x_row in fuse.passenger_rows if is_fwd else reversed(fuse.passenger_rows):
+        for count, x_row in (
+            fuse.passenger_rows if is_fwd else reversed(fuse.passenger_rows)
+        ):
             for _ in range(count):
                 pax_count += 1
-                _append(ComponentCG(f"PAX {pax_count}", seat_mass, x_row), f"{pax_count} PAX")
+                _append(
+                    ComponentCG(f"PAX {pax_count}", seat_mass, x_row),
+                    f"{pax_count} PAX",
+                )
 
         for bay in ordered_bays:
             if (bay.x_cg < x_ref) != is_fwd:
@@ -238,6 +247,7 @@ class CenterOfGravity:
             c.moment for c in self.components if c.name != "Battery Pack"
         )
         return SiValue(
-            (self.mtom_state.mass * x_target - non_bat_moment) / self.aircraft.mass.battery,
+            (self.mtom_state.mass * x_target - non_bat_moment)
+            / self.aircraft.mass.battery,
             "m",
         )

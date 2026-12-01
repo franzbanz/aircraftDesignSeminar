@@ -143,11 +143,11 @@ def read_project(
     ):
         raise ValueError("mass must be finite and positive")
     with project_imports():
-        from aircraft import BatteryAircraft
+        from analysis.aircraft import BatteryAircraft
+        from analysis.reference_aircraft import load_reference_aircraft
         from constants import GRAVITY, RHO_0, isa_density
         from data import SiValue, loader
         from landing_gear_estimation import Assumptions as GearAssumptions
-        from reference_aircraft import load_reference_aircraft
 
     sync = loader._sync_dataclass_fields_in_source
     captured = io.StringIO()

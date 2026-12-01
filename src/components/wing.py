@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from components.openvsp_model import OPENVSP_DIR, OpenVSPWingModel
 from data import SiValue
 from formulas.aerodynamics import calc_wing_zero_lift_drag_coefficient
 from formulas.geometry import (
@@ -14,11 +15,10 @@ from formulas.geometry import (
     calc_wingspan,
 )
 from formulas.mass import calc_wing_mass
-from openvsp_model import OPENVSP_DIR, OpenVSPWingModel
 
 if TYPE_CHECKING:
+    from analysis.reference_aircraft import ReferenceAircraft
     from data import Constraints, DesignParameters
-    from reference_aircraft import ReferenceAircraft
 
 
 class WingDesign:

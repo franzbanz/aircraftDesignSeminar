@@ -7,11 +7,11 @@ from data import SiValue
 from formulas.aerodynamics import calc_cruise_lift_coefficient
 
 if TYPE_CHECKING:
+    from analysis.reference_aircraft import ReferenceAircraft
+    from components.empennage import EmpennageDesign
+    from components.fuselage import FuselageDesign
+    from components.wing import WingDesign
     from data import DesignParameters
-    from empennage import EmpennageDesign
-    from fuselage import FuselageDesign
-    from reference_aircraft import ReferenceAircraft
-    from wing import WingDesign
 
 
 class AerodynamicDesign:

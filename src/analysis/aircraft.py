@@ -2,22 +2,22 @@
 
 from __future__ import annotations
 
-from aerodynamics import AerodynamicDesign
-from cog import CenterOfGravity
+from analysis.aerodynamics import AerodynamicDesign
+from analysis.center_of_gravity import CenterOfGravity
+from analysis.mission_energy import MissionEnergyCalculator
+from analysis.reference_aircraft import ReferenceAircraft
+from analysis.sizing_diagram import SizingDiagram, SizingMode
+from components.empennage import EmpennageDesign
+from components.fuselage import FuselageDesign
+from components.wing import WingDesign
 from constants import GRAVITY
 from data import Constraints, DesignParameters, SiValue
-from empennage import EmpennageDesign
 from formulas.breguet import calc_electric_range
 from formulas.mass import (
     calc_landing_gear_mass_breakdown,
     calc_pylons_mass,
     calc_systems_mass,
 )
-from fuselage import FuselageDesign
-from mission_energy import MissionEnergyCalculator
-from reference_aircraft import ReferenceAircraft
-from sizing_diagram import SizingDiagram, SizingMode
-from wing import WingDesign
 
 
 class AircraftMass:

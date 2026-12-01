@@ -318,15 +318,13 @@ if __name__ == "__main__":
     print(
         f"  Diversion battery pack mass ({con.mission.diversionDistance}): {m_bat_div:.1f}"
     )
-    e_cr = calc_electric_cruise_energy(
-        des.mission.range.si, mtom_el, ld_cr_el, eta
-    ).to("kWh")
+    e_cr = calc_electric_cruise_energy(des.mission.range.si, mtom_el, ld_cr_el, eta).to(
+        "kWh"
+    )
     print(f"  Cruise electric energy ({des.mission.range}): {e_cr:.1f}")
     e_loit = calc_electric_loiter_energy(
         con.mission.loiterTime.si, v_cr_el, mtom_el, ld_loit_el, eta
     ).to("kWh")
     print(f"  Loiter electric energy ({con.mission.loiterTime}): {e_loit:.1f}")
-    r_achieved = calc_electric_range(e_pack, eta, ld_cr_el, m_bat_cr, mtom_el).to(
-        "nm"
-    )
+    r_achieved = calc_electric_range(e_pack, eta, ld_cr_el, m_bat_cr, mtom_el).to("nm")
     print(f"  Cruise range achieved ({m_bat_cr:.1f} pack): {r_achieved:.1f}")

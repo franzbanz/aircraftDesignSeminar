@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 import matplotlib.pyplot as plt
 
 if TYPE_CHECKING:
-    from cog import CenterOfGravity
+    from analysis.center_of_gravity import CenterOfGravity
 
 
 def print_cog_summary(cog: CenterOfGravity, label: str = "Electric Aircraft") -> None:
@@ -251,9 +251,7 @@ def plot_cog_excursion(cog: CenterOfGravity, label: str = "Electric Aircraft") -
                 comp = comps[idx]
                 tooltip_comp.xy = (comp.x_cg, idx)
                 tooltip_comp.set_text(
-                    f"{comp.name}\n"
-                    f"Mass: {comp.mass:.1f}\n"
-                    f"x_CG: {comp.x_cg:.2f}"
+                    f"{comp.name}\nMass: {comp.mass:.1f}\nx_CG: {comp.x_cg:.2f}"
                 )
                 tooltip_comp.set_visible(True)
                 changed = True

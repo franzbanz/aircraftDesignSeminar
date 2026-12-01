@@ -11,8 +11,8 @@ import numpy as np
 from data import SiValue
 
 if TYPE_CHECKING:
-    from aircraft import BatteryAircraft
-    from reference_aircraft import ReferenceAircraft
+    from analysis.aircraft import BatteryAircraft
+    from analysis.reference_aircraft import ReferenceAircraft
 
 
 def print_aerodynamics_summary(

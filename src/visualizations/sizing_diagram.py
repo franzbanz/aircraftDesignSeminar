@@ -7,7 +7,7 @@ from dataclasses import dataclass
 import matplotlib.pyplot as plt
 import numpy as np
 
-from sizing_diagram import SizingDiagram, SizingMode
+from analysis.sizing_diagram import SizingDiagram, SizingMode
 
 
 @dataclass(frozen=True)

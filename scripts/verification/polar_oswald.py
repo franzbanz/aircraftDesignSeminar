@@ -9,7 +9,7 @@ import numpy as np
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "src"))
 
-from reference_aircraft import load_reference_aircraft
+from analysis.reference_aircraft import load_reference_aircraft
 
 # Reference drag polar table from specification
 POLAR_CL = (0.0, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0)

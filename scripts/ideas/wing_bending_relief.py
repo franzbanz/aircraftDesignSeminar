@@ -9,11 +9,11 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "src"))
 
-from aircraft import BatteryAircraft
+from analysis.aircraft import BatteryAircraft
+from analysis.reference_aircraft import load_reference_aircraft
 from constants import GRAVITY
 from data import SiValue, load_constraints, load_design_parameters
 from formulas.mass import calc_wing_mass
-from reference_aircraft import load_reference_aircraft
 
 
 @dataclass(frozen=True)

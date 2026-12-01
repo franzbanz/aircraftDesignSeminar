@@ -73,7 +73,7 @@ def project_imports():
 with project_imports():
     from constants import RHO_0, isa_density
     from data import SiValue
-    from sizing_diagram import (
+    from formulas.sizing import (
         calc_landing_wing_loading,
         calc_power_loading_from_thrust_loading,
         calc_stall_wing_loading,
@@ -194,9 +194,9 @@ def main() -> None:
     )
     try:
         with project_imports():
-            from aircraft import BatteryAircraft
+            from analysis.aircraft import BatteryAircraft
+            from analysis.reference_aircraft import load_reference_aircraft
             from data import SiValue, loader
-            from reference_aircraft import load_reference_aircraft
 
         # The shared loader can synchronize dataclass source files. Keep this
         # entry point read-only even when configuration keys change.

@@ -12,13 +12,13 @@ from typing import TYPE_CHECKING, Any
 from data import SiValue
 
 if TYPE_CHECKING:
-    from wing import WingDesign
+    from components.wing import WingDesign
 
 OPENVSP_DIR = Path(
     r"C:\Users\maxen\Downloads\OpenVSP-3.57.1-win64-Python3.13\OpenVSP-3.57.1-win64"
 )
 _OPENVSP_SUBDIRS = ("openvsp", "openvsp_config", "degen_geom", "utilities")
-_PROJECT_ROOT = Path(__file__).resolve().parent.parent
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_VSP3_PATH = _PROJECT_ROOT / "output" / "wing.vsp3"
 DEFAULT_PLOT3D_PATH = _PROJECT_ROOT / "output" / "wing.p3d"
 
@@ -291,9 +291,9 @@ def print_openvsp_summary(
 if __name__ == "__main__":
     import subprocess
 
-    from aircraft import BatteryAircraft
+    from analysis.aircraft import BatteryAircraft
+    from analysis.reference_aircraft import load_reference_aircraft
     from data import load_constraints, load_design_parameters
-    from reference_aircraft import load_reference_aircraft
 
     constraints = load_constraints()
     design_params = load_design_parameters()

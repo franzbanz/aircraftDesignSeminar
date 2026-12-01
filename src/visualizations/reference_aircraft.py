@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from reference_aircraft import ReferenceAircraft
+    from analysis.reference_aircraft import ReferenceAircraft
 
 
 def print_reference_aircraft(ref: ReferenceAircraft) -> None:
@@ -21,7 +21,9 @@ def print_reference_aircraft(ref: ReferenceAircraft) -> None:
     print(f"Payload:                         {ref.data.mass.payload}")
     print(f"Wing area (S_W):                 {ref.data.dimensions.wingArea}")
     print(f"Wingspan (b_W):                  {ref.data.dimensions.wingspan}")
-    print(f"Mean aerodynamic chord (c_mu):   {ref.data.dimensions.meanAerodynamicChord}")
+    print(
+        f"Mean aerodynamic chord (c_mu):   {ref.data.dimensions.meanAerodynamicChord}"
+    )
     print(f"Wing root chord (c_root):        {ref.data.dimensions.wingRootChord}")
     print(f"Fuselage length (l_R):           {ref.data.dimensions.fuselageLength}")
     print(f"Fuselage width (b_R):            {ref.data.dimensions.fuselageWidth}")
