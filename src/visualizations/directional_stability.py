@@ -40,8 +40,8 @@ def print_directional_stability_summary(
         f"{stability.c_n_beta_total:+.4f} /rad (Min: {stab.minDirectionalStability:.4f})"
     )
     print(
-        f"OEI Speeds (V_S0 / V_MC):            "
-        f"{stability.v_s0.to('kts'):.1f} / {stability.v_mc.to('kts'):.1f} "
+        f"OEI Speeds (V_S1 / V_MC):            "
+        f"{stability.v_s1.to('kts'):.1f} / {stability.v_mc.to('kts'):.1f} "
         f"(OEI Yaw Moment: {stability.oei_yaw_moment / 1000.0:.1f} kN*m)"
     )
     print(

@@ -36,9 +36,9 @@
   "empennage": {
     // "transport" or "small" (v_D < 250 kts)
     "massMethod": "transport",
-    // "reference" or [value, ""] (future: "stability"); Twin-Turboprop values [Strohmayer - Flugzeugentwurf 1 | p. 213, p. 218]
+    // "reference", "stability", or [value, ""] (HTP Twin-Turboprop: [Strohmayer - Flugzeugentwurf 1 | p. 213, p. 218])
     "horizontalVolumeCoefficient": [0.9, ""],
-    "verticalVolumeCoefficient": [0.08, ""],
+    "verticalVolumeCoefficient": "stability",
     // Composite technology factor (0.83-0.88 for CFRP; Raymer Table 15.4, p. 580)
     "technologyFactor": [0.88, ""],
     "horizontalTailAspectRatio": [4.5, ""],
@@ -49,7 +49,9 @@
     "horizontalTailRelThickness": [0.12, ""],
     "verticalTailRelThickness": [0.12, ""],
     "horizontalTailTaperRatio": [0.8, ""],
-    "verticalTailTaperRatio": [0.55, ""]
+    "verticalTailTaperRatio": [0.55, ""],
+    "horizontalTailLeverArm": [9.15, "m"],
+    "verticalTailLeverArm": [8.5, "m"]
   },
   "propulsion": {
     // assumption of engine magni 650 -> to be determined
@@ -64,7 +66,9 @@
     "engineLeadingEdgeOffset": [-0.78, "m"],
     "pylonLeadingEdgeOffset": [-0.22, "m"],
     // Composite technology factor (0.90-0.95 for CFRP; Raymer Table 15.4, p. 580)
-    "pylonsTechnologyFactor": [0.95, ""]
+    "pylonsTechnologyFactor": [0.95, ""],
+    // Same spanwise station as wing battery / nacelle
+    "engineSpanwisePosition": [2.47, "m"]
   },
   "fuselage": {
     // "single_door" (1x LH rear door) or "dual_door" (1x RH front door + 1x LH rear door, no overwing exits)
@@ -130,6 +134,22 @@
       "k1": [1.0, ""],
       "k2": [1.0, ""],
       "k3": [1.0, ""]
+    }
+  },
+  "stability": {
+    "directional": {
+      // 0.04-0.10 [Torenbeek | p. 337]; 0.06-0.07 at M=0.25 [Raymer (2018) | Fig. 16.20, p. 616]
+      "minDirectionalStability": [0.08, ""],
+      // Twin propellers + high-wing interference [Torenbeek | Eq. (9-66)-(9-67), p. 338]
+      "propellerDirectionalShift": [-0.02, ""],
+      // ~0.90-0.95 [Raymer (2018) | Eq. (16.51), p. 619]
+      "verticalTailEfficiency": [0.95, ""],
+      // Rudder deflection 20-30 deg [Raymer (2018) | p. 615] / [Torenbeek | p. 335]
+      "verticalTailMaxSideForceCoefficient": [0.60, ""],
+      // Failed-propeller drag + bank margin (1.0 with auto-feather [Torenbeek | Eq. (9-52), p. 332])
+      "oeiDragFactor": [1.25, ""],
+      // CS-23.149(b): V_MC <= 1.2 * V_S1 (takeoff config)
+      "vmcStallSpeedFactor": [1.2, ""]
     }
   }
 }
