@@ -60,7 +60,9 @@
     "etaPropCruise": [0.85, ""],
     "etaElectric": [0.88, ""],
     "engineLeadingEdgeOffset": [-0.78, "m"],
-    "pylonLeadingEdgeOffset": [-0.22, "m"]
+    "pylonLeadingEdgeOffset": [-0.22, "m"],
+    // Composite technology factor (0.90-0.95 for CFRP; Raymer Table 15.4, p. 580)
+    "pylonsTechnologyFactor": [0.95, ""]
   },
   "fuselage": {
     // "single_door" (1x LH rear door) or "dual_door" (1x RH front door + 1x LH rear door, no overwing exits)
@@ -90,7 +92,9 @@
   },
   "landingGear": {
     "noseGearPosition": [1.32, "m"],
-    "mainGearPosition": [7.62, "m"]
+    "mainGearPosition": [7.62, "m"],
+    // Composite technology factor (0.95-1.00 for CFRP; Raymer Table 15.4, p. 580)
+    "technologyFactor": [1.0, ""]
   },
   "mission": {
     "range": [100, "nm"],

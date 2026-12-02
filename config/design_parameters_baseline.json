@@ -57,7 +57,8 @@
     "etaPropCruise": [0.85, ""],
     "etaElectric": [0.85, ""],
     "engineLeadingEdgeOffset": [-0.79, "m"],
-    "pylonLeadingEdgeOffset": [-0.23, "m"]
+    "pylonLeadingEdgeOffset": [-0.23, "m"],
+    "pylonsTechnologyFactor": [1.0, ""]
   },
   "fuselage": {
     // "single_door" (1x LH rear door) or "dual_door" (1x RH front door + 1x LH rear door, no overwing exits)
@@ -86,7 +87,8 @@
   },
   "landingGear": {
     "noseGearPosition": [1.32, "m"],
-    "mainGearPosition": [7.33, "m"]
+    "mainGearPosition": [7.33, "m"],
+    "technologyFactor": [1.0, ""]
   },
   "mission": {
     "range": [100, "nm"],

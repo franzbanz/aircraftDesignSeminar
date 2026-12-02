@@ -82,13 +82,23 @@ class AircraftMass:
     def main_landing_gear(self) -> SiValue:
         """Calibrated main landing gear mass [kg]."""
         raw_main, _ = calc_landing_gear_mass_breakdown(self._ac.mtom)
-        return SiValue(raw_main * self._ac.ref.landing_gear_calibration_factor, "kg")
+        return SiValue(
+            raw_main
+            * self._ac.ref.landing_gear_calibration_factor
+            * self._ac.design.landingGear.technologyFactor,
+            "kg",
+        )
 
     @property
     def nose_landing_gear(self) -> SiValue:
         """Calibrated nose landing gear mass [kg]."""
         _, raw_nose = calc_landing_gear_mass_breakdown(self._ac.mtom)
-        return SiValue(raw_nose * self._ac.ref.landing_gear_calibration_factor, "kg")
+        return SiValue(
+            raw_nose
+            * self._ac.ref.landing_gear_calibration_factor
+            * self._ac.design.landingGear.technologyFactor,
+            "kg",
+        )
 
     @property
     def landing_gear(self) -> SiValue:
@@ -104,7 +114,12 @@ class AircraftMass:
             "W",
         )
         raw = calc_pylons_mass(p_to)
-        return SiValue(raw * self._ac.ref.pylons_calibration_factor, "kg")
+        return SiValue(
+            raw
+            * self._ac.ref.pylons_calibration_factor
+            * self._ac.design.propulsion.pylonsTechnologyFactor,
+            "kg",
+        )
 
     @property
     def structure(self) -> SiValue:

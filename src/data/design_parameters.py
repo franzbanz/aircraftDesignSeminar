@@ -72,6 +72,7 @@ class DesignPropulsionParameters:
     etaElectric: UnitValue
     engineLeadingEdgeOffset: UnitValue
     pylonLeadingEdgeOffset: UnitValue
+    pylonsTechnologyFactor: UnitValue
 
 
 @dataclass(frozen=True)
@@ -124,6 +125,7 @@ class DesignLandingGearParameters:
 
     noseGearPosition: UnitValue
     mainGearPosition: UnitValue
+    technologyFactor: UnitValue
 
 
 @dataclass(frozen=True)
