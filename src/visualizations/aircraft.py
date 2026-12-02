@@ -8,10 +8,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from data import SiValue
+from formulas.geometry import calc_multi_trapezoid_le_positions
 
 if TYPE_CHECKING:
-    from aircraft import BatteryAircraft
-    from reference_aircraft import ReferenceAircraft
+    from analysis.aircraft import BatteryAircraft
+    from analysis.reference_aircraft import ReferenceAircraft
 
 
 def print_aircraft_summary(
@@ -39,18 +40,20 @@ def print_aircraft_summary(
     bat_frac = aircraft.design.wing.batteryWingMassFraction
     bat_wing_info = ""
     if bat_frac > 0:
-        m_bat_wing = SiValue(bat_frac * aircraft.m_battery, "kg")
+        m_bat_wing = SiValue(bat_frac * aircraft.mass.battery, "kg")
         y_bat = aircraft.design.wing.batterySpanwisePosition.si
         bat_wing_info = (
             f" (Wing: {bat_frac * 100:.0f}% [{m_bat_wing:.1f}] @ y = {y_bat:.2f})"
         )
 
     print("----- MASS BREAKDOWN -----")
-    print(f"Payload mass: {aircraft.m_payload:.1f}")
     print(
-        f"Operator items mass: {aircraft.m_operator_items:.1f} (Ref: {ref_aircraft.data.mass.operatorItems:.1f})"
+        f"Payload mass (Mission / Max Structural): {aircraft.mass.payload:.1f} / {aircraft.mass.max_structural_payload:.1f}"
     )
-    print(f"Structure mass: {aircraft.m_structure:.1f} (Ref: {m_structure_ref:.1f})")
+    print(
+        f"Operator items mass: {aircraft.mass.operator_items:.1f} (Ref: {ref_aircraft.data.mass.operatorItems:.1f})"
+    )
+    print(f"Structure mass: {aircraft.mass.structure:.1f} (Ref: {m_structure_ref:.1f})")
     print(
         f"  - Wing: {wing.mass:.1f} (Ref: {ref_aircraft.data.mass.wing:.1f}{wing_relief_info})"
     )
@@ -58,24 +61,25 @@ def print_aircraft_summary(
         f"  - Fuselage: {aircraft.fuselage.mass:.1f} (Ref: {ref_aircraft.data.mass.fuselage:.1f})"
     )
     print(
-        f"  - Landing gear: {aircraft.m_landing_gear:.1f} (Ref: {ref_aircraft.data.mass.landingGear:.1f})"
+        f"  - Landing gear: {aircraft.mass.landing_gear:.1f} (Ref: {ref_aircraft.data.mass.landingGear:.1f})"
     )
     print(
         f"  - Empennage: {aircraft.empennage.mass:.1f} (Ref: {ref_aircraft.data.mass.empennage:.1f})"
     )
     print(
-        f"  - Pylons: {aircraft.m_pylons:.1f} (Ref: {ref_aircraft.data.mass.pylons:.1f})"
+        f"  - Pylons: {aircraft.mass.pylons:.1f} (Ref: {ref_aircraft.data.mass.pylons:.1f})"
     )
     print(
-        f"Engine mass: {aircraft.m_engine:.1f} (Ref: {ref_aircraft.data.mass.engine:.1f})"
+        f"Engine mass: {aircraft.mass.engine:.1f} (Ref: {ref_aircraft.data.mass.engine:.1f})"
     )
     print(
-        f"Systems mass: {aircraft.m_systems:.1f} (Ref: {ref_aircraft.data.mass.systems:.1f})"
+        f"Systems mass: {aircraft.mass.systems:.1f} (Ref: {ref_aircraft.data.mass.systems:.1f})"
     )
     print(
-        f"Furnishings mass: {aircraft.m_furnishings:.1f} (Ref: {ref_aircraft.data.mass.furnishings:.1f})"
+        f"Furnishings mass: {aircraft.mass.furnishings:.1f} (Ref: {ref_aircraft.data.mass.furnishings:.1f})"
     )
-    print(f"Battery mass: {aircraft.m_battery:.1f}{bat_wing_info}")
+    print(f"Battery mass: {aircraft.mass.battery:.1f}{bat_wing_info}")
+    print(f"Mission Takeoff Mass (90 kg/PAX): {aircraft.mass.mission_takeoff:.1f}")
     print(
         f"Total Takeoff Mass (MTOM): {aircraft.mtom:.1f} (Ref: {ref_aircraft.data.mass.takeOffMassMax:.1f})\n"
     )
@@ -84,11 +88,11 @@ def print_aircraft_summary(
     print(f"Range: {aircraft.range.to('NM'):.1f}")
     print(
         f"Cruise L/D (at {aircraft.design.mission.cruiseSpeedTAS}): "
-        f"{aircraft.wing.lift_to_drag_cruise:.2f} "
-        f"(C_L = {aircraft.wing.cruise_lift_coefficient:.3f}, "
-        f"C_D = {aircraft.wing.cruise_drag_coefficient:.4f}, "
-        f"c_W0 = {aircraft.wing.zero_lift_drag_coefficient:.4f}, "
-        f"c_Wi = {aircraft.wing.induced_drag_coefficient:.4f})"
+        f"{aircraft.aerodynamics.lift_to_drag_cruise:.2f} "
+        f"(C_L = {aircraft.aerodynamics.cruise_lift_coefficient:.3f}, "
+        f"C_D = {aircraft.aerodynamics.cruise_drag_coefficient:.4f}, "
+        f"c_W0 = {aircraft.aerodynamics.zero_lift_drag_coefficient:.4f}, "
+        f"c_Wi = {aircraft.aerodynamics.induced_drag_coefficient:.4f})"
     )
 
     print("\n----- AIRCRAFT DIMENSIONS & GEOMETRY -----")
@@ -104,8 +108,12 @@ def print_aircraft_summary(
     print(
         f"Mean Aerodynamic Chord:      {aircraft.wing.mean_aerodynamic_chord:.2f} (Ref: {ref_aircraft.mean_aerodynamic_chord:.2f})"
     )
+    wing_stations = aircraft.wing.openvsp_model.stations
     print(
-        f"Wing Root Thickness (16%):   {aircraft.wing.root_thickness:.2f} (Ref: {ref_aircraft.wing_root_thickness:.2f})"
+        f"Wing Root Chord (c_root):    {aircraft.wing.root_chord:.2f} (Ref: {ref_aircraft.data.dimensions.wingRootChord:.2f} | Kink: {wing_stations[-2][1]:.2f}, Tip: {wing_stations[-1][1]:.2f})"
+    )
+    print(
+        f"Wing Root Thickness:         {aircraft.wing.root_thickness:.2f} ({aircraft.wing.openvsp_model.root_rel_thickness * 100:.1f}%) (Ref: {ref_aircraft.wing_root_thickness:.2f}, {ref_aircraft.data.assumptions.relWingThickness * 100:.1f}%)"
     )
     print(
         f"Fuselage (L x W x H):        {aircraft.fuselage.length:.2f} x {aircraft.fuselage.width:.2f} x {aircraft.fuselage.height:.2f}"
@@ -154,25 +162,25 @@ def plot_mass_breakdown(
         + ref_aircraft.data.mass.pylons.si,
         "kg",
     )
-    el_struct = aircraft.m_structure
+    el_struct = aircraft.mass.structure
 
     ref_prop = ref_aircraft.data.mass.engine.si
-    el_prop = aircraft.m_engine
+    el_prop = aircraft.mass.engine
 
     ref_sys = SiValue(
         ref_aircraft.data.mass.systems.si + ref_aircraft.data.mass.furnishings.si,
         "kg",
     )
-    el_sys = SiValue(aircraft.m_systems + aircraft.m_furnishings, "kg")
+    el_sys = SiValue(aircraft.mass.systems + aircraft.mass.furnishings, "kg")
 
     ref_ops = ref_aircraft.data.mass.operatorItems.si
-    el_ops = aircraft.m_operator_items
+    el_ops = aircraft.mass.operator_items
 
     ref_pay = ref_aircraft.data.mass.payload
-    el_pay = aircraft.m_payload
+    el_pay = aircraft.mass.max_structural_payload
 
     ref_energy = ref_aircraft.data.fuel.total.si
-    el_energy = aircraft.m_battery
+    el_energy = aircraft.mass.battery
 
     ref_total = SiValue(
         ref_struct + ref_prop + ref_sys + ref_ops + ref_pay + ref_energy,
@@ -266,9 +274,9 @@ def plot_mass_breakdown(
     el_parts = [
         aircraft.wing.mass,
         aircraft.fuselage.mass,
-        aircraft.m_landing_gear,
+        aircraft.mass.landing_gear,
         aircraft.empennage.mass,
-        aircraft.m_pylons,
+        aircraft.mass.pylons,
     ]
 
     y_pos = np.arange(len(struct_parts))
@@ -419,12 +427,28 @@ def plot_aircraft_geometry(
     )
 
     b_el = aircraft.wing.span
-    c_el = aircraft.wing.mean_aerodynamic_chord
-    x_w_el_le = aircraft.wing.x_lemac
-    x_w_el_te = x_w_el_le + c_el
+    wing_model = aircraft.wing.openvsp_model
+    stations = wing_model.stations
+    root_le_x = aircraft.wing.root_le_x
+    le_offsets = calc_multi_trapezoid_le_positions(
+        stations,
+        wing_model.section_sweeps_deg,
+        wing_model.section_sweep_locations,
+    )
+    station_le = [
+        (y, root_le_x + dx_le, c) for (y, c), dx_le in zip(stations, le_offsets)
+    ]
+
+    le_points = [(-y, x_le) for y, x_le, _ in reversed(station_le)] + [
+        (y, x_le) for y, x_le, _ in station_le[1:]
+    ]
+    te_points = [(y, x_le + c) for y, x_le, c in reversed(station_le)] + [
+        (-y, x_le + c) for y, x_le, c in station_le[1:]
+    ]
+    poly_points = le_points + te_points
     ax1.fill(
-        [-b_el / 2, b_el / 2, b_el / 2, -b_el / 2],
-        [x_w_el_le, x_w_el_le, x_w_el_te, x_w_el_te],
+        [pt[0] for pt in poly_points],
+        [pt[1] for pt in poly_points],
         color="#27ae60",
         alpha=0.35,
         edgecolor="#1e8449",
@@ -442,10 +466,10 @@ def plot_aircraft_geometry(
     )
     ax1.axvline(b_max / 2, color="red", ls=":", lw=1.5)
 
-    ar_ht = aircraft.design.empennage.horizontalTailAspectRatio
+    ar_ht_ref = ref_aircraft.data.assumptions.horizontalTailAspectRatio
     x_qc_ht_ref = x_qc_ref + ref_aircraft.horizontal_tail_lever_arm.si
     s_ht_ref = ref_aircraft.data.dimensions.horizontalTailArea.si
-    b_ht_ref = (s_ht_ref * ar_ht) ** 0.5
+    b_ht_ref = (s_ht_ref * ar_ht_ref) ** 0.5
     c_ht_ref = s_ht_ref / b_ht_ref
     ax1.fill(
         [-b_ht_ref / 2, b_ht_ref / 2, b_ht_ref / 2, -b_ht_ref / 2],

@@ -427,11 +427,11 @@ def calc_concepts(project, a):
 def load_project(design_path, constraints_path, reference_path, mass_override=None):
     """Read the shared model without invoking its source-file auto-update."""
     with project_imports():
-        from aircraft import BatteryAircraft
+        from analysis.aircraft import BatteryAircraft
+        from analysis.reference_aircraft import load_reference_aircraft
         from constants import GRAVITY
         from data import SiValue, loader
         from formulas.mass import calc_landing_gear_mass
-        from reference_aircraft import load_reference_aircraft
 
     if mass_override is not None and (not isfinite(mass_override) or mass_override <= 0):
         raise ValueError("--mass must be finite and positive")
@@ -460,7 +460,7 @@ def load_project(design_path, constraints_path, reference_path, mass_override=No
             float(aircraft.mtom), float(GRAVITY), float(wing.area), float(wing.span),
             float(constraints.performance.takeOffMassMax.si),
             float(design.initialSizing.maximumTakeOffMass.si),
-            float(calc_landing_gear_mass(aircraft.mtom)), float(aircraft.m_landing_gear),
+            float(calc_landing_gear_mass(aircraft.mtom)), float(aircraft.mass.landing_gear),
             float(reference.landing_gear_calibration_factor), source,
         )
     finally:

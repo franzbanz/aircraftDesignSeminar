@@ -1,12 +1,17 @@
 {
   "initialSizing": {
-    "maximumTakeOffMass": [8618, "kg"]
+    "maximumTakeOffMass": [8618, "kg"],
+    "zeroLiftDragCoefficient": [0.025, ""],
+    "liftToDragRatioCruise": [14.0, ""]
   },
   "aerodynamics": {
     // null = calculate from polar, "reference" = use reference aircraft L/D, or [value, ""] = fixed L/D
     "liftToDragRatioCruise": null,
-    "liftToDragRatioLoiter": [15.7, ""],
-    "oswaldFactor": [0.85, ""]
+    "oswaldFactor": [0.85, ""],
+    // Delta C_D0 in 2nd-segment OEI climb: take-off flaps (~0.015) + OEI trim/propeller (~0.005) [Roskam Part I Table 3.6 | p. 127]
+    "takeOffClimbDragIncrement": [0.020, ""],
+    // Oswald factor delta for take-off flaps [Roskam Part I Table 3.6 | p. 127]
+    "takeOffClimbOswaldDelta": [-0.10, ""]
   },
   "wing": {
     // 0.6...0.8 Cl_max [Strohmayer Flugzeugentwurf 2 | p. 68]], here 0.7
@@ -14,9 +19,6 @@
     "maxLandingLiftCoefficient": [2.6, ""],
     // maximum 10.63 if wingspan should be lower than 24m with 54.15m^2 wing area
     "aspectRatio": [10.5, ""],
-    "relWingThickness": [0.18, ""],
-    // rectangular wing
-    "wingSweepHalfChord": [0.0, "deg"],
     // 2 engines (-5%) and no landing gear on wing (-5%)
     "wingMassPenaltyFactor": [-0.10, ""],
     // wing-mounted battery bending relief: fraction of battery mass in wing & spanwise CG from centerline
@@ -25,17 +27,27 @@
     // Composite technology factor (0.85-0.90 for CFRP; Raymer Table 15.4, p. 580)
     "technologyFactor": [0.9, ""],
     "leadingEdgeMeanAerodynamicChordPosition": [6.5, "m"],
-    "batteryLeadingEdgeOffset": [0.94, "m"]
+    "batteryLeadingEdgeOffset": [0.94, "m"],
+    // Planform, airfoils, thickness, sweeps, twist, dihedral, and mesh come from this OpenVSP template
+    "vspTemplate": "config/wing_template.vsp3"
   },
   "empennage": {
-    // "transport" [Strohmayer Flugzeugentwurf 2 | p. 120] or "small" (v_D < 250 kts)
+    // "transport" or "small" (v_D < 250 kts)
     "massMethod": "transport",
-    // the reference aircraft has a very high coefficient, the reference table [Strohmayer I | p. 213] has a maximum value of 1.0
-    "maxHorizontalVolumeCoefficient": [1.0, ""],
+    // "reference" or [value, ""] (future: "stability"); Twin-Turboprop values [Strohmayer - Flugzeugentwurf 1 | p. 213, p. 218]
+    "horizontalVolumeCoefficient": [0.9, ""],
+    "verticalVolumeCoefficient": [0.08, ""],
     // Composite technology factor (0.83-0.88 for CFRP; Raymer Table 15.4, p. 580)
     "technologyFactor": [0.88, ""],
     "horizontalTailAspectRatio": [4.5, ""],
-    "verticalTailAspectRatio": [1.6, ""]
+    "verticalTailAspectRatio": [1.6, ""],
+    "horizontalTailSweepHalfChord": [0.0, "deg"],
+    "verticalTailSweepHalfChord": [15.0, "deg"],
+    // Standard placeholder (0.12) until tailplane airfoil is selected
+    "horizontalTailRelThickness": [0.12, ""],
+    "verticalTailRelThickness": [0.12, ""],
+    "horizontalTailTaperRatio": [0.8, ""],
+    "verticalTailTaperRatio": [0.55, ""]
   },
   "propulsion": {
     // assumption of engine magni 650 -> to be determined
@@ -46,9 +58,11 @@
     "etaPropTakeOff": [0.75, ""],
     "etaPropClimb": [0.78, ""],
     "etaPropCruise": [0.85, ""],
-    "etaElectric": [0.85, ""],
+    "etaElectric": [0.88, ""],
     "engineLeadingEdgeOffset": [-0.78, "m"],
-    "pylonLeadingEdgeOffset": [-0.22, "m"]
+    "pylonLeadingEdgeOffset": [-0.22, "m"],
+    // Composite technology factor (0.90-0.95 for CFRP; Raymer Table 15.4, p. 580)
+    "pylonsTechnologyFactor": [0.95, ""]
   },
   "fuselage": {
     // "single_door" (1x LH rear door) or "dual_door" (1x RH front door + 1x LH rear door, no overwing exits)
@@ -69,7 +83,7 @@
     "forwardBaggageVolume": [0.8, "m^3"],
     "forwardBaggagePosition": [0.84, "m"],
     "crewPosition": [1.44, "m"],
-    // null = calculate via Torenbeek Eq. (B-6), or [value, "m^2"] = CAD override
+    // null = calculate analytically, or [value, "m^2"] = CAD override
     "wettedArea": null,
     // fuselage-mounted landing gear (+7%)
     "fuselageMassPenaltyFactor": [0.07, ""],
@@ -78,13 +92,19 @@
   },
   "landingGear": {
     "noseGearPosition": [1.32, "m"],
-    "mainGearPosition": [7.62, "m"]
+    "mainGearPosition": [7.62, "m"],
+    // Composite technology factor (0.95-1.00 for CFRP; Raymer Table 15.4, p. 580)
+    "technologyFactor": [1.0, ""]
   },
   "mission": {
     "range": [100, "nm"],
     "cruiseSpeedTAS": [170, "kts"],
+    // max. altitude (10000ft) without pressurized cabin / supplemental oxygen (EASA Air OPS, EU 965/2012, CAT.IDE.A.240, p. 1341)
     "cruiseAltitude": [10000, "ft"],
-    "numberOfPassengers": [19, ""]
+    "numberOfPassengers": [19, ""],
+    // min. 77 kg: CS 23.2100 (Amdt. 6, ASTM F3082) / CS 23.25 (Amdt. 4)
+    "passengerMass": [77, "kg"],
+    "structuralPassengerMass": [82, "kg"]
   },
   "assumptions": {
     // CS 23.2230 Limit and ultimate loads, CS 23.337 Ammendment 4

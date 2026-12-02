@@ -13,12 +13,13 @@ import math
 from typing import TYPE_CHECKING
 
 from data import SiValue
+from formulas.aerodynamics import calc_fuselage_drag_area
 from formulas.geometry import calc_fuselage_wetted_area
 from formulas.mass import calc_fuselage_mass
 
 if TYPE_CHECKING:
+    from analysis.reference_aircraft import ReferenceAircraft
     from data import Constraints, DesignParameters
-    from reference_aircraft import ReferenceAircraft
 
 
 class BaggageDesign:
@@ -272,7 +273,7 @@ class FuselageDesign:
 
     @property
     def wetted_area(self) -> SiValue:
-        """Fuselage wetted surface area (CAD override if set, else [Torenbeek - Synthesis of Subsonic Airplane Design | p. 447]) [m^2]."""
+        """Fuselage wetted surface area (CAD override if set, else [Torenbeek - Synthesis of Subsonic Airplane Design | p. 447, Eq. (B-6)]) [m^2]."""
         if self.design.fuselage.wettedArea is not None:
             return self.design.fuselage.wettedArea.si
         perimeter = SiValue(
@@ -306,7 +307,7 @@ class FuselageDesign:
         """Fuselage structural center of gravity from nose datum [m].
 
         Uses 39% of fuselage length (midpoint of 38–40% for wing-mounted
-        propeller aircraft) [Strohmayer - Flugzeugentwurf 2 | p. 132].
+        propeller aircraft) [Torenbeek - Synthesis of Subsonic Airplane Design | p. 294, Table 8-15] / [Strohmayer - Flugzeugentwurf 2 | p. 132].
         """
         return SiValue(0.39 * self.length, "m")
 
@@ -340,25 +341,57 @@ class FuselageDesign:
         rows.append((3, SiValue(x_first_row + (rear_door_idx + 1.5) * pitch, "m")))
         return rows
 
-    @property
-    def payload_cog(self) -> SiValue:
-        """Combined CG of seated passengers and luggage [m]."""
-        total_per_pax = self.constraints.payload.weightPerPassenger.si
-        luggage_per_pax = min(15.0, 0.18 * total_per_pax)
-        seat_per_pax = total_per_pax - luggage_per_pax
+    def _calc_payload_cog(
+        self, total_per_pax: SiValue, passenger_mass: SiValue
+    ) -> SiValue:
+        """Combined CG of seated passengers and remainder luggage [m]."""
+        luggage_per_pax = total_per_pax - passenger_mass
+        if luggage_per_pax < 0:
+            msg = (
+                f"Passenger mass ({passenger_mass}) exceeds total payload per "
+                f"passenger ({total_per_pax})."
+            )
+            raise ValueError(msg)
 
         pax_moment = sum(
-            count * seat_per_pax * x_row for count, x_row in self.passenger_rows
+            count * passenger_mass * x_row for count, x_row in self.passenger_rows
         )
         total_pax = sum(count for count, _ in self.passenger_rows)
         luggage_moment = total_pax * luggage_per_pax * self.baggage.x_cg
         total_payload = total_pax * total_per_pax
         return SiValue((pax_moment + luggage_moment) / total_payload, "m")
 
+    @property
+    def payload_cog(self) -> SiValue:
+        """Combined CG of nominal design payload (seated PAX + luggage) [m]."""
+        return self._calc_payload_cog(
+            self.constraints.payload.weightPerPassenger.si,
+            self.design.mission.passengerMass.si,
+        )
+
+    @property
+    def structural_payload_cog(self) -> SiValue:
+        """Combined CG of maximum structural payload (seated PAX + luggage) [m]."""
+        return self._calc_payload_cog(
+            self.constraints.payload.maxStructuralPayloadPerPassenger.si,
+            self.design.mission.structuralPassengerMass.si,
+        )
+
+    @property
+    def drag_area(self) -> SiValue:
+        """Fuselage parasite drag area f_fuselage [m^2]."""
+        return calc_fuselage_drag_area(
+            velocity=self.design.mission.cruiseSpeedTAS.si,
+            altitude=self.design.mission.cruiseAltitude.si,
+            length=self.length,
+            slenderness_ratio=self.slenderness_ratio,
+            wetted_area=self.wetted_area,
+        )
+
 
 if __name__ == "__main__":
+    from analysis.reference_aircraft import load_reference_aircraft
     from data import load_constraints, load_design_parameters
-    from reference_aircraft import load_reference_aircraft
     from visualizations.fuselage import (
         plot_fuselage_sizing,
         print_fuselage_summary,

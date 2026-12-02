@@ -20,6 +20,10 @@
   "dimensions": {
     "wingArea": [32.0, "m^2"],
     "wingspan": [17, "m"],
+    // Dornier 228 official MAC (EASA TCDS No. A.359)
+    "meanAerodynamicChord": [2.046, "m"],
+    // measured from Dornier 228 3-view drawing
+    "wingRootChord": [2.36, "m"],
     "fuselageLength": [16.6, "m"],
     "fuselageWidth": [1.7, "m"],
     "fuselageHeight": [2.0, "m"],
@@ -52,7 +56,7 @@
     "descent": [9, "kg"],
     "approachLandingAndTaxiIn": [17, "kg"],
     "reserve": [186, "kg"],
-    "total": [350, "kg"]
+    "total": [339, "kg"]
   },
   "assumptions": {
     // from flight manual p. 56
@@ -60,9 +64,9 @@
     "maxTakeOffLiftCoefficient": [1.7, ""],
     // fitted from reference drag polar (see scripts/verification/polar_oswald.py)
     "oswaldFactor": [0.9087, ""],
-    // 18% maximum thickness
-    "relWingThickness": [0.18, ""],
-    // rectangular wing
+    // Do A-5 airfoil (16.2% maximum relative thickness)
+    "relWingThickness": [0.162, ""],
+    // TNT wing: unswept center section, ~0 deg effective half-chord sweep
     "wingSweepHalfChord": [0.0, "deg"],
     // 2 engines (-5%) and no landing gear on wing (-5%)
     "wingMassPenaltyFactor": [-0.10, ""],
@@ -72,7 +76,19 @@
     "horizontalTailLeverArm": [9.15, "m"],
     // from 25% MAC to 25% vertical stabilizer
     "verticalTailLeverArm": [8.5, "m"],
-    // sideview ~ 2*27.50m^2 + topview ~ 2*21.0mm^2
-    "wettedSurface": [97, "m^2"]
+    // measured from 3-view (b_HTP = 6.47 m, AR = 6.47^2 / 8.3)
+    "horizontalTailAspectRatio": [5.04, ""],
+    // measured from 3-view (h_VTP = 2.9 m, AR = 2.9^2 / 6.0)
+    "verticalTailAspectRatio": [1.40, ""],
+    // measured from 3-view (unswept HTP)
+    "horizontalTailSweepHalfChord": [0.0, "deg"],
+    // measured from 3-view (trapezoid without dorsal fin)
+    "verticalTailSweepHalfChord": [15.0, "deg"],
+    // measured from 3-view (nearly rectangular except tips)
+    "horizontalTailTaperRatio": [1.0, ""],
+    // measured from 3-view (c_tip / c_root = 1.23 m / 2.73 m)
+    "verticalTailTaperRatio": [0.45, ""],
+    // sideview ~ 2*27.50m^2 + topview ~ 2*21.0m^2
+    "fuselageWettedArea": [97, "m^2"]
   }
 }

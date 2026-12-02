@@ -5,6 +5,8 @@ tail volume coefficients, cruise aerodynamics, and component mass calibration fa
 The reference airframe is certified as "all-metal construction" (EASA TCDS No. A.359, Section B.III, Item 2, p. 13).
 """
 
+from __future__ import annotations
+
 import math
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -17,13 +19,14 @@ if TYPE_CHECKING:
     from data.design_parameters import DesignParameters
 from formulas.aerodynamics import (
     calc_cruise_lift_coefficient,
+    calc_fuselage_drag_area,
+    calc_tailplane_drag_area,
     calc_wing_zero_lift_drag_coefficient,
 )
 from formulas.geometry import (
     calc_aspect_ratio,
     calc_fuselage_wetted_area,
     calc_horizontal_tail_volume_coefficient,
-    calc_mean_aerodynamic_chord,
     calc_vertical_tail_volume_coefficient,
 )
 from formulas.mass import (
@@ -58,15 +61,14 @@ class ReferenceAircraft:
     @property
     def mean_aerodynamic_chord(self) -> SiValue:
         """Mean aerodynamic chord c_mu [m]."""
-        return calc_mean_aerodynamic_chord(
-            self.data.dimensions.wingArea.si, self.data.dimensions.wingspan.si
-        )
+        return self.data.dimensions.meanAerodynamicChord.si
 
     @property
     def wing_root_thickness(self) -> SiValue:
-        """Wing thickness at root t_root = c_mu * rel_thickness [m]."""
+        """Wing thickness at root t_root = c_root * rel_thickness [m]."""
         return SiValue(
-            self.mean_aerodynamic_chord * self.data.assumptions.relWingThickness,
+            self.data.dimensions.wingRootChord.si
+            * self.data.assumptions.relWingThickness,
             "m",
         )
 
@@ -179,6 +181,62 @@ class ReferenceAircraft:
         )
 
     @property
+    def wing_drag_area(self) -> SiValue:
+        """Wing parasite drag area f_wing [m^2]."""
+        return SiValue(
+            self.wing_zero_lift_drag_coefficient * self.data.dimensions.wingArea.si,
+            "m^2",
+        )
+
+    @property
+    def fuselage_drag_area(self) -> SiValue:
+        """Fuselage parasite drag area f_fuselage [m^2]."""
+        b_r = self.data.dimensions.fuselageWidth.si
+        h_r = self.data.dimensions.fuselageHeight.si
+        d_equiv = math.sqrt(4.0 * (b_r * h_r) / math.pi)
+        slenderness = self.data.dimensions.fuselageLength.si / d_equiv
+        return calc_fuselage_drag_area(
+            velocity=self.data.mission.cruiseSpeedTAS.si,
+            altitude=self.data.mission.cruiseAltitude.si,
+            length=self.data.dimensions.fuselageLength.si,
+            slenderness_ratio=slenderness,
+            wetted_area=self.fuselage_wetted_area,
+        )
+
+    @property
+    def empennage_drag_area(self) -> SiValue:
+        """Total empennage (HTP + VTP) parasite drag area f_empennage [m^2]."""
+        f_htp = calc_tailplane_drag_area(
+            velocity=self.data.mission.cruiseSpeedTAS.si,
+            altitude=self.data.mission.cruiseAltitude.si,
+            area=self.data.dimensions.horizontalTailArea.si,
+            aspect_ratio=self.data.assumptions.horizontalTailAspectRatio,
+            taper_ratio=self.data.assumptions.horizontalTailTaperRatio,
+            sweep_deg=self.data.assumptions.horizontalTailSweepHalfChord,
+        )
+        f_vtp = calc_tailplane_drag_area(
+            velocity=self.data.mission.cruiseSpeedTAS.si,
+            altitude=self.data.mission.cruiseAltitude.si,
+            area=self.data.dimensions.verticalTailArea.si,
+            aspect_ratio=self.data.assumptions.verticalTailAspectRatio,
+            taper_ratio=self.data.assumptions.verticalTailTaperRatio,
+            sweep_deg=self.data.assumptions.verticalTailSweepHalfChord,
+        )
+        return SiValue(f_htp + f_vtp, "m^2")
+
+    @property
+    def misc_drag_area(self) -> SiValue:
+        """Remaining reference drag area (nacelles, gear sponsons, interference, excrescence) [m^2]."""
+        total_ref = self.zero_lift_drag_coefficient * self.data.dimensions.wingArea.si
+        return SiValue(
+            total_ref
+            - self.wing_drag_area
+            - self.fuselage_drag_area
+            - self.empennage_drag_area,
+            "m^2",
+        )
+
+    @property
     def wing_estimated_mass(self) -> SiValue:
         """Uncalibrated formula estimation of wing mass [kg]."""
         return calc_wing_mass(
@@ -230,6 +288,8 @@ class ReferenceAircraft:
                 self.design_diving_speed,
                 self.data.dimensions.horizontalTailArea.si,
                 self.data.dimensions.verticalTailArea.si,
+                phi_50_h_deg=self.data.assumptions.horizontalTailSweepHalfChord,
+                phi_50_v_deg=self.data.assumptions.verticalTailSweepHalfChord,
             )
         return calc_empennage_mass(
             self.ultimate_load_factor,

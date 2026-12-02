@@ -10,6 +10,8 @@ class DesignInitialSizingParameters:
     """Initial sizing parameters (e.g. maximum take-off mass)."""
 
     maximumTakeOffMass: UnitValue
+    zeroLiftDragCoefficient: UnitValue
+    liftToDragRatioCruise: UnitValue
 
 
 @dataclass(frozen=True)
@@ -17,8 +19,9 @@ class DesignAerodynamicParameters:
     """Whole-aircraft aerodynamic performance parameters."""
 
     liftToDragRatioCruise: UnitValue | str | None
-    liftToDragRatioLoiter: UnitValue
     oswaldFactor: UnitValue
+    takeOffClimbDragIncrement: UnitValue
+    takeOffClimbOswaldDelta: UnitValue
 
 
 @dataclass(frozen=True)
@@ -28,14 +31,13 @@ class DesignWingParameters:
     maxTakeOffLiftCoefficient: UnitValue
     maxLandingLiftCoefficient: UnitValue
     aspectRatio: UnitValue
-    relWingThickness: UnitValue
-    wingSweepHalfChord: UnitValue
     wingMassPenaltyFactor: UnitValue
     batteryWingMassFraction: UnitValue
     batterySpanwisePosition: UnitValue
     technologyFactor: UnitValue
     leadingEdgeMeanAerodynamicChordPosition: UnitValue
     batteryLeadingEdgeOffset: UnitValue
+    vspTemplate: str
 
 
 @dataclass(frozen=True)
@@ -43,10 +45,17 @@ class DesignEmpennageParameters:
     """Empennage sizing parameters."""
 
     massMethod: str
-    maxHorizontalVolumeCoefficient: UnitValue
+    horizontalVolumeCoefficient: UnitValue | str
+    verticalVolumeCoefficient: UnitValue | str
     technologyFactor: UnitValue
     horizontalTailAspectRatio: UnitValue
     verticalTailAspectRatio: UnitValue
+    horizontalTailSweepHalfChord: UnitValue
+    verticalTailSweepHalfChord: UnitValue
+    horizontalTailRelThickness: UnitValue
+    verticalTailRelThickness: UnitValue
+    horizontalTailTaperRatio: UnitValue
+    verticalTailTaperRatio: UnitValue
 
 
 @dataclass(frozen=True)
@@ -63,6 +72,7 @@ class DesignPropulsionParameters:
     etaElectric: UnitValue
     engineLeadingEdgeOffset: UnitValue
     pylonLeadingEdgeOffset: UnitValue
+    pylonsTechnologyFactor: UnitValue
 
 
 @dataclass(frozen=True)
@@ -98,6 +108,8 @@ class DesignMissionParameters:
     cruiseSpeedTAS: UnitValue
     cruiseAltitude: UnitValue
     numberOfPassengers: UnitValue
+    passengerMass: UnitValue
+    structuralPassengerMass: UnitValue
 
 
 @dataclass(frozen=True)
@@ -113,6 +125,7 @@ class DesignLandingGearParameters:
 
     noseGearPosition: UnitValue
     mainGearPosition: UnitValue
+    technologyFactor: UnitValue
 
 
 @dataclass(frozen=True)

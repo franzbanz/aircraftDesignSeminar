@@ -12,7 +12,9 @@ from typing import TYPE_CHECKING, Literal
 from data import SiValue
 
 if TYPE_CHECKING:
-    from aircraft import BatteryAircraft
+    from analysis.aircraft import BatteryAircraft
+
+PayloadCase = Literal["design", "structural"]
 
 
 @dataclass(frozen=True)
@@ -65,6 +67,7 @@ class CenterOfGravity:
     def empty_components(self) -> list[ComponentCG]:
         """Operating Empty Mass (OEM) components excluding battery."""
         ac = self.aircraft
+        mass = ac.mass
         fuse = ac.fuselage
         wing = ac.wing
         emp = ac.empennage
@@ -73,8 +76,8 @@ class CenterOfGravity:
 
         x_nose_gear = ac.design.landingGear.noseGearPosition.si
         x_main_gear = ac.design.landingGear.mainGearPosition.si
-        m_nose_gear = ac.m_nose_landing_gear
-        m_main_gear = ac.m_main_landing_gear
+        m_nose_gear = mass.nose_landing_gear
+        m_main_gear = mass.main_landing_gear
         x_gear = SiValue(
             (m_nose_gear * x_nose_gear + m_main_gear * x_main_gear)
             / (m_nose_gear + m_main_gear),
@@ -88,11 +91,11 @@ class CenterOfGravity:
             x_lemac + ac.design.propulsion.engineLeadingEdgeOffset.si, "m"
         )
 
-        crew_mass = min(160.0, ac.m_operator_items)
+        crew_mass = min(160.0, mass.operator_items)
         x_crew = ac.design.fuselage.crewPosition.si
         x_ops = SiValue(
-            (crew_mass * x_crew + (ac.m_operator_items - crew_mass) * x_cabin_mid)
-            / ac.m_operator_items,
+            (crew_mass * x_crew + (mass.operator_items - crew_mass) * x_cabin_mid)
+            / mass.operator_items,
             "m",
         )
 
@@ -101,24 +104,24 @@ class CenterOfGravity:
             ComponentCG("Fuselage", fuse.mass, fuse.cog),
             ComponentCG("Horizontal Empennage", emp.horizontal_tail_mass, emp.htp_cog),
             ComponentCG("Vertical Empennage", emp.vertical_tail_mass, emp.vtp_cog),
-            ComponentCG("Landing Gear", ac.m_landing_gear, x_gear),
-            ComponentCG("Pylons & Nacelles", ac.m_pylons, x_pylons),
-            ComponentCG("Engines & Propellers", ac.m_engine, x_engines),
-            ComponentCG("Systems", ac.m_systems, fuse.cog),
-            ComponentCG("Furnishings", ac.m_furnishings, x_cabin_mid),
-            ComponentCG("Operator Items (Crew)", ac.m_operator_items, x_ops),
+            ComponentCG("Landing Gear", mass.landing_gear, x_gear),
+            ComponentCG("Pylons & Nacelles", mass.pylons, x_pylons),
+            ComponentCG("Engines & Propellers", mass.engine, x_engines),
+            ComponentCG("Systems", mass.systems, fuse.cog),
+            ComponentCG("Furnishings", mass.furnishings, x_cabin_mid),
+            ComponentCG("Operator Items (Crew)", mass.operator_items, x_ops),
         ]
 
     @property
     def components(self) -> list[ComponentCG]:
-        """Full aircraft component mass and CG breakdown at MTOM."""
+        """Full aircraft component mass and CG breakdown at structural MTOM."""
         return [
             *self.empty_components,
-            ComponentCG("Battery Pack", self.aircraft.m_battery, self.x_battery_cg),
+            ComponentCG("Battery Pack", self.aircraft.mass.battery, self.x_battery_cg),
             ComponentCG(
                 f"Payload ({self.aircraft.fuselage.n_pax} PAX + Luggage)",
-                self.aircraft.m_payload,
-                self.aircraft.fuselage.payload_cog,
+                self.aircraft.mass.max_structural_payload,
+                self.aircraft.fuselage.structural_payload_cog,
             ),
         ]
 
@@ -151,23 +154,64 @@ class CenterOfGravity:
             "Empty + Battery (0 PAX)",
             [
                 *self.empty_components,
-                ComponentCG("Battery Pack", self.aircraft.m_battery, self.x_battery_cg),
+                ComponentCG(
+                    "Battery Pack", self.aircraft.mass.battery, self.x_battery_cg
+                ),
+            ],
+        )
+
+    @property
+    def mission_takeoff_state(self) -> LoadingState:
+        """Design mission full payload state (OEM + Battery + nominal PAX + Luggage)."""
+        return self._state_from(
+            "Mission TOM (Design Payload)",
+            [
+                *self.empty_components,
+                ComponentCG(
+                    "Battery Pack", self.aircraft.mass.battery, self.x_battery_cg
+                ),
+                ComponentCG(
+                    f"Payload ({self.aircraft.fuselage.n_pax} PAX + Luggage)",
+                    self.aircraft.mass.payload,
+                    self.aircraft.fuselage.payload_cog,
+                ),
             ],
         )
 
     @property
     def mtom_state(self) -> LoadingState:
-        """Full payload state (MTOM = OEM + Battery + 19 PAX + Luggage)."""
-        return self._state_from("MTOM (Full Payload)", self.components)
+        """Structural MTOM full payload state (OEM + Battery + max structural payload)."""
+        return self._state_from("Structural MTOM (Max Payload)", self.components)
+
+    def _payload_split(
+        self, payload_case: PayloadCase
+    ) -> tuple[SiValue, SiValue, SiValue]:
+        """Returns (total_per_pax, seat_mass, luggage_per_pax) for the selected payload case."""
+        ac = self.aircraft
+        if payload_case == "design":
+            total_per_pax = ac.constraints.payload.weightPerPassenger.si
+            seat_mass = ac.design.mission.passengerMass.si
+        else:
+            total_per_pax = ac.constraints.payload.maxStructuralPayloadPerPassenger.si
+            seat_mass = ac.design.mission.structuralPassengerMass.si
+
+        luggage_per_pax = SiValue(total_per_pax - seat_mass, "kg")
+        if luggage_per_pax < 0:
+            msg = (
+                f"Passenger mass ({seat_mass}) exceeds {payload_case} payload per "
+                f"passenger ({total_per_pax})."
+            )
+            raise ValueError(msg)
+        return total_per_pax, seat_mass, luggage_per_pax
 
     def loading_curve(
-        self, direction: Literal["forward", "aft"] = "forward"
+        self,
+        direction: Literal["forward", "aft"] = "forward",
+        payload_case: PayloadCase = "design",
     ) -> list[LoadingState]:
         """Generates progressive front-to-back or back-to-front loading excursion."""
         fuse = self.aircraft.fuselage
-        total_per_pax = self.aircraft.constraints.payload.weightPerPassenger.si
-        luggage_per_pax = min(15.0, 0.18 * total_per_pax)
-        seat_mass = SiValue(total_per_pax - luggage_per_pax, "kg")
+        _, seat_mass, luggage_per_pax = self._payload_split(payload_case)
         total_luggage = SiValue(fuse.n_pax * luggage_per_pax, "kg")
 
         bag = fuse.baggage
@@ -186,7 +230,7 @@ class CenterOfGravity:
 
         items = [
             *self.empty_components,
-            ComponentCG("Battery Pack", self.aircraft.m_battery, self.x_battery_cg),
+            ComponentCG("Battery Pack", self.aircraft.mass.battery, self.x_battery_cg),
         ]
         states = [self.zero_payload_state]
         x_ref = self.zero_payload_state.x_cg
@@ -195,7 +239,9 @@ class CenterOfGravity:
 
         def _append(item: ComponentCG, label: str) -> None:
             items.append(item)
-            states.append(self._state_from(f"{prefix} +{label}", items, added_item=item))
+            states.append(
+                self._state_from(f"{prefix} +{label}", items, added_item=item)
+            )
 
         ordered_bays = bays if is_fwd else list(reversed(bays))
         for bay in ordered_bays:
@@ -203,19 +249,38 @@ class CenterOfGravity:
                 _append(bay, bay.name)
 
         pax_count = 0
-        for count, x_row in fuse.passenger_rows if is_fwd else reversed(fuse.passenger_rows):
+        for count, x_row in (
+            fuse.passenger_rows if is_fwd else reversed(fuse.passenger_rows)
+        ):
             for _ in range(count):
                 pax_count += 1
-                _append(ComponentCG(f"PAX {pax_count}", seat_mass, x_row), f"{pax_count} PAX")
+                _append(
+                    ComponentCG(f"PAX {pax_count}", seat_mass, x_row),
+                    f"{pax_count} PAX",
+                )
 
         for bay in ordered_bays:
             if (bay.x_cg < x_ref) != is_fwd:
                 _append(bay, bay.name)
         return states
 
-    def extreme_state(self, direction: Literal["forward", "aft"]) -> LoadingState:
-        """Forward-most or aft-most CoG across all loading scenarios."""
-        states = self.loading_curve("forward") + self.loading_curve("aft")
+    def extreme_state(
+        self,
+        direction: Literal["forward", "aft"],
+        payload_case: PayloadCase | Literal["all"] = "all",
+    ) -> LoadingState:
+        """Forward-most or aft-most CoG across the selected loading scenarios."""
+        cases: tuple[PayloadCase, ...] = (
+            ("design", "structural") if payload_case == "all" else (payload_case,)
+        )
+        states = [
+            state
+            for case in cases
+            for d in ("forward", "aft")
+            for state in self.loading_curve(
+                "forward" if d == "forward" else "aft", case
+            )
+        ]
         selector = min if direction == "forward" else max
         return selector(states, key=lambda s: s.mac_fraction)
 
@@ -237,6 +302,7 @@ class CenterOfGravity:
             c.moment for c in self.components if c.name != "Battery Pack"
         )
         return SiValue(
-            (self.aircraft.mtom * x_target - non_bat_moment) / self.aircraft.m_battery,
+            (self.mtom_state.mass * x_target - non_bat_moment)
+            / self.aircraft.mass.battery,
             "m",
         )

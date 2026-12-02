@@ -1,11 +1,12 @@
 """Sizing diagram (Matching Chart) for wing loading and thrust or specific shaft power determination."""
 
-import warnings
-from typing import Literal
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Literal
 
 import numpy as np
 
-from constants import GRAVITY, RHO_0, isa_density
+from constants import RHO_0, isa_density
 from data import (
     Constraints,
     DesignParameters,
@@ -13,203 +14,25 @@ from data import (
     load_constraints,
     load_design_parameters,
 )
-from formulas.aerodynamics import calc_cruise_lift_coefficient, calc_dynamic_pressure
-from reference_aircraft import ReferenceAircraft, load_reference_aircraft
+from formulas.aerodynamics import calc_dynamic_pressure
+from formulas.sizing import (
+    calc_cruise_thrust_loading,
+    calc_landing_wing_loading,
+    calc_oei_climb_drag_to_lift,
+    calc_oei_climb_thrust_loading,
+    calc_power_loading_from_thrust_loading,
+    calc_stall_wing_loading,
+    calc_takeoff_safety_speed,
+    calc_takeoff_thrust_loading,
+    calc_thrust_loading_from_power_loading,
+)
+
+if TYPE_CHECKING:
+    from analysis.aerodynamics import AerodynamicDesign
 
 SizingMode = Literal["thrust", "power"]
 _YELLOW = "\033[93m"
 _RESET = "\033[0m"
-
-
-def calc_stall_wing_loading(
-    c_a_max_l: float,
-    rho: SiValue,
-    v_s_max: SiValue,
-) -> SiValue:
-    """Calculates maximum allowable wing loading from stall speed [Strohmayer - Flugzeugentwurf 2 | p. 105] [kg/m^2].
-
-    Args:
-        c_a_max_l: Maximum landing lift coefficient c_A,max,L [-].
-        rho: Air density rho [kg/m^3].
-        v_s_max: Maximum allowable stall speed v_S,max [m/s].
-
-    Returns:
-        Maximum allowable wing loading for stall speed [kg/m^2].
-    """
-    return SiValue(c_a_max_l * rho / (2.0 * GRAVITY) * v_s_max**2, "kg/m^2")
-
-
-def calc_takeoff_thrust_loading(
-    n_engines: int,
-    c_a_max_to: float,
-    rho_takeoff: SiValue,
-    s_tofl: SiValue,
-    wing_loading: np.ndarray,
-) -> np.ndarray:
-    """Calculates required take-off thrust loading T/G as a function of wing loading [Strohmayer - Flugzeugentwurf 2 | p. 82] [-].
-
-    Args:
-        n_engines: Number of engines [-].
-        c_a_max_to: Maximum take-off lift coefficient c_A,max,TO [-].
-        rho_takeoff: Air density at take-off conditions [kg/m^3].
-        s_tofl: Required take-off field length s_TOFL [m].
-        wing_loading: Wing loading array m_0 / S [kg/m^2].
-
-    Returns:
-        Required take-off thrust loading array T/G [-].
-    """
-    k_to_map = {2: 2.45, 3: 2.26, 4: 2.06}
-    if n_engines not in k_to_map:
-        warnings.warn(f"k_to only defined for 2, 3, 4 engines (got {n_engines}).")
-    k_to = k_to_map.get(n_engines, 2.45 if n_engines < 2 else 2.06)
-
-    return k_to / (c_a_max_to * (rho_takeoff / RHO_0) * s_tofl) * wing_loading
-
-
-def calc_oei_climb_thrust_loading(
-    n_engines: int,
-    gamma_min_oei: float,
-    eps: float,
-    wing_loading: np.ndarray,
-    m_climb_ratio: float = 1.0,
-) -> np.ndarray:
-    """Calculates required OEI 2nd segment climb thrust loading T/G [Strohmayer - Flugzeugentwurf 2 | p. 86] [-].
-
-    Args:
-        n_engines: Number of engines n [-].
-        gamma_min_oei: Minimum climb gradient with one engine inoperative [-].
-        eps: Inverse glide ratio in climb eps = c_W / c_A [-].
-        wing_loading: Wing loading array m_0 / S [kg/m^2].
-        m_climb_ratio: Ratio of climb mass to take-off mass m_climb / m_0 [-] (defaults to 1.0 for electric aircraft).
-
-    Returns:
-        Required OEI climb thrust loading array T/G [-].
-    """
-    return (
-        m_climb_ratio
-        * n_engines
-        / (n_engines - 1)
-        * (gamma_min_oei + eps)
-        * np.ones_like(wing_loading)
-    )
-
-
-def calc_cruise_thrust_loading(
-    thrust_ratio: float | np.ndarray,
-    c_w0: float,
-    q_cruise: SiValue,
-    aspect_ratio: float,
-    oswald_factor: float,
-    wing_loading: np.ndarray,
-    m_cruise_ratio: float = 1.0,
-) -> np.ndarray:
-    """Calculates required cruise thrust loading T/G as a function of wing loading [Strohmayer - Flugzeugentwurf 2 | p. 92] [-].
-
-    Args:
-        thrust_ratio: Ratio of maximum take-off thrust to cruise thrust F_max / F_cr [-] (scalar or array).
-        c_w0: Zero-lift drag coefficient c_W0 [-].
-        q_cruise: Dynamic pressure in cruise [Pa].
-        aspect_ratio: Wing aspect ratio Lambda [-].
-        oswald_factor: Oswald efficiency factor e [-].
-        wing_loading: Wing loading array m_0 / S [kg/m^2].
-        m_cruise_ratio: Ratio of cruise mass to take-off mass m_cr / m_0 [-] (defaults to 1.0 for electric aircraft).
-
-    Returns:
-        Required cruise thrust loading array T/G [-].
-    """
-    return thrust_ratio * (
-        c_w0 * q_cruise / (wing_loading * GRAVITY)
-        + wing_loading
-        * GRAVITY
-        / (q_cruise * np.pi * aspect_ratio * oswald_factor)
-        * m_cruise_ratio**2
-    )
-
-
-def calc_takeoff_safety_speed(
-    wing_loading: np.ndarray,
-    rho_takeoff: SiValue,
-    c_a_max_to: float,
-) -> np.ndarray:
-    """Calculates take-off safety speed v_2 = 1.2 * v_S,TO as a function of wing loading [m/s].
-
-    Args:
-        wing_loading: Wing loading array m_0 / S [kg/m^2].
-        rho_takeoff: Air density at take-off conditions [kg/m^3].
-        c_a_max_to: Maximum take-off lift coefficient c_A,max,TO [-].
-
-    Returns:
-        Take-off safety speed array v_2 [m/s].
-    """
-    v_stall_to = np.sqrt(2.0 * wing_loading * GRAVITY / (rho_takeoff * c_a_max_to))
-    return 1.2 * v_stall_to
-
-
-def calc_power_loading_from_thrust_loading(
-    thrust_loading: np.ndarray,
-    speed: np.ndarray | SiValue,
-    eta_prop: float,
-) -> np.ndarray:
-    """Converts thrust loading T/G [-] to specific shaft power P / m_0 [W/kg].
-
-    Args:
-        thrust_loading: Thrust-to-weight ratio T/G [-].
-        speed: True airspeed [m/s] (array or scalar).
-        eta_prop: Propeller efficiency at the given flight condition [-].
-
-    Returns:
-        Specific shaft power array P / m_0 [W/kg].
-    """
-    return thrust_loading * GRAVITY * speed / eta_prop
-
-
-def calc_thrust_loading_from_power_loading(
-    power_loading: np.ndarray | SiValue | float,
-    speed: np.ndarray | SiValue,
-    eta_prop: float,
-) -> np.ndarray:
-    """Converts specific shaft power P / m_0 [W/kg] to thrust loading T/G [-].
-
-    Args:
-        power_loading: Specific shaft power P / m_0 [W/kg].
-        speed: True airspeed [m/s] (array or scalar).
-        eta_prop: Propeller efficiency at the given flight condition [-].
-
-    Returns:
-        Thrust-to-weight ratio T/G [-].
-    """
-    return np.asarray(power_loading * eta_prop / (GRAVITY * speed))
-
-
-def calc_landing_wing_loading(
-    l_ldg: SiValue,
-    rho_takeoff: SiValue,
-    c_a_max_l: float,
-    mlw_ratio: float = 1.0,
-) -> SiValue:
-    """Calculates maximum allowable wing loading from landing field length [Strohmayer - Flugzeugentwurf 2 | p. 106] [kg/m^2].
-
-    Args:
-        l_ldg: Available landing field length [m].
-        rho_takeoff: Air density at take-off conditions [kg/m^3].
-        c_a_max_l: Maximum landing lift coefficient c_A,max,L [-].
-        mlw_ratio: Ratio of take-off mass to maximum landing mass m_0 / m_MLW [-] (defaults to 1.0 for electric aircraft).
-
-    Returns:
-        Maximum allowable wing loading for landing [kg/m^2].
-    """
-    l_A = SiValue(
-        183.0, "m"
-    )  # CS-23 standard air distance over 50 ft obstacle (600 ft)
-    A = 1.0  # CS-23 standard braking factor (wheel brakes only)
-    return SiValue(
-        mlw_ratio
-        * (l_ldg - l_A)
-        * (rho_takeoff / RHO_0)
-        * c_a_max_l
-        / (0.51 * A * GRAVITY),
-        "kg/m^2",
-    )
 
 
 class SizingDiagram:
@@ -219,9 +42,9 @@ class SizingDiagram:
         self,
         constraints: Constraints | None = None,
         design: DesignParameters | None = None,
-        ref: ReferenceAircraft | None = None,
         mode: SizingMode = "thrust",
         mtom: SiValue | None = None,
+        aero: AerodynamicDesign | None = None,
     ) -> None:
         if mode not in ("thrust", "power"):
             raise ValueError(f"Unsupported sizing mode: {mode!r}")
@@ -229,12 +52,17 @@ class SizingDiagram:
         # TODO remove inline loader
         self.constraints = constraints or load_constraints()
         self.design = design or load_design_parameters()
-        self.ref = ref or load_reference_aircraft()
         self.mode: SizingMode = mode
         self.mtom: SiValue = (
             mtom
             if mtom is not None
             else self.design.initialSizing.maximumTakeOffMass.si
+        )
+        self.aero = aero
+        self.c_d0: float = (
+            aero.zero_lift_drag_coefficient
+            if aero is not None
+            else self.design.initialSizing.zeroLiftDragCoefficient
         )
 
         self._load_parameters()
@@ -251,9 +79,13 @@ class SizingDiagram:
         self.n_engines = int(propulsion.numberOfEngines)
         self.h_cruise = mission.cruiseAltitude.si
         self.v_cruise = mission.cruiseSpeedTAS.si
-        self.c_a_max_to = self.design.wing.maxTakeOffLiftCoefficient
-        self.c_a_max_l = self.design.wing.maxLandingLiftCoefficient
-        self.aspect_ratio = self.design.wing.aspectRatio
+        self.c_l_max_to = self.design.wing.maxTakeOffLiftCoefficient
+        self.c_l_max_l = self.design.wing.maxLandingLiftCoefficient
+        self.aspect_ratio = (
+            self.aero.wing.aspect_ratio
+            if self.aero is not None
+            else self.design.wing.aspectRatio
+        )
         self.power_ratio = (
             propulsion.engineTakeOffPower.si / propulsion.engineMaxContinousPower.si
         )
@@ -272,38 +104,48 @@ class SizingDiagram:
         """Evaluates vertical wing-loading limits and initial climb glide ratio."""
         self.wing_loadings = np.linspace(5, 600, 8000)
         self.x_stall = calc_stall_wing_loading(
-            self.c_a_max_l, RHO_0, self.constraints.cs23.maxStallSpeed.si
+            self.c_l_max_l, RHO_0, self.constraints.cs23.maxStallSpeed.si
         )
         self.x_landing = calc_landing_wing_loading(
             self.constraints.performance.landingFieldLengthMax.si,
             self.rho_takeoff,
-            self.c_a_max_l,
+            self.c_l_max_l,
         )
         self.limiting_wing_loading = (
             "stall" if self.x_stall < self.x_landing else "landing"
         )
 
-        # Evaluate cruise L/D from polar at limiting wing loading
-        x_lim = float(min(self.x_stall, self.x_landing))
-        c_l_cruise = calc_cruise_lift_coefficient(x_lim, self.v_cruise, self.h_cruise)
-        self.l_d_cruise = self.ref.lift_to_drag_from_polar(c_l_cruise)
-        self.eps = 1.0 / self.l_d_cruise
+        # Evaluate cruise L/D from active aero state or initialSizing estimate
+        self.l_d_cruise = (
+            self.aero.lift_to_drag_cruise
+            if self.aero is not None
+            else self.design.initialSizing.liftToDragRatioCruise
+        )
+        self.eps_climb = calc_oei_climb_drag_to_lift(
+            c_d0_clean=self.c_d0,
+            c_l_max_to=self.c_l_max_to,
+            aspect_ratio=self.aspect_ratio,
+            oswald_factor=self.design.aerodynamics.oswaldFactor,
+            delta_c_d0_climb=self.design.aerodynamics.takeOffClimbDragIncrement,
+            delta_e_climb=self.design.aerodynamics.takeOffClimbOswaldDelta,
+        )
+        self.l_d_climb = 1.0 / self.eps_climb
 
     def _calc_constraint_curves(self) -> None:
         """Computes take-off, OEI climb, and cruise constraint curves for the active mode."""
         y_to_thrust = calc_takeoff_thrust_loading(
             self.n_engines,
-            self.c_a_max_to,
+            self.c_l_max_to,
             self.rho_takeoff,
             self.constraints.performance.takeOffFieldLengthMax.si,
             self.wing_loadings,
         )
         y_climb_thrust = calc_oei_climb_thrust_loading(
-            self.n_engines, self.gamma_min_oei, self.eps, self.wing_loadings
+            self.n_engines, self.gamma_min_oei, self.eps_climb, self.wing_loadings
         )
         y_cruise_thrust_req = calc_cruise_thrust_loading(
             1.0,
-            self.ref.zero_lift_drag_coefficient,
+            self.c_d0,
             self.q_cruise,
             self.aspect_ratio,
             self.design.aerodynamics.oswaldFactor,
@@ -311,7 +153,7 @@ class SizingDiagram:
         )
 
         v_2 = calc_takeoff_safety_speed(
-            self.wing_loadings, self.rho_takeoff, self.c_a_max_to
+            self.wing_loadings, self.rho_takeoff, self.c_l_max_to
         )
         self.thrust_ratio = (
             self.power_ratio
@@ -374,11 +216,6 @@ class SizingDiagram:
             )
         self.design_point = (self.wing_loadings[idx], self.y_req[idx])
         self.design_thrust_ratio = float(self.thrust_ratio[idx])
-
-        c_l_cruise = calc_cruise_lift_coefficient(
-            self.design_point[0], self.v_cruise, self.h_cruise
-        )
-        self.l_d_cruise = self.ref.lift_to_drag_from_polar(c_l_cruise)
 
         constraints_names = ["take-off", "OEI climb", "cruise"]
         self.active_constraint = constraints_names[

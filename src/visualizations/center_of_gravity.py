@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 import matplotlib.pyplot as plt
 
 if TYPE_CHECKING:
-    from cog import CenterOfGravity
+    from analysis.center_of_gravity import CenterOfGravity
 
 
 def print_cog_summary(cog: CenterOfGravity, label: str = "Electric Aircraft") -> None:
@@ -37,6 +37,7 @@ def print_cog_summary(cog: CenterOfGravity, label: str = "Electric Aircraft") ->
     states = [
         cog.oem_state,
         cog.zero_payload_state,
+        cog.mission_takeoff_state,
         cog.mtom_state,
         cog.extreme_state("forward"),
         cog.extreme_state("aft"),
@@ -69,13 +70,10 @@ def plot_cog_excursion(cog: CenterOfGravity, label: str = "Electric Aircraft") -
         f"Center of Gravity & Loading Diagram — {label}", fontsize=13, fontweight="bold"
     )
 
-    fwd = cog.loading_curve("forward")
-    aft = cog.loading_curve("aft")
-
-    fwd_mac = [s.mac_fraction * 100.0 for s in fwd]
-    fwd_m = [s.mass for s in fwd]
-    aft_mac = [s.mac_fraction * 100.0 for s in aft]
-    aft_m = [s.mass for s in aft]
+    fwd_design = cog.loading_curve("forward", "design")
+    aft_design = cog.loading_curve("aft", "design")
+    fwd_struct = cog.loading_curve("forward", "structural")
+    aft_struct = cog.loading_curve("aft", "structural")
 
     ax_load.axvspan(
         15.0,
@@ -90,40 +88,46 @@ def plot_cog_excursion(cog: CenterOfGravity, label: str = "Electric Aircraft") -
         25.0, color="#7f8c8d", linestyle=":", lw=1.2, label="25% MAC (Aero Center)"
     )
 
-    (line_fwd,) = ax_load.plot(
-        fwd_mac,
-        fwd_m,
-        "-o",
-        color="#2980b9",
-        markersize=5,
-        lw=1.8,
-        label="Front-to-Back Loading",
-    )
-    (line_aft,) = ax_load.plot(
-        aft_mac,
-        aft_m,
-        "-s",
-        color="#e67e22",
-        markersize=5,
-        lw=1.8,
-        label="Back-to-Front Loading",
-    )
+    curve_specs = [
+        (fwd_design, "-o", "#2980b9", 5, 1.8, "Design: Front-to-Back"),
+        (aft_design, "-s", "#e67e22", 5, 1.8, "Design: Back-to-Front"),
+        (fwd_struct, "--o", "#1f4e79", 4, 1.5, "Structural: Front-to-Back"),
+        (aft_struct, "--s", "#a04000", 4, 1.5, "Structural: Back-to-Front"),
+    ]
+    curve_artists = []
+    for states, fmt, color, msize, lwidth, curve_label in curve_specs:
+        (artist,) = ax_load.plot(
+            [s.mac_fraction * 100.0 for s in states],
+            [s.mass for s in states],
+            fmt,
+            color=color,
+            markersize=msize,
+            lw=lwidth,
+            label=curve_label,
+        )
+        curve_artists.append((artist, states))
 
     empty = cog.zero_payload_state
+    mission_tom = cog.mission_takeoff_state
     mtom = cog.mtom_state
     most_fwd = cog.extreme_state("forward")
     most_aft = cog.extreme_state("aft")
 
     ax_load.scatter(
-        [empty.mac_fraction * 100.0, mtom.mac_fraction * 100.0],
-        [empty.mass, mtom.mass],
-        color=["#8e44ad", "#c0392b"],
+        [
+            empty.mac_fraction * 100.0,
+            mission_tom.mac_fraction * 100.0,
+            mtom.mac_fraction * 100.0,
+        ],
+        [empty.mass, mission_tom.mass, mtom.mass],
+        color=["#8e44ad", "#16a085", "#c0392b"],
         s=90,
         zorder=5,
     )
     for label_text, state, offset, ha, color, use_arrow in (
         ("Empty + Bat", empty, (10, -10), "left", "#8e44ad", False),
-        ("MTOM", mtom, (10, -10), "left", "#c0392b", False),
+        ("Mission TOM", mission_tom, (-10, -16), "right", "#16a085", False),
+        ("Structural MTOM", mtom, (10, 2), "left", "#c0392b", False),
         (f"Most Fwd: {most_fwd.name}", most_fwd, (14, 6), "left", "#1f618d", True),
         (f"Most Aft: {most_aft.name}", most_aft, (-14, 6), "right", "#a04000", True),
     ):
@@ -212,7 +216,7 @@ def plot_cog_excursion(cog: CenterOfGravity, label: str = "Electric Aircraft") -
         changed = False
         if event.inaxes == ax_load:
             matched = False
-            for artist, states in ((line_fwd, fwd), (line_aft, aft)):
+            for artist, states in curve_artists:
                 hit, info = artist.contains(event)
                 if hit and info.get("ind"):
                     idx = info["ind"][0]
@@ -251,9 +255,7 @@ def plot_cog_excursion(cog: CenterOfGravity, label: str = "Electric Aircraft") -
                 comp = comps[idx]
                 tooltip_comp.xy = (comp.x_cg, idx)
                 tooltip_comp.set_text(
-                    f"{comp.name}\n"
-                    f"Mass: {comp.mass:.1f}\n"
-                    f"x_CG: {comp.x_cg:.2f}"
+                    f"{comp.name}\nMass: {comp.mass:.1f}\nx_CG: {comp.x_cg:.2f}"
                 )
                 tooltip_comp.set_visible(True)
                 changed = True
