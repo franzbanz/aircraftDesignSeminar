@@ -45,7 +45,8 @@ class DesignEmpennageParameters:
     """Empennage sizing parameters."""
 
     massMethod: str
-    maxHorizontalVolumeCoefficient: UnitValue
+    horizontalVolumeCoefficient: UnitValue | str
+    verticalVolumeCoefficient: UnitValue | str
     technologyFactor: UnitValue
     horizontalTailAspectRatio: UnitValue
     verticalTailAspectRatio: UnitValue

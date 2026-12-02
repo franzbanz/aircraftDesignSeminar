@@ -19,7 +19,7 @@ from formulas.mass import (
 if TYPE_CHECKING:
     from analysis.reference_aircraft import ReferenceAircraft
     from components.wing import WingDesign
-    from data import DesignParameters
+    from data import DesignParameters, UnitValue
 
 
 class EmpennageDesign:
@@ -35,12 +35,30 @@ class EmpennageDesign:
         self.ref = ref
         self.wing = wing
 
+    @staticmethod
+    def _resolve_volume_coefficient(
+        setting: UnitValue | str,
+        reference_value: float,
+        field_name: str,
+    ) -> float:
+        """Resolves a tailplane volume coefficient from 'reference' or an explicit value."""
+        if setting == "reference":
+            return reference_value
+        if isinstance(setting, str):
+            msg = (
+                f"Unknown {field_name}: '{setting}'. "
+                "Expected 'reference' or a [value, ''] pair."
+            )
+            raise ValueError(msg)
+        return setting
+
     @property
     def horizontal_tail_area(self) -> SiValue:
         """Horizontal tailplane area S_HTP scaled via volume coefficient [m^2]."""
-        c_ht = min(
+        c_ht = self._resolve_volume_coefficient(
+            self.design.empennage.horizontalVolumeCoefficient,
             self.ref.horizontal_tail_volume_coefficient,
-            self.design.empennage.maxHorizontalVolumeCoefficient,
+            "horizontalVolumeCoefficient",
         )
         r_h = self.ref.horizontal_tail_lever_arm.si
         return calc_horizontal_tail_area(
@@ -50,7 +68,11 @@ class EmpennageDesign:
     @property
     def vertical_tail_area(self) -> SiValue:
         """Vertical tailplane area S_VTP scaled via volume coefficient [m^2]."""
-        c_vt = self.ref.vertical_tail_volume_coefficient
+        c_vt = self._resolve_volume_coefficient(
+            self.design.empennage.verticalVolumeCoefficient,
+            self.ref.vertical_tail_volume_coefficient,
+            "verticalVolumeCoefficient",
+        )
         r_v = self.ref.vertical_tail_lever_arm.si
         return calc_vertical_tail_area(c_vt, r_v, self.wing.area, self.wing.span)
 

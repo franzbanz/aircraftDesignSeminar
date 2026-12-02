@@ -34,8 +34,9 @@
   "empennage": {
     // "transport" or "small" (v_D < 250 kts)
     "massMethod": "transport",
-    // the reference aircraft has a very high coefficient, the reference table [Strohmayer I | p. 213] has a maximum value of 1.0
-    "maxHorizontalVolumeCoefficient": [1.0, ""],
+    // "reference" or [value, ""] (future: "stability"); Twin-Turboprop values [Strohmayer - Flugzeugentwurf 1 | p. 213, p. 218]
+    "horizontalVolumeCoefficient": [0.9, ""],
+    "verticalVolumeCoefficient": [0.08, ""],
     // Composite technology factor (0.83-0.88 for CFRP; Raymer Table 15.4, p. 580)
     "technologyFactor": [0.88, ""],
     "horizontalTailAspectRatio": [4.5, ""],
