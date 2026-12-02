@@ -341,20 +341,41 @@ class FuselageDesign:
         rows.append((3, SiValue(x_first_row + (rear_door_idx + 1.5) * pitch, "m")))
         return rows
 
-    @property
-    def payload_cog(self) -> SiValue:
-        """Combined CG of seated passengers and luggage [m]."""
-        total_per_pax = self.constraints.payload.weightPerPassenger.si
-        luggage_per_pax = self.design.mission.baggageMassPerPassenger.si
-        seat_per_pax = total_per_pax - luggage_per_pax
+    def _calc_payload_cog(
+        self, total_per_pax: SiValue, passenger_mass: SiValue
+    ) -> SiValue:
+        """Combined CG of seated passengers and remainder luggage [m]."""
+        luggage_per_pax = total_per_pax - passenger_mass
+        if luggage_per_pax < 0:
+            msg = (
+                f"Passenger mass ({passenger_mass}) exceeds total payload per "
+                f"passenger ({total_per_pax})."
+            )
+            raise ValueError(msg)
 
         pax_moment = sum(
-            count * seat_per_pax * x_row for count, x_row in self.passenger_rows
+            count * passenger_mass * x_row for count, x_row in self.passenger_rows
         )
         total_pax = sum(count for count, _ in self.passenger_rows)
         luggage_moment = total_pax * luggage_per_pax * self.baggage.x_cg
         total_payload = total_pax * total_per_pax
         return SiValue((pax_moment + luggage_moment) / total_payload, "m")
+
+    @property
+    def payload_cog(self) -> SiValue:
+        """Combined CG of nominal design payload (seated PAX + luggage) [m]."""
+        return self._calc_payload_cog(
+            self.constraints.payload.weightPerPassenger.si,
+            self.design.mission.passengerMass.si,
+        )
+
+    @property
+    def structural_payload_cog(self) -> SiValue:
+        """Combined CG of maximum structural payload (seated PAX + luggage) [m]."""
+        return self._calc_payload_cog(
+            self.constraints.payload.maxStructuralPayloadPerPassenger.si,
+            self.design.mission.structuralPassengerMass.si,
+        )
 
     @property
     def drag_area(self) -> SiValue:

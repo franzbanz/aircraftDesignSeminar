@@ -107,7 +107,8 @@ class DesignMissionParameters:
     cruiseSpeedTAS: UnitValue
     cruiseAltitude: UnitValue
     numberOfPassengers: UnitValue
-    baggageMassPerPassenger: UnitValue
+    passengerMass: UnitValue
+    structuralPassengerMass: UnitValue
 
 
 @dataclass(frozen=True)

@@ -14,6 +14,8 @@ from data import SiValue
 if TYPE_CHECKING:
     from analysis.aircraft import BatteryAircraft
 
+PayloadCase = Literal["design", "structural"]
+
 
 @dataclass(frozen=True)
 class ComponentCG:
@@ -112,14 +114,14 @@ class CenterOfGravity:
 
     @property
     def components(self) -> list[ComponentCG]:
-        """Full aircraft component mass and CG breakdown at MTOM."""
+        """Full aircraft component mass and CG breakdown at structural MTOM."""
         return [
             *self.empty_components,
             ComponentCG("Battery Pack", self.aircraft.mass.battery, self.x_battery_cg),
             ComponentCG(
                 f"Payload ({self.aircraft.fuselage.n_pax} PAX + Luggage)",
-                self.aircraft.mass.payload,
-                self.aircraft.fuselage.payload_cog,
+                self.aircraft.mass.max_structural_payload,
+                self.aircraft.fuselage.structural_payload_cog,
             ),
         ]
 
@@ -159,18 +161,57 @@ class CenterOfGravity:
         )
 
     @property
+    def mission_takeoff_state(self) -> LoadingState:
+        """Design mission full payload state (OEM + Battery + nominal PAX + Luggage)."""
+        return self._state_from(
+            "Mission TOM (Design Payload)",
+            [
+                *self.empty_components,
+                ComponentCG(
+                    "Battery Pack", self.aircraft.mass.battery, self.x_battery_cg
+                ),
+                ComponentCG(
+                    f"Payload ({self.aircraft.fuselage.n_pax} PAX + Luggage)",
+                    self.aircraft.mass.payload,
+                    self.aircraft.fuselage.payload_cog,
+                ),
+            ],
+        )
+
+    @property
     def mtom_state(self) -> LoadingState:
-        """Full payload state (MTOM = OEM + Battery + 19 PAX + Luggage)."""
-        return self._state_from("MTOM (Full Payload)", self.components)
+        """Structural MTOM full payload state (OEM + Battery + max structural payload)."""
+        return self._state_from("Structural MTOM (Max Payload)", self.components)
+
+    def _payload_split(
+        self, payload_case: PayloadCase
+    ) -> tuple[SiValue, SiValue, SiValue]:
+        """Returns (total_per_pax, seat_mass, luggage_per_pax) for the selected payload case."""
+        ac = self.aircraft
+        if payload_case == "design":
+            total_per_pax = ac.constraints.payload.weightPerPassenger.si
+            seat_mass = ac.design.mission.passengerMass.si
+        else:
+            total_per_pax = ac.constraints.payload.maxStructuralPayloadPerPassenger.si
+            seat_mass = ac.design.mission.structuralPassengerMass.si
+
+        luggage_per_pax = SiValue(total_per_pax - seat_mass, "kg")
+        if luggage_per_pax < 0:
+            msg = (
+                f"Passenger mass ({seat_mass}) exceeds {payload_case} payload per "
+                f"passenger ({total_per_pax})."
+            )
+            raise ValueError(msg)
+        return total_per_pax, seat_mass, luggage_per_pax
 
     def loading_curve(
-        self, direction: Literal["forward", "aft"] = "forward"
+        self,
+        direction: Literal["forward", "aft"] = "forward",
+        payload_case: PayloadCase = "design",
     ) -> list[LoadingState]:
         """Generates progressive front-to-back or back-to-front loading excursion."""
         fuse = self.aircraft.fuselage
-        total_per_pax = self.aircraft.constraints.payload.weightPerPassenger.si
-        luggage_per_pax = self.aircraft.design.mission.baggageMassPerPassenger.si
-        seat_mass = SiValue(total_per_pax - luggage_per_pax, "kg")
+        _, seat_mass, luggage_per_pax = self._payload_split(payload_case)
         total_luggage = SiValue(fuse.n_pax * luggage_per_pax, "kg")
 
         bag = fuse.baggage
@@ -223,9 +264,23 @@ class CenterOfGravity:
                 _append(bay, bay.name)
         return states
 
-    def extreme_state(self, direction: Literal["forward", "aft"]) -> LoadingState:
-        """Forward-most or aft-most CoG across all loading scenarios."""
-        states = self.loading_curve("forward") + self.loading_curve("aft")
+    def extreme_state(
+        self,
+        direction: Literal["forward", "aft"],
+        payload_case: PayloadCase | Literal["all"] = "all",
+    ) -> LoadingState:
+        """Forward-most or aft-most CoG across the selected loading scenarios."""
+        cases: tuple[PayloadCase, ...] = (
+            ("design", "structural") if payload_case == "all" else (payload_case,)
+        )
+        states = [
+            state
+            for case in cases
+            for d in ("forward", "aft")
+            for state in self.loading_curve(
+                "forward" if d == "forward" else "aft", case
+            )
+        ]
         selector = min if direction == "forward" else max
         return selector(states, key=lambda s: s.mac_fraction)
 

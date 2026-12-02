@@ -93,7 +93,9 @@
     "cruiseSpeedTAS": [170, "kts"],
     "cruiseAltitude": [10000, "ft"],
     "numberOfPassengers": [19, ""],
-    "baggageMassPerPassenger": [15, "kg"]
+    // min. 77 kg: CS 23.2100 (Amdt. 6, ASTM F3082) / CS 23.25 (Amdt. 4)
+    "passengerMass": [77, "kg"],
+    "structuralPassengerMass": [82, "kg"]
   },
   "assumptions": {
     "limitLoad": [3.0, ""]
