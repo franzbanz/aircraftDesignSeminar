@@ -1,0 +1,124 @@
+{
+  "parameters": [
+    {
+      "label": "Cruise L/D (+1.0)",
+      "path": "design.aerodynamics.liftToDragRatioCruise",
+      "step": 1.0,
+      "mode": "abs",
+      "sweep": [-2.0, 2.0, 1.0]
+    },
+    {
+      "label": "Electric Efficiency (+2% pts)",
+      "path": "design.propulsion.etaElectric",
+      "step": 0.02,
+      "mode": "abs",
+      "sweep": [-0.04, 0.04, 0.02]
+    },
+    {
+      "label": "Wing Tech Factor (-0.05)",
+      "path": "design.wing.technologyFactor",
+      "step": -0.05,
+      "mode": "abs",
+      "sweep": [-0.05, 0.05, 0.05]
+    },
+    {
+      "label": "Fuselage Tech Factor (-0.05)",
+      "path": "design.fuselage.technologyFactor",
+      "step": -0.05,
+      "mode": "abs",
+      "sweep": [-0.05, 0.05, 0.05]
+    },
+    {
+      "label": "Empennage Tech Factor (-0.05)",
+      "path": "design.empennage.technologyFactor",
+      "step": -0.05,
+      "mode": "abs",
+      "sweep": [-0.05, 0.05, 0.05]
+    },
+    {
+      "label": "Landing CL_max (+0.20)",
+      "path": "design.wing.maxLandingLiftCoefficient",
+      "step": 0.20,
+      "mode": "abs",
+      "sweep": [-0.20, 0.20, 0.20]
+    },
+    {
+      "label": "Oswald Factor (+0.03)",
+      "path": "design.aerodynamics.oswaldFactor",
+      "step": 0.03,
+      "mode": "abs",
+      "sweep": [-0.03, 0.03, 0.03]
+    },
+    {
+      "label": "Engine Mass (-25 kg/eng)",
+      "path": "design.propulsion.engineMass",
+      "step": -25.0,
+      "mode": "abs",
+      "sweep": [-25.0, 25.0, 25.0]
+    },
+    {
+      "label": "Wing Aspect Ratio (+1.0)",
+      "path": "design.wing.aspectRatio",
+      "step": 1.0,
+      "mode": "abs",
+      "sweep": [-1.0, 1.0, 1.0]
+    },
+    {
+      "label": "Cruise Speed (-10 kts)",
+      "path": "design.mission.cruiseSpeedTAS",
+      "step": -10.0,
+      "mode": "abs",
+      "sweep": [-10.0, 10.0, 10.0]
+    },
+    {
+      "label": "Seat Pitch (+0.05 m)",
+      "path": "design.fuselage.seatPitch",
+      "step": 0.05,
+      "mode": "abs",
+      "sweep": [-0.05, 0.05, 0.05]
+    },
+    {
+      "label": "Mission Range (+20 NM)",
+      "path": "design.mission.range",
+      "step": 20.0,
+      "mode": "abs",
+      "sweep": [0.0, 40.0, 20.0]
+    },
+    {
+      "label": "Wing Battery Fraction (-0.25)",
+      "path": "design.wing.batteryWingMassFraction",
+      "step": -0.25,
+      "mode": "abs",
+      "sweep": [-0.50, 0.0, 0.25]
+    },
+    {
+      "label": "Flap Span End (+0.05)",
+      "path": "design.highLift.flapSpanEnd",
+      "step": 0.05,
+      "mode": "abs",
+      "sweep": [-0.05, 0.05, 0.05]
+    }
+  ],
+  "snowball": [
+    {
+      "label": "Wing (-1% Tech Factor)",
+      "paths": ["design.wing.technologyFactor"]
+    },
+    {
+      "label": "Fuselage (-1% Tech Factor)",
+      "paths": ["design.fuselage.technologyFactor"]
+    },
+    {
+      "label": "Empennage (-1% Tech Factor)",
+      "paths": ["design.empennage.technologyFactor"]
+    },
+    {
+      "label": "All Structure (-1% Tech Factor)",
+      "paths": [
+        "design.wing.technologyFactor",
+        "design.fuselage.technologyFactor",
+        "design.empennage.technologyFactor"
+      ]
+    }
+  ]
+}
