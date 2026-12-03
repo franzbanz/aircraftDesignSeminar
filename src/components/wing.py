@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from components.openvsp_model import OPENVSP_DIR, OpenVSPWingModel
+from components.openvsp_model import OpenVSPWingModel
 from data import SiValue
 from formulas.aerodynamics import calc_wing_drag_area
 from formulas.geometry import (
@@ -105,25 +105,14 @@ class WingDesign:
         self,
         output_path: Path | None = None,
         export_plot3d: Path | None = None,
-        vsp_dir: Path = OPENVSP_DIR,
     ) -> OpenVSPWingModel:
         """Exports the OpenVSP 3D wing model to ``.vsp3`` and Plot3D."""
-        model = (
-            self.openvsp_model
-            if vsp_dir == OPENVSP_DIR
-            else OpenVSPWingModel(
-                template_path=Path(self.design.wing.vspTemplate),
-                target_area=self.area,
-                target_span=self.span,
-                vsp_dir=vsp_dir,
-            )
-        )
-        model.export(
+        self.openvsp_model.export(
             output_path=output_path,
             export_plot3d=export_plot3d,
             root_le_x=self.root_le_x,
         )
-        return model
+        return self.openvsp_model
 
     @property
     def structural_wingspan(self) -> SiValue:

@@ -9,14 +9,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from data import SiValue
+from data import SiValue, resolve_tool_path
 
 if TYPE_CHECKING:
     from components.wing import WingDesign
 
-OPENVSP_DIR = Path(
-    r"C:\Users\maxen\Downloads\OpenVSP-3.57.1-win64-Python3.13\OpenVSP-3.57.1-win64"
-)
+OPENVSP_DIR: Path = resolve_tool_path("OPENVSP_DIR", "vsp", return_parent=True)
 _OPENVSP_SUBDIRS = ("openvsp", "openvsp_config", "degen_geom", "utilities")
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_VSP3_PATH = _PROJECT_ROOT / "output" / "wing.vsp3"
@@ -29,7 +27,7 @@ def load_openvsp(vsp_dir: Path = OPENVSP_DIR) -> Any:
     if not (vsp_python / "openvsp" / "openvsp" / "__init__.py").is_file():
         raise FileNotFoundError(
             f"OpenVSP Python bindings not found in '{vsp_python}'. "
-            "Update OPENVSP_DIR at the top of src/openvsp_model.py."
+            "Set OPENVSP_DIR in your environment or .env (see .env.example)."
         )
 
     for subdir in reversed(_OPENVSP_SUBDIRS):

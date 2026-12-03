@@ -1,6 +1,7 @@
 import json
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -8,8 +9,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-XFOIL = r"C:\Users\franz\Documents\Xfoil\xfoil.exe"
 DIR = Path(__file__).resolve().parent  # the scripts/ folder
+_SRC_DIR = DIR.parent / "src"
+if str(_SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(_SRC_DIR))
+
+from data import resolve_tool_path  # noqa: E402
+
+XFOIL = str(resolve_tool_path("XFOIL_PATH", "xfoil"))
 RESULTS = DIR / "xfoil_results"
 AIRFOILS = {"Airfoil A": DIR / "airfoils" / "airfoil_A.dat",
             "Airfoil B": DIR / "airfoils" / "airfoil_B.dat",
