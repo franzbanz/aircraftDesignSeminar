@@ -2,7 +2,9 @@
   "initialSizing": {
     "maximumTakeOffMass": [8618, "kg"],
     "zeroLiftDragCoefficient": [0.025, ""],
-    "liftToDragRatioCruise": [14.0, ""]
+    "liftToDragRatioCruise": [14.0, ""],
+    "maxTakeOffLiftCoefficient": [1.7, ""],
+    "maxLandingLiftCoefficient": [2.6, ""]
   },
   "aerodynamics": {
     // Baseline uses the reference aircraft cruise L/D (12.1)
@@ -101,5 +103,21 @@
   },
   "assumptions": {
     "limitLoad": [3.0, ""]
+  },
+  "highLift": {
+    "cleanWingClMax": [1.45, ""],
+    // Outer flap span fraction eta_a = y_out / (b/2); starts at fuselage side (Do 228: ~60-65%)
+    "flapSpanEnd": [0.60, ""],
+    "deltaCaMaxBasis": [1.66, ""],
+    "takeOff": {
+      "k1": [1.0, ""],
+      "k2": [0.68, ""],
+      "k3": [0.55, ""]
+    },
+    "landing": {
+      "k1": [1.0, ""],
+      "k2": [1.0, ""],
+      "k3": [1.0, ""]
+    }
   }
 }

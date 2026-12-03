@@ -94,38 +94,38 @@ def plot_sizing_diagram(
         diag.y_takeoff,
         color="#1f77b4",
         lw=2,
-        label=rf"Take-off field length $s_{{\mathrm{{TOFL}}}} \leq {diag.constraints.performance.takeOffFieldLengthMax:.0f}$ (F.8)",
+        label=rf"Take-off field length $s_{{\mathrm{{TOFL}}}} \leq {diag.constraints.performance.takeOffFieldLengthMax:.0f}$ ($C_{{L,\max,\mathrm{{TO}}}} = {diag.c_l_max_to:.2f}$)",
     )
     ax.plot(
         diag.wing_loadings,
         diag.y_climb,
         color="#ff7f0e",
         lw=2,
-        label=rf"Climb gradient OEI $\gamma_{{\mathrm{{OEI}}}} \geq {diag.gamma_min_oei * 100:.1f}\,\%$ (H.2)",
+        label=rf"Climb gradient OEI $\gamma_{{\mathrm{{OEI}}}} \geq {diag.gamma_min_oei * 100:.1f}\,\%$ ($C_{{L,\max,\mathrm{{TO}}}} = {diag.c_l_max_to:.2f}$)",
     )
     ax.plot(
         diag.wing_loadings,
         diag.y_cruise,
         color="#2ca02c",
         lw=2,
-        label=rf"Cruise speed $v_{{\mathrm{{cruise}}}} = {diag.design.mission.cruiseSpeedTAS:.1f}$ (I.1)",
+        label=rf"Cruise speed $v_{{\mathrm{{cruise}}}} = {diag.design.mission.cruiseSpeedTAS:.1f}$ ($L/D = {diag.l_d_cruise:.1f}$)",
     )
     ax.axvline(
         diag.x_stall,
         color="#d62728",
         lw=2,
         ls="--",
-        label=f"Stall speed $v_S \\leq {diag.constraints.cs23.maxStallSpeed:.0f}$ ({diag.x_stall:.1f})",
+        label=rf"Stall speed $v_S \leq {diag.constraints.cs23.maxStallSpeed:.0f}$ ($C_{{L,\max,\mathrm{{L}}}} = {diag.c_l_max_l:.2f}$)",
     )
     ax.axvline(
         diag.x_landing,
         color="#9467bd",
         lw=2,
         ls="--",
-        label=f"Landing field length $s_{{\\mathrm{{LDG}}}} \\leq {diag.constraints.performance.landingFieldLengthMax:.0f}$ ({diag.x_landing:.1f})",
+        label=rf"Landing field length $s_{{\mathrm{{LDG}}}} \leq {diag.constraints.performance.landingFieldLengthMax:.0f}$ ($C_{{L,\max,\mathrm{{L}}}} = {diag.c_l_max_l:.2f}$)",
     )
     max_power_label = (
-        rf"Installed max power $P_{{\mathrm{{TO,inst}}}} / m_0 = {diag.p_max_loading:.1f}$"
+        r"Installed max power $P_{\mathrm{TO,inst}} / m_0$"
         if diag.mode == "power"
         else rf"Installed max power $T_{{\max}}(v_2) / G$ ({diag.p_max_loading:.1f})"
     )
@@ -158,7 +158,7 @@ def plot_sizing_diagram(
         marker="*",
         markersize=14,
         color="black",
-        label=f"Design Point ({dp[0]:.1f} kg/m², {dp_y_str})",
+        label="Design Point",
     )
     ax.annotate(
         f"DP: ({dp[0]:.1f} kg/m², {dp_y_str})",

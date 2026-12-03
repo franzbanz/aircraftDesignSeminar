@@ -79,8 +79,20 @@ class SizingDiagram:
         self.n_engines = int(propulsion.numberOfEngines)
         self.h_cruise = mission.cruiseAltitude.si
         self.v_cruise = mission.cruiseSpeedTAS.si
-        self.c_l_max_to = self.design.wing.maxTakeOffLiftCoefficient
-        self.c_l_max_l = self.design.wing.maxLandingLiftCoefficient
+        if self.aero is not None:
+            self.c_l_max_to = self.aero.c_l_max_takeoff
+            self.c_l_max_l = self.aero.c_l_max_landing
+        else:
+            self.c_l_max_to = (
+                self.design.wing.maxTakeOffLiftCoefficient
+                if self.design.wing.maxTakeOffLiftCoefficient is not None
+                else self.design.initialSizing.maxTakeOffLiftCoefficient
+            )
+            self.c_l_max_l = (
+                self.design.wing.maxLandingLiftCoefficient
+                if self.design.wing.maxLandingLiftCoefficient is not None
+                else self.design.initialSizing.maxLandingLiftCoefficient
+            )
         self.aspect_ratio = (
             self.aero.wing.aspect_ratio
             if self.aero is not None

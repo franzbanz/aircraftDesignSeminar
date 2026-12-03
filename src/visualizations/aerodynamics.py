@@ -99,6 +99,21 @@ def print_aerodynamics_summary(
         f"C_D = {ref_cd_cr:.5f}, L/D = {ref_ld_cr:.2f}"
     )
     print(f"Electric (L/D)_max: {el_ld_max:.2f} at C_L = {el_cl_opt:.3f}")
+    hl = aero.high_lift
+    cl_clean = hl.design.highLift.cleanWingClMax
+    print("-" * 88)
+    print(
+        f"High-Lift (FE II): S_Wk/S = {hl.flapped_area_ratio:.3f} | "
+        f"Delta K = {hl.delta_k:.3f}"
+    )
+    print(
+        f"  Take-Off C_L,max: Clean {cl_clean:.2f} + Flaps {hl.delta_c_l_flaps_takeoff:.3f} "
+        f"= {hl.c_l_max_takeoff:.3f} (Active: {aero.c_l_max_takeoff:.3f})"
+    )
+    print(
+        f"  Landing  C_L,max: Clean {cl_clean:.2f} + Flaps {hl.delta_c_l_flaps_landing:.3f} "
+        f"= {hl.c_l_max_landing:.3f} (Active: {aero.c_l_max_landing:.3f})"
+    )
     print("=" * 88 + "\n")
 
 

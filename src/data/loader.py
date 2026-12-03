@@ -24,7 +24,9 @@ from data.design_parameters import (
     DesignAerodynamicParameters,
     DesignAssumptionsParameters,
     DesignEmpennageParameters,
+    DesignFlapSettingParameters,
     DesignFuselageParameters,
+    DesignHighLiftParameters,
     DesignInitialSizingParameters,
     DesignLandingGearParameters,
     DesignMissionParameters,
@@ -204,6 +206,14 @@ def load_design_parameters(path: Path | str | None = None) -> DesignParameters:
     file_path = Path(path) if path else _find_design_parameters_file()
     data = _load_json_with_comments(file_path)
 
+    high_lift_raw = _parameter_group(data["highLift"])
+    high_lift_raw["takeOff"] = instantiate_dataclass_with_extra_warning(
+        DesignFlapSettingParameters, _parameter_group(high_lift_raw["takeOff"])
+    )
+    high_lift_raw["landing"] = instantiate_dataclass_with_extra_warning(
+        DesignFlapSettingParameters, _parameter_group(high_lift_raw["landing"])
+    )
+
     return DesignParameters(
         initialSizing=instantiate_dataclass_with_extra_warning(
             DesignInitialSizingParameters, _parameter_group(data["initialSizing"])
@@ -231,6 +241,9 @@ def load_design_parameters(path: Path | str | None = None) -> DesignParameters:
         ),
         assumptions=instantiate_dataclass_with_extra_warning(
             DesignAssumptionsParameters, _parameter_group(data["assumptions"])
+        ),
+        highLift=instantiate_dataclass_with_extra_warning(
+            DesignHighLiftParameters, high_lift_raw
         ),
     )
 
