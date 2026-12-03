@@ -17,21 +17,16 @@ def print_directional_stability_summary(
     stability: DirectionalStabilityAnalyzer,
 ) -> None:
     """Prints directional static stability C_n_beta and OEI VTP sizing results."""
-    ac = stability.aircraft
-    stab = ac.design.stability.directional
+    inp = stability.inputs
+    stab = inp.stability_params
 
     dir_ok = (stability.c_n_beta_total >= stab.minDirectionalStability - 1e-4) and (
         stability.current_vtp_area >= stability.required_vtp_area - 1e-3
     )
     dir_status = "OK" if dir_ok else "OUT OF BOUNDS"
-    sizing_label = (
-        "Stability-Sized"
-        if ac.design.empennage.verticalVolumeCoefficient == "stability"
-        else "Volume-Scaled"
-    )
 
     print("\n" + "=" * 86)
-    print("                 DIRECTIONAL STABILITY & OEI CONTROL (SLW / VTP)")
+    print(f"    DIRECTIONAL STABILITY & OEI CONTROL — {inp.label.upper()}")
     print("=" * 86)
     print(f"VTP Lift-Curve Slope (C_L_a,V):      {stability.c_l_alpha_vtp:.3f} /rad")
     print(
@@ -50,21 +45,21 @@ def print_directional_stability_summary(
         f"-> {stability.required_vtp_area:.2f}"
     )
     print(
-        f"Current S_VT ({sizing_label}):       "
+        f"Current S_VT ({inp.sizing_label}):       "
         f"{stability.current_vtp_area:.2f} (c_VT={stability.current_c_vt:.4f} vs "
-        f"Ref {ac.ref.vertical_tail_volume_coefficient:.4f}) -> [{dir_status}]"
+        f"Ref {inp.ref_c_vt:.4f}) -> [{dir_status}]"
     )
     print("=" * 86 + "\n")
 
 
 def plot_directional_stability(stability: DirectionalStabilityAnalyzer) -> None:
     """Plots required vertical tail area S_V versus lever arm r_V."""
-    ac = stability.aircraft
-    stab = ac.design.stability.directional
+    inp = stability.inputs
+    stab = inp.stability_params
 
     fig, ax = plt.subplots(figsize=(8.5, 6.0))
 
-    r_v_cur = ac.design.empennage.verticalTailLeverArm.si
+    r_v_cur = inp.vtp_lever_arm
     r_v_grid = np.linspace(max(4.5, r_v_cur - 3.0), r_v_cur + 2.5, 80)
     sv_stab_list = []
     sv_oei_list = []
@@ -108,18 +103,13 @@ def plot_directional_stability(stability: DirectionalStabilityAnalyzer) -> None:
         ls="--",
         label="Governing Minimum $S_V$",
     )
-    sizing_label = (
-        "Stability-Sized"
-        if ac.design.empennage.verticalVolumeCoefficient == "stability"
-        else "Volume-Scaled"
-    )
     ax.scatter(
         [r_v_cur],
         [stability.current_vtp_area],
         color="#2c3e50",
         s=75,
         zorder=5,
-        label=f"Current {sizing_label} $S_{{VT}}$ ({stability.current_vtp_area:.2f} @ {r_v_cur:.2f})",
+        label=f"Current {inp.sizing_label} $S_{{VT}}$ ({stability.current_vtp_area:.2f} @ {r_v_cur:.2f})",
     )
     ax.scatter(
         [r_v_cur],
@@ -131,15 +121,16 @@ def plot_directional_stability(stability: DirectionalStabilityAnalyzer) -> None:
         label=f"Required Minimum $S_{{VT}}$ ({stability.required_vtp_area:.2f})",
     )
     ax.axhline(
-        ac.ref.data.dimensions.verticalTailArea.si,
+        inp.ref_vtp_area,
         color="#7f8c8d",
         ls=":",
         lw=1.5,
-        label=f"Do 228 Reference $S_{{VT}}$ ({ac.ref.data.dimensions.verticalTailArea.si:.1f})",
+        label=f"Do 228 Reference $S_{{VT}}$ ({inp.ref_vtp_area:.1f})",
     )
 
     ax.set_title(
-        "SLW Sizing (Directional Stability & OEI Yaw Control)", fontweight="bold"
+        f"SLW Sizing (Directional Stability & OEI Yaw Control) — {inp.label}",
+        fontweight="bold",
     )
     ax.set_xlabel("Vertical Tail Lever Arm $r_V$ [m]")
     ax.set_ylabel("Vertical Tail Area $S_V$ [$m^2$]")

@@ -92,6 +92,8 @@
     // measured from 3-view (c_tip / c_root = 1.23 m / 2.73 m)
     "verticalTailTaperRatio": [0.45, ""],
     // sideview ~ 2*27.50m^2 + topview ~ 2*21.0m^2
-    "fuselageWettedArea": [97, "m^2"]
+    "fuselageWettedArea": [97, "m^2"],
+    // half of 5.07 m engine-to-engine spacing (from CAD)
+    "engineSpanwisePosition": [2.535, "m"]
   }
 }

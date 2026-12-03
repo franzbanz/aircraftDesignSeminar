@@ -11,6 +11,7 @@ import math
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from analysis.directional_stability import DirectionalStabilityAnalyzer
 from data import SiValue
 from data.loader import load_reference_aircraft_data
 from data.reference_aircraft import ReferenceAircraftData
@@ -331,6 +332,11 @@ class ReferenceAircraft:
     def systems_calibration_factor(self) -> float:
         """Calibration factor for systems mass estimation [-]."""
         return self.data.mass.systems / self.systems_estimated_mass
+
+    @property
+    def directional_stability(self) -> DirectionalStabilityAnalyzer:
+        """Directional static stability and OEI VTP sizing analyzer."""
+        return DirectionalStabilityAnalyzer.from_reference(self)
 
 
 def load_reference_aircraft(

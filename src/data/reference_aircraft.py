@@ -83,6 +83,7 @@ class ReferenceAssumptionsParameters:
     horizontalTailTaperRatio: UnitValue
     verticalTailTaperRatio: UnitValue
     fuselageWettedArea: UnitValue
+    engineSpanwisePosition: UnitValue
 
 
 @dataclass(frozen=True)

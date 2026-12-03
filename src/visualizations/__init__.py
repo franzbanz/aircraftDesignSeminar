@@ -104,6 +104,7 @@ def interactive_plot_menu(
         elif choice in ("9", "dir", "stability", "slw", "vtp"):
             print("Opening Directional Stability & OEI Control Analysis...")
             print_directional_stability_summary(aircraft.directional_stability)
+            print_directional_stability_summary(ref_aircraft.directional_stability)
             plot_directional_stability(aircraft.directional_stability)
         elif choice in ("a", "all"):
             print("Opening all diagrams sequentially...")

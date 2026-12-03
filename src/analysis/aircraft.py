@@ -231,7 +231,7 @@ class BatteryAircraft:
     @property
     def directional_stability(self) -> DirectionalStabilityAnalyzer:
         """Directional static stability and OEI VTP sizing analyzer."""
-        return DirectionalStabilityAnalyzer(self)
+        return DirectionalStabilityAnalyzer.from_aircraft(self)
 
     @property
     def eta_cruise(self) -> float:
