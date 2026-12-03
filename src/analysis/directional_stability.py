@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from constants import GRAVITY, isa_density
-from data import SiValue
+from data import SiValue, UnitValue
 from formulas.aerodynamics import calc_mach_number
 from formulas.geometry import calc_vertical_tail_volume_coefficient
 from formulas.stability import (
@@ -47,8 +47,22 @@ class DirectionalStabilityInputs:
     single_engine_thrust: SiValue
     engine_spanwise_position: SiValue
     stability_params: DesignDirectionalStabilityParameters
+    min_c_n_beta: float | None
     ref_c_vt: float
     ref_vtp_area: SiValue
+
+
+def _parse_min_c_n_beta(setting: UnitValue | str) -> float | None:
+    """Parses minDirectionalStability ('reference' -> None, or explicit [value, ''])."""
+    if setting == "reference":
+        return None
+    if isinstance(setting, str):
+        msg = (
+            f"Unknown minDirectionalStability: '{setting}'. "
+            "Expected 'reference' or a [value, ''] pair."
+        )
+        raise ValueError(msg)
+    return setting
 
 
 class DirectionalStabilityAnalyzer:
@@ -74,6 +88,23 @@ class DirectionalStabilityAnalyzer:
             aircraft.total_takeoff_thrust / aircraft.design.propulsion.numberOfEngines,
             "N",
         )
+        parsed_min = _parse_min_c_n_beta(
+            aircraft.design.stability.directional.minDirectionalStability
+        )
+        min_c_n_beta = (
+            aircraft.ref.directional_stability.c_n_beta_total
+            if parsed_min is None
+            else parsed_min
+        )
+        max_takeoff_cl = (
+            aircraft.aerodynamics.c_l_max_takeoff
+            if hasattr(aircraft, "aerodynamics")
+            else (
+                aircraft.design.wing.maxTakeOffLiftCoefficient
+                if aircraft.design.wing.maxTakeOffLiftCoefficient is not None
+                else aircraft.design.initialSizing.maxTakeOffLiftCoefficient
+            )
+        )
         return cls(
             DirectionalStabilityInputs(
                 label="Battery-Electric Aircraft",
@@ -84,7 +115,7 @@ class DirectionalStabilityAnalyzer:
                 mtom=aircraft.mtom,
                 wing_area=aircraft.wing.area,
                 wingspan=aircraft.wing.span,
-                max_takeoff_cl=aircraft.design.wing.maxTakeOffLiftCoefficient,
+                max_takeoff_cl=max_takeoff_cl,
                 fuselage_width=aircraft.fuselage.width,
                 fuselage_height=aircraft.fuselage.height,
                 fuselage_length=aircraft.fuselage.length,
@@ -95,6 +126,7 @@ class DirectionalStabilityAnalyzer:
                 single_engine_thrust=single_engine_thrust,
                 engine_spanwise_position=aircraft.design.propulsion.engineSpanwisePosition.si,
                 stability_params=aircraft.design.stability.directional,
+                min_c_n_beta=min_c_n_beta,
                 ref_c_vt=aircraft.ref.vertical_tail_volume_coefficient,
                 ref_vtp_area=aircraft.ref.data.dimensions.verticalTailArea.si,
             )
@@ -144,6 +176,9 @@ class DirectionalStabilityAnalyzer:
                 single_engine_thrust=single_engine_thrust,
                 engine_spanwise_position=assump.engineSpanwisePosition.si,
                 stability_params=ref.design.stability.directional,
+                min_c_n_beta=_parse_min_c_n_beta(
+                    ref.design.stability.directional.minDirectionalStability
+                ),
                 ref_c_vt=ref.vertical_tail_volume_coefficient,
                 ref_vtp_area=dims.verticalTailArea.si,
             )
@@ -213,12 +248,19 @@ class DirectionalStabilityAnalyzer:
             * inp.engine_spanwise_position
         )
 
+    @property
+    def min_c_n_beta(self) -> float:
+        """Resolved minimum required directional stability C_n_beta [1/rad]."""
+        if self.inputs.min_c_n_beta is None:
+            return self.c_n_beta_total
+        return self.inputs.min_c_n_beta
+
     def vtp_area_for_lever_arm(self, r_v: SiValue) -> tuple[SiValue, SiValue]:
         """Returns required (S_V_stability, S_V_oei) [m^2] for a given vertical tail arm r_V."""
         inp = self.inputs
         stab = inp.stability_params
         s_v_stab = calc_required_vtp_area_stability(
-            min_c_n_beta=stab.minDirectionalStability,
+            min_c_n_beta=self.min_c_n_beta,
             c_n_beta_wf=self.c_n_beta_wf,
             c_l_alpha_vtp=self.c_l_alpha_vtp,
             eta_v=stab.verticalTailEfficiency,

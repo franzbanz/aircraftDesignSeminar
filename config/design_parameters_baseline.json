@@ -125,7 +125,7 @@
   },
   "stability": {
     "directional": {
-      "minDirectionalStability": [0.08, ""],
+      "minDirectionalStability": "reference",
       "propellerDirectionalShift": [-0.02, ""],
       "verticalTailEfficiency": [0.95, ""],
       "verticalTailMaxSideForceCoefficient": [0.60, ""],

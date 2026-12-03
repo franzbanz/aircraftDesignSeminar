@@ -18,9 +18,8 @@ def print_directional_stability_summary(
 ) -> None:
     """Prints directional static stability C_n_beta and OEI VTP sizing results."""
     inp = stability.inputs
-    stab = inp.stability_params
 
-    dir_ok = (stability.c_n_beta_total >= stab.minDirectionalStability - 1e-4) and (
+    dir_ok = (stability.c_n_beta_total >= stability.min_c_n_beta - 1e-4) and (
         stability.current_vtp_area >= stability.required_vtp_area - 1e-3
     )
     dir_status = "OK" if dir_ok else "OUT OF BOUNDS"
@@ -32,7 +31,7 @@ def print_directional_stability_summary(
     print(
         f"C_n_beta (WF / VTP / Total):         "
         f"{stability.c_n_beta_wf:+.4f} / {stability.c_n_beta_vtp:+.4f} / "
-        f"{stability.c_n_beta_total:+.4f} /rad (Min: {stab.minDirectionalStability:.4f})"
+        f"{stability.c_n_beta_total:+.4f} /rad (Min: {stability.min_c_n_beta:.4f})"
     )
     print(
         f"OEI Speeds (V_S1 / V_MC):            "
@@ -55,7 +54,6 @@ def print_directional_stability_summary(
 def plot_directional_stability(stability: DirectionalStabilityAnalyzer) -> None:
     """Plots required vertical tail area S_V versus lever arm r_V."""
     inp = stability.inputs
-    stab = inp.stability_params
 
     fig, ax = plt.subplots(figsize=(8.5, 6.0))
 
@@ -86,7 +84,7 @@ def plot_directional_stability(stability: DirectionalStabilityAnalyzer) -> None:
         sv_stab_arr,
         color="#2980b9",
         lw=2.2,
-        label=f"Directional Stability ($C_{{n\\beta}}$ >= {stab.minDirectionalStability:.2f} /rad)",
+        label=f"Directional Stability ($C_{{n\\beta}}$ >= {stability.min_c_n_beta:.3f} /rad)",
     )
     ax.plot(
         r_v_grid,

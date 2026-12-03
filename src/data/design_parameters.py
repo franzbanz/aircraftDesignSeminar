@@ -157,7 +157,7 @@ class DesignHighLiftParameters:
 class DesignDirectionalStabilityParameters:
     """Directional static stability and OEI yaw-control VTP sizing parameters."""
 
-    minDirectionalStability: UnitValue
+    minDirectionalStability: UnitValue | str
     propellerDirectionalShift: UnitValue
     verticalTailEfficiency: UnitValue
     verticalTailMaxSideForceCoefficient: UnitValue

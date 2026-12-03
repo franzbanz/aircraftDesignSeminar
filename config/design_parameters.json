@@ -138,8 +138,8 @@
   },
   "stability": {
     "directional": {
-      // 0.04-0.10 [Torenbeek | p. 337]; 0.06-0.07 at M=0.25 [Raymer (2018) | Fig. 16.20, p. 616]
-      "minDirectionalStability": [0.08, ""],
+      // "reference" (Do 228 C_n_beta) or [value, ""] (0.04-0.10 [Torenbeek | p. 337]; 0.06-0.07 at M=0.25 [Raymer (2018) | Fig. 16.20, p. 616])
+      "minDirectionalStability": "reference",
       // Twin propellers + high-wing interference [Torenbeek | Eq. (9-66)-(9-67), p. 338]
       "propellerDirectionalShift": [-0.02, ""],
       // ~0.90-0.95 [Raymer (2018) | Eq. (16.51), p. 619]
