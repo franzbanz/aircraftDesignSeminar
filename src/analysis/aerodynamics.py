@@ -7,6 +7,7 @@ from data import SiValue
 from formulas.aerodynamics import calc_cruise_lift_coefficient
 
 if TYPE_CHECKING:
+    from analysis.high_lift import HighLiftAnalyzer
     from analysis.reference_aircraft import ReferenceAircraft
     from components.empennage import EmpennageDesign
     from components.fuselage import FuselageDesign
@@ -24,12 +25,14 @@ class AerodynamicDesign:
         wing: WingDesign,
         fuselage: FuselageDesign,
         empennage: EmpennageDesign,
+        high_lift: HighLiftAnalyzer,
     ) -> None:
         self.design = design
         self.ref = ref
         self.wing = wing
         self.fuselage = fuselage
         self.empennage = empennage
+        self.high_lift = high_lift
 
     @property
     def total_drag_area(self) -> SiValue:
@@ -83,3 +86,15 @@ class AerodynamicDesign:
         if override is not None:
             return override
         return self.cruise_lift_coefficient / self.cruise_drag_coefficient
+
+    @property
+    def c_l_max_takeoff(self) -> float:
+        """Maximum take-off lift coefficient C_L,max,TO [-]."""
+        fixed = self.design.wing.maxTakeOffLiftCoefficient
+        return fixed if fixed is not None else self.high_lift.c_l_max_takeoff
+
+    @property
+    def c_l_max_landing(self) -> float:
+        """Maximum landing lift coefficient C_L,max,L [-]."""
+        fixed = self.design.wing.maxLandingLiftCoefficient
+        return fixed if fixed is not None else self.high_lift.c_l_max_landing
