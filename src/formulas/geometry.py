@@ -177,6 +177,27 @@ def calc_vertical_tail_area(
     return SiValue(c_vt * wing_area * wingspan / r_v, "m^2")
 
 
+def calc_exposed_wing_area(
+    wing_area: SiValue,
+    fuselage_width: SiValue,
+    root_chord: SiValue,
+) -> SiValue:
+    """Calculates exposed wing planform area outside the fuselage S_exp = S_W - b_f * c_root [m^2].
+
+    Assumes a constant-chord center section across the fuselage width
+    [Strohmayer - Flugzeugentwurf 2 | p. 77] / [Raymer (2018) | Section 7.2, p. 180].
+
+    Args:
+        wing_area: Total wing reference area S_W [m^2].
+        fuselage_width: Fuselage width b_f [m].
+        root_chord: Wing root chord c_root [m].
+
+    Returns:
+        Exposed wing planform area S_exp [m^2].
+    """
+    return SiValue(max(0.0, wing_area - fuselage_width * root_chord), "m^2")
+
+
 def calc_aspect_ratio(wingspan: SiValue, wing_area: SiValue) -> float:
     """Calculates aspect ratio A = b_W^2 / S_W [-].
 

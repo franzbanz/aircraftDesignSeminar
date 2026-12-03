@@ -11,6 +11,7 @@ from data import SiValue
 from formulas.aerodynamics import calc_wing_zero_lift_drag_coefficient
 from formulas.geometry import (
     calc_effective_half_chord_sweep,
+    calc_exposed_wing_area,
     calc_multi_trapezoid_root_le_x,
     calc_wingspan,
 )
@@ -210,6 +211,13 @@ class WingDesign:
         )
 
     @property
+    def exposed_area(self) -> SiValue:
+        """Exposed wing planform area outside the fuselage S_exp [m^2]."""
+        return calc_exposed_wing_area(self.area, self.fuselage_width, self.root_chord)
+
+    @property
     def drag_area(self) -> SiValue:
-        """Wing parasite drag area f_wing = c_W0,wing * S_W [m^2]."""
-        return SiValue(self.wing_zero_lift_drag_coefficient * self.area, "m^2")
+        """Wing parasite drag area f_wing = c_W0,wing * S_exp [m^2]."""
+        return SiValue(
+            self.wing_zero_lift_drag_coefficient * self.exposed_area, "m^2"
+        )

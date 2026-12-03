@@ -25,6 +25,7 @@ from formulas.aerodynamics import (
 )
 from formulas.geometry import (
     calc_aspect_ratio,
+    calc_exposed_wing_area,
     calc_fuselage_wetted_area,
     calc_horizontal_tail_volume_coefficient,
     calc_vertical_tail_volume_coefficient,
@@ -181,10 +182,19 @@ class ReferenceAircraft:
         )
 
     @property
+    def exposed_wing_area(self) -> SiValue:
+        """Exposed wing planform area outside the fuselage S_exp [m^2]."""
+        return calc_exposed_wing_area(
+            self.data.dimensions.wingArea.si,
+            self.data.dimensions.fuselageWidth.si,
+            self.data.dimensions.wingRootChord.si,
+        )
+
+    @property
     def wing_drag_area(self) -> SiValue:
-        """Wing parasite drag area f_wing [m^2]."""
+        """Wing parasite drag area f_wing = c_W0,wing * S_exp [m^2]."""
         return SiValue(
-            self.wing_zero_lift_drag_coefficient * self.data.dimensions.wingArea.si,
+            self.wing_zero_lift_drag_coefficient * self.exposed_wing_area,
             "m^2",
         )
 
