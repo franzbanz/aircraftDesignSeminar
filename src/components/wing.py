@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 from components.openvsp_model import OPENVSP_DIR, OpenVSPWingModel
 from data import SiValue
-from formulas.aerodynamics import calc_wing_zero_lift_drag_coefficient
+from formulas.aerodynamics import calc_wing_drag_area
 from formulas.geometry import (
     calc_effective_half_chord_sweep,
     calc_exposed_wing_area,
@@ -200,24 +200,23 @@ class WingDesign:
         return 1.0 - self.mass / self.unrelieved_mass
 
     @property
-    def wing_zero_lift_drag_coefficient(self) -> float:
-        """Zero-lift drag coefficient of the new wing c_W0,wing [-]."""
-        return calc_wing_zero_lift_drag_coefficient(
-            velocity=self.design.mission.cruiseSpeedTAS.si,
-            altitude=self.design.mission.cruiseAltitude.si,
-            mean_aerodynamic_chord=self.mean_aerodynamic_chord,
-            rel_thickness=self.openvsp_model.mean_rel_thickness,
-            sweep_deg=self.effective_sweep_half_chord,
-        )
-
-    @property
     def exposed_area(self) -> SiValue:
         """Exposed wing planform area outside the fuselage S_exp [m^2]."""
         return calc_exposed_wing_area(self.area, self.fuselage_width, self.root_chord)
 
     @property
     def drag_area(self) -> SiValue:
-        """Wing parasite drag area f_wing = c_W0,wing * S_exp [m^2]."""
-        return SiValue(
-            self.wing_zero_lift_drag_coefficient * self.exposed_area, "m^2"
+        """Wing parasite drag area f_wing [m^2]."""
+        return calc_wing_drag_area(
+            velocity=self.design.mission.cruiseSpeedTAS.si,
+            altitude=self.design.mission.cruiseAltitude.si,
+            mean_aerodynamic_chord=self.mean_aerodynamic_chord,
+            exposed_area=self.exposed_area,
+            rel_thickness=self.openvsp_model.mean_rel_thickness,
+            sweep_deg=self.effective_sweep_half_chord,
         )
+
+    @property
+    def wing_zero_lift_drag_coefficient(self) -> float:
+        """Wing zero-lift drag coefficient referenced to wing area c_W0,wing = f_wing / S_ref [-]."""
+        return self.drag_area / self.area
