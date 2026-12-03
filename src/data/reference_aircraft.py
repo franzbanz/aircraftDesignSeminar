@@ -67,6 +67,7 @@ class ReferenceAssumptionsParameters:
     """Assumed parameters for the reference aircraft (not directly specified in datasheet)."""
 
     limitLoad: UnitValue
+    maxStallSpeed: UnitValue
     maxTakeOffLiftCoefficient: UnitValue
     oswaldFactor: UnitValue
     relWingThickness: UnitValue
