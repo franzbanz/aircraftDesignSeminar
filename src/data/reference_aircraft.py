@@ -83,6 +83,10 @@ class ReferenceAssumptionsParameters:
     horizontalTailTaperRatio: UnitValue
     verticalTailTaperRatio: UnitValue
     fuselageWettedArea: UnitValue
+    nacelleLength: UnitValue
+    nacelleMaxCrossSectionArea: UnitValue
+    nacelleWettedArea: UnitValue
+    nacelleInterferenceFactor: UnitValue
 
 
 @dataclass(frozen=True)

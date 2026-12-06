@@ -60,7 +60,12 @@
     "etaElectric": [0.85, ""],
     "engineLeadingEdgeOffset": [-0.79, "m"],
     "pylonLeadingEdgeOffset": [-0.23, "m"],
-    "pylonsTechnologyFactor": [1.0, ""]
+    "pylonsTechnologyFactor": [1.0, ""],
+    // per-nacelle geometry
+    "nacelleLength": [1.52, "m"],
+    "nacelleMaxCrossSectionArea": [0.572, "m^2"],
+    "nacelleWettedArea": [3.60, "m^2"],
+    "nacelleInterferenceFactor": [1.5, ""]
   },
   "fuselage": {
     // "single_door" (1x LH rear door) or "dual_door" (1x RH front door + 1x LH rear door, no overwing exits)

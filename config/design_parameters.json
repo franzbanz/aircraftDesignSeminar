@@ -64,7 +64,12 @@
     "engineLeadingEdgeOffset": [-0.78, "m"],
     "pylonLeadingEdgeOffset": [-0.22, "m"],
     // Composite technology factor (0.90-0.95 for CFRP; Raymer Table 15.4, p. 580)
-    "pylonsTechnologyFactor": [0.95, ""]
+    "pylonsTechnologyFactor": [0.95, ""],
+    // per-nacelle geometry (combined magni650 motor + battery pod)
+    "nacelleLength": [4.0, "m"],
+    "nacelleMaxCrossSectionArea": [0.50, "m^2"],
+    "nacelleWettedArea": [8.2, "m^2"],
+    "nacelleInterferenceFactor": [1.5, ""]
   },
   "fuselage": {
     // "single_door" (1x LH rear door) or "dual_door" (1x RH front door + 1x LH rear door, no overwing exits)
@@ -85,8 +90,8 @@
     "forwardBaggageVolume": [0.8, "m^3"],
     "forwardBaggagePosition": [0.84, "m"],
     "crewPosition": [1.44, "m"],
-    // null = calculate analytically, or [value, "m^2"] = CAD override
-    "wettedArea": null,
+    // null = calculate analytically, or [value, "m^2"] = CAD override (Tail 24.29 + Rumpf 83.40 - Wing 11.76 - Gear 6.35 + 2*2.25)
+    "wettedArea": [94.08, "m^2"],
     // fuselage-mounted landing gear (+7%)
     "fuselageMassPenaltyFactor": [0.07, ""],
     // Composite technology factor (0.90-0.95 for CFRP; Raymer Table 15.4, p. 580)

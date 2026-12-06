@@ -75,6 +75,10 @@ class DesignPropulsionParameters:
     engineLeadingEdgeOffset: UnitValue
     pylonLeadingEdgeOffset: UnitValue
     pylonsTechnologyFactor: UnitValue
+    nacelleLength: UnitValue
+    nacelleMaxCrossSectionArea: UnitValue
+    nacelleWettedArea: UnitValue
+    nacelleInterferenceFactor: UnitValue
 
 
 @dataclass(frozen=True)
