@@ -222,6 +222,29 @@ def calc_form_factor_fuselage(l_over_d: float) -> float:
     return 1.0 + (60.0 / (l_over_d**3)) + (l_over_d / 400.0)
 
 
+def calc_form_factor_nacelle(
+    length: SiValue,
+    max_cross_section_area: SiValue,
+) -> float:
+    """Calculates form factor for nacelles and smooth external stores.
+
+    [Raymer - Aircraft Design: A Conceptual Approach | Eq. (12.32)-(12.33), p. 423].
+
+    Args:
+        length: Nacelle/pod length l [m].
+        max_cross_section_area: Maximum cross-sectional area A_max [m^2].
+
+    Returns:
+        Form factor FF_nacelle [-].
+    """
+    if length <= 0 or max_cross_section_area <= 0:
+        raise ValueError(
+            f"Length and max cross-section area must be positive (got l={length}, A_max={max_cross_section_area})"
+        )
+    slenderness_ratio = length / math.sqrt((4.0 / math.pi) * max_cross_section_area)
+    return 1.0 + (0.35 / slenderness_ratio)
+
+
 def calc_component_drag_area(
     c_f: float,
     form_factor: float,
@@ -396,3 +419,36 @@ def calc_tailplane_drag_area(
         k_roughness=k_roughness,
         laminar_fraction=laminar_fraction,
     )
+
+
+def calc_pylon_drag_area(
+    velocity: SiValue,
+    altitude: SiValue,
+    length: SiValue,
+    max_cross_section_area: SiValue,
+    wetted_area: SiValue,
+    interference_factor: float = 1.5,
+    k_roughness: SiValue = SURFACE_ROUGHNESS,
+    laminar_fraction: float = 0.0,
+) -> SiValue:
+    """Calculates nacelle/pod parasite drag area using Raymer Eq. (12.32)-(12.33) [m^2].
+
+    Args:
+        velocity: True airspeed (TAS) [m/s].
+        altitude: Flight altitude [m].
+        length: Nacelle/pod length l [m].
+        max_cross_section_area: Maximum cross-sectional area A_max [m^2].
+        wetted_area: Wetted surface area S_wet [m^2].
+        interference_factor: Interference factor IF [Raymer | Section 12.5.5, p. 425] [-]. Defaults to 1.5.
+        k_roughness: Equivalent sand grain surface roughness [m]. Defaults to 6.34e-6 m.
+        laminar_fraction: Laminar boundary layer fraction [0..1]. Defaults to 0.0.
+
+    Returns:
+        Nacelle/pod parasite drag area [m^2].
+    """
+    mach = calc_mach_number(velocity, altitude)
+    re_pylon = calc_reynolds_number(velocity, length, altitude)
+    re_eff = calc_effective_reynolds_number(re_pylon, length, k_roughness)
+    cf_pylon = calc_cf_flat_plate(re_eff, mach, laminar_fraction)
+    ff_pylon = calc_form_factor_nacelle(length, max_cross_section_area)
+    return calc_component_drag_area(cf_pylon, ff_pylon, interference_factor, wetted_area)

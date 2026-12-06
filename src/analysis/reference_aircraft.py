@@ -20,6 +20,7 @@ if TYPE_CHECKING:
 from formulas.aerodynamics import (
     calc_cruise_lift_coefficient,
     calc_fuselage_drag_area,
+    calc_pylon_drag_area,
     calc_tailplane_drag_area,
     calc_wing_drag_area,
 )
@@ -233,14 +234,29 @@ class ReferenceAircraft:
         return SiValue(f_htp + f_vtp, "m^2")
 
     @property
+    def nacelles_drag_area(self) -> SiValue:
+        """Total engine nacelles parasite drag area f_nacelles [m^2]."""
+        a = self.data.assumptions
+        per_nacelle = calc_pylon_drag_area(
+            velocity=self.data.mission.cruiseSpeedTAS.si,
+            altitude=self.data.mission.cruiseAltitude.si,
+            length=a.nacelleLength.si,
+            max_cross_section_area=a.nacelleMaxCrossSectionArea.si,
+            wetted_area=a.nacelleWettedArea.si,
+            interference_factor=a.nacelleInterferenceFactor,
+        )
+        return SiValue(per_nacelle * self.data.propulsion.numberOfEngines, "m^2")
+
+    @property
     def misc_drag_area(self) -> SiValue:
-        """Remaining reference drag area (nacelles, gear sponsons, interference, excrescence) [m^2]."""
+        """Remaining reference drag area (gear sponsons, interference, excrescence) [m^2]."""
         total_ref = self.zero_lift_drag_coefficient * self.data.dimensions.wingArea.si
         return SiValue(
             total_ref
             - self.wing_drag_area
             - self.fuselage_drag_area
-            - self.empennage_drag_area,
+            - self.empennage_drag_area
+            - self.nacelles_drag_area,
             "m^2",
         )
 

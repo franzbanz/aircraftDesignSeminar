@@ -92,6 +92,12 @@
     // measured from 3-view (c_tip / c_root = 1.23 m / 2.73 m)
     "verticalTailTaperRatio": [0.45, ""],
     // sideview ~ 2*27.50m^2 + topview ~ 2*21.0m^2
-    "fuselageWettedArea": [97, "m^2"]
+    "fuselageWettedArea": [97, "m^2"],
+    // per-nacelle geometry
+    "nacelleLength": [1.52, "m"],
+    "nacelleMaxCrossSectionArea": [0.572, "m^2"],
+    // sideview ~ 2*0.998m^2 + topview ~ 2*0.800m^2
+    "nacelleWettedArea": [3.60, "m^2"],
+    "nacelleInterferenceFactor": [1.5, ""]
   }
 }

@@ -4,7 +4,7 @@ import math
 from typing import TYPE_CHECKING
 
 from data import SiValue
-from formulas.aerodynamics import calc_cruise_lift_coefficient
+from formulas.aerodynamics import calc_cruise_lift_coefficient, calc_pylon_drag_area
 
 if TYPE_CHECKING:
     from analysis.high_lift import HighLiftAnalyzer
@@ -35,12 +35,27 @@ class AerodynamicDesign:
         self.high_lift = high_lift
 
     @property
+    def nacelles_drag_area(self) -> SiValue:
+        """Total combined engine/battery nacelles parasite drag area f_nacelles [m^2]."""
+        p = self.design.propulsion
+        per_nacelle = calc_pylon_drag_area(
+            velocity=self.design.mission.cruiseSpeedTAS.si,
+            altitude=self.design.mission.cruiseAltitude.si,
+            length=p.nacelleLength.si,
+            max_cross_section_area=p.nacelleMaxCrossSectionArea.si,
+            wetted_area=p.nacelleWettedArea.si,
+            interference_factor=p.nacelleInterferenceFactor,
+        )
+        return SiValue(per_nacelle * p.numberOfEngines, "m^2")
+
+    @property
     def total_drag_area(self) -> SiValue:
         """Total aircraft parasite drag area f = sum(c_D0 * S) [m^2]."""
         return SiValue(
             self.wing.drag_area
             + self.fuselage.drag_area
             + self.empennage.drag_area
+            + self.nacelles_drag_area
             + self.ref.misc_drag_area,
             "m^2",
         )

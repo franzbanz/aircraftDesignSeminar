@@ -33,7 +33,12 @@ def print_aerodynamics_summary(
             ref_aircraft.empennage_drag_area,
         ),
         (
-            "Misc (Nacelles, Gear, Interf.)",
+            "Nacelles & Pylons",
+            aero.nacelles_drag_area,
+            ref_aircraft.nacelles_drag_area,
+        ),
+        (
+            "Misc (Gear, Interf.)",
             ref_aircraft.misc_drag_area,
             ref_aircraft.misc_drag_area,
         ),
@@ -130,20 +135,23 @@ def plot_aerodynamics(
         "Wing",
         "Fuselage",
         "Empennage (HTP + VTP)",
-        "Misc (Nacelles, Gear, Interf.)",
+        "Nacelles & Pylons",
+        "Misc (Gear, Interf.)",
     ]
-    colors = ["#4a7bb0", "#e67e22", "#27ae60", "#95a5a6"]
+    colors = ["#4a7bb0", "#e67e22", "#27ae60", "#8e44ad", "#95a5a6"]
 
     ref_areas = [
         ref_aircraft.wing_drag_area,
         ref_aircraft.fuselage_drag_area,
         ref_aircraft.empennage_drag_area,
+        ref_aircraft.nacelles_drag_area,
         ref_aircraft.misc_drag_area,
     ]
     el_areas = [
         aircraft.wing.drag_area,
         aircraft.fuselage.drag_area,
         aircraft.empennage.drag_area,
+        aircraft.aerodynamics.nacelles_drag_area,
         ref_aircraft.misc_drag_area,
     ]
 
@@ -152,6 +160,25 @@ def plot_aerodynamics(
 
     x = np.array([0, 1])
     width = 0.52
+
+    def _annotate_bar(x_pos: float, bottom: float, val: SiValue, total: SiValue) -> None:
+        share = val / total
+        if share > 0.07:
+            label, size = f"{val:.3f}\n({share * 100:.1f}%)", 8.5
+        elif share >= 0.03:
+            label, size = f"{val:.3f} ({share * 100:.1f}%)", 7.5
+        else:
+            return
+        ax1.text(
+            x_pos,
+            bottom + val / 2,
+            label,
+            ha="center",
+            va="center",
+            color="white",
+            fontsize=size,
+            fontweight="bold",
+        )
 
     bottom_ref = 0.0
     bottom_el = 0.0
@@ -175,29 +202,8 @@ def plot_aerodynamics(
             edgecolor="white",
             lw=1,
         )
-
-        if v_ref / ref_total_f > 0.07:
-            ax1.text(
-                x[0],
-                bottom_ref + v_ref / 2,
-                f"{v_ref:.3f}\n({v_ref / ref_total_f * 100:.1f}%)",
-                ha="center",
-                va="center",
-                color="white",
-                fontsize=8.5,
-                fontweight="bold",
-            )
-        if v_el / el_total_f > 0.07:
-            ax1.text(
-                x[1],
-                bottom_el + v_el / 2,
-                f"{v_el:.3f}\n({v_el / el_total_f * 100:.1f}%)",
-                ha="center",
-                va="center",
-                color="white",
-                fontsize=8.5,
-                fontweight="bold",
-            )
+        _annotate_bar(float(x[0]), bottom_ref, v_ref, ref_total_f)
+        _annotate_bar(float(x[1]), bottom_el, v_el, el_total_f)
         bottom_ref += v_ref
         bottom_el += v_el
 
