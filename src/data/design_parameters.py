@@ -14,6 +14,8 @@ class DesignInitialSizingParameters:
     liftToDragRatioCruise: UnitValue
     maxTakeOffLiftCoefficient: UnitValue
     maxLandingLiftCoefficient: UnitValue
+    horizontalVolumeCoefficient: UnitValue
+    verticalVolumeCoefficient: UnitValue
 
 
 @dataclass(frozen=True)
@@ -47,8 +49,11 @@ class DesignEmpennageParameters:
     """Empennage sizing parameters."""
 
     massMethod: str
-    horizontalVolumeCoefficient: UnitValue | str
-    verticalVolumeCoefficient: UnitValue | str
+    horizontalVolumeCoefficient: UnitValue | str | None
+    verticalVolumeCoefficient: UnitValue | str | None
+    targetStaticMarginAft: UnitValue
+    maxStaticMarginFwd: UnitValue
+    targetDirectionalStability: UnitValue
     technologyFactor: UnitValue
     horizontalTailAspectRatio: UnitValue
     verticalTailAspectRatio: UnitValue

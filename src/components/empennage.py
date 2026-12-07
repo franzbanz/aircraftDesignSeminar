@@ -37,44 +37,62 @@ class EmpennageDesign:
 
     @staticmethod
     def _resolve_volume_coefficient(
-        setting: UnitValue | str,
+        setting: UnitValue | str | None,
         reference_value: float,
+        initial_value: UnitValue,
         field_name: str,
     ) -> float:
-        """Resolves a tailplane volume coefficient from 'reference' or an explicit value."""
+        """Resolves a tailplane volume coefficient from None (initialSizing), 'reference', or a fixed value."""
+        if setting is None:
+            return initial_value.value
         if setting == "reference":
             return reference_value
         if isinstance(setting, str):
             msg = (
                 f"Unknown {field_name}: '{setting}'. "
-                "Expected 'reference' or a [value, ''] pair."
+                "Expected null, 'reference', or a [value, ''] pair."
             )
             raise ValueError(msg)
-        return setting
+        return setting.value
+
+    @property
+    def horizontal_volume_coefficient(self) -> float:
+        """Resolved horizontal tailplane volume coefficient c_HT [-]."""
+        return self._resolve_volume_coefficient(
+            self.design.empennage.horizontalVolumeCoefficient,
+            self.ref.horizontal_tail_volume_coefficient,
+            self.design.initialSizing.horizontalVolumeCoefficient,
+            "horizontalVolumeCoefficient",
+        )
+
+    @property
+    def vertical_volume_coefficient(self) -> float:
+        """Resolved vertical tailplane volume coefficient c_VT [-]."""
+        return self._resolve_volume_coefficient(
+            self.design.empennage.verticalVolumeCoefficient,
+            self.ref.vertical_tail_volume_coefficient,
+            self.design.initialSizing.verticalVolumeCoefficient,
+            "verticalVolumeCoefficient",
+        )
 
     @property
     def horizontal_tail_area(self) -> SiValue:
         """Horizontal tailplane area S_HTP scaled via volume coefficient [m^2]."""
-        c_ht = self._resolve_volume_coefficient(
-            self.design.empennage.horizontalVolumeCoefficient,
-            self.ref.horizontal_tail_volume_coefficient,
-            "horizontalVolumeCoefficient",
-        )
         r_h = self.ref.horizontal_tail_lever_arm.si
         return calc_horizontal_tail_area(
-            c_ht, r_h, self.wing.area, self.wing.mean_aerodynamic_chord
+            self.horizontal_volume_coefficient,
+            r_h,
+            self.wing.area,
+            self.wing.mean_aerodynamic_chord,
         )
 
     @property
     def vertical_tail_area(self) -> SiValue:
         """Vertical tailplane area S_VTP scaled via volume coefficient [m^2]."""
-        c_vt = self._resolve_volume_coefficient(
-            self.design.empennage.verticalVolumeCoefficient,
-            self.ref.vertical_tail_volume_coefficient,
-            "verticalVolumeCoefficient",
-        )
         r_v = self.ref.vertical_tail_lever_arm.si
-        return calc_vertical_tail_area(c_vt, r_v, self.wing.area, self.wing.span)
+        return calc_vertical_tail_area(
+            self.vertical_volume_coefficient, r_v, self.wing.area, self.wing.span
+        )
 
     @property
     def horizontal_tail_mac(self) -> SiValue:

@@ -12,12 +12,15 @@ from typing import TYPE_CHECKING, Any
 from data import SiValue, resolve_tool_path
 
 if TYPE_CHECKING:
+    from analysis.aircraft import BatteryAircraft
     from components.wing import WingDesign
 
 OPENVSP_DIR: Path = resolve_tool_path("OPENVSP_DIR", "vsp", return_parent=True)
 _OPENVSP_SUBDIRS = ("openvsp", "openvsp_config", "degen_geom", "utilities")
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_VSP3_PATH = _PROJECT_ROOT / "output" / "wing.vsp3"
+DEFAULT_AIRCRAFT_TEMPLATE = _PROJECT_ROOT / "config" / "aircraft_template.vsp3"
+DEFAULT_STABILITY_VSP3 = _PROJECT_ROOT / "output" / "stability_aircraft.vsp3"
 DEFAULT_PLOT3D_PATH = _PROJECT_ROOT / "output" / "wing.p3d"
 
 
@@ -73,14 +76,10 @@ class OpenVSPWingModel:
                 return gid
         raise ValueError("OpenVSP template does not contain a 'Wing' geometry.")
 
-    def _build(
-        self, vsp: Any, root_le_x: SiValue = SiValue(0.0, "m")
-    ) -> tuple[str, int]:
-        """Loads the template wing and scales span and chord independently to match targets."""
-        vsp.ClearVSPModel()
-        vsp.ReadVSPFile(str(self._resolve_template_path()))
-
-        wid = self._find_wing_geom(vsp)
+    def _scale_loaded_wing(
+        self, vsp: Any, wid: str, root_le_x: SiValue = SiValue(0.0, "m")
+    ) -> int:
+        """Scales span and chord of an already-loaded wing geometry to match targets."""
         xsec_surf = vsp.GetXSecSurf(wid, 0)
         num_segments = vsp.GetNumXSec(xsec_surf) - 1
         if num_segments < 1:
@@ -136,6 +135,16 @@ class OpenVSPWingModel:
             raise ValueError(
                 f"OpenVSP wingspan {final_span:.6f} m differs from target {self.target_span:.6f} m."
             )
+        return num_segments
+
+    def _build(
+        self, vsp: Any, root_le_x: SiValue = SiValue(0.0, "m")
+    ) -> tuple[str, int]:
+        """Loads the template wing and scales span and chord independently to match targets."""
+        vsp.ClearVSPModel()
+        vsp.ReadVSPFile(str(self._resolve_template_path()))
+        wid = self._find_wing_geom(vsp)
+        num_segments = self._scale_loaded_wing(vsp, wid, root_le_x=root_le_x)
         return wid, num_segments
 
     def _ensure_built(self, root_le_x: SiValue | None = None) -> tuple[Any, str, int]:
@@ -284,6 +293,147 @@ def print_openvsp_summary(
         f"| SmallPanelW = {model.get_parm('SmallPanelW', 'WingGeom'):.5f} "
         f"| MaxGrowth = {model.get_parm('MaxGrowth', 'WingGeom'):.3f}"
     )
+
+
+def _find_geom_by_name(vsp: Any, name: str) -> str:
+    """Finds a geometry ID by exact name in the active OpenVSP model."""
+    for gid in vsp.FindGeoms():
+        if vsp.GetGeomName(gid) == name:
+            return gid
+    raise ValueError(f"OpenVSP template does not contain geometry '{name}'.")
+
+
+def _scale_tail_geom(
+    vsp: Any,
+    wid: str,
+    area: float,
+    aspect_ratio: float,
+    taper_ratio: float,
+    sweep_half_chord_deg: float,
+    mac: float,
+    x_ac: float,
+    z_pos: float,
+    half_span_only: bool = False,
+) -> None:
+    """Scales an existing template tail surface and positions its 25% MAC at ``x_ac``."""
+    span = math.sqrt(aspect_ratio * area)
+    half_span = span if half_span_only else 0.5 * span
+    c_root = (2.0 * area) / ((1.0 + taper_ratio) * span)
+    c_tip = taper_ratio * c_root
+    y_mac = (half_span / 3.0) * (1.0 + 2.0 * taper_ratio) / (1.0 + taper_ratio)
+    tan_le = math.tan(math.radians(sweep_half_chord_deg)) + (c_root - c_tip) / (2.0 * half_span)
+    x_le = x_ac - 0.25 * mac - y_mac * tan_le
+
+    vsp.SetDriverGroup(
+        wid,
+        1,
+        vsp.SPAN_WSECT_DRIVER,
+        vsp.ROOTC_WSECT_DRIVER,
+        vsp.TIPC_WSECT_DRIVER,
+    )
+    vsp.Update()
+    vsp.SetParmVal(wid, "Span", "XSec_1", half_span)
+    vsp.SetParmVal(wid, "Root_Chord", "XSec_1", c_root)
+    vsp.SetParmVal(wid, "Tip_Chord", "XSec_1", c_tip)
+    vsp.SetParmVal(wid, "X_Rel_Location", "XForm", x_le)
+    vsp.SetParmVal(wid, "Z_Rel_Location", "XForm", z_pos)
+    vsp.Update()
+
+
+def _scale_fuselage_geom(
+    vsp: Any,
+    fid: str,
+    length: float,
+    nose_length: float,
+    tail_length: float,
+) -> None:
+    """Scales overall fuselage length and cabin section positions on the template fuselage."""
+    vsp.SetParmVal(fid, "Length", "Design", length)
+    num_xsec = vsp.GetNumXSec(vsp.GetXSecSurf(fid, 0))
+    if num_xsec >= 4:
+        vsp.SetParmVal(fid, "XLocPercent", "XSec_1", nose_length / length)
+        vsp.SetParmVal(
+            fid,
+            "XLocPercent",
+            f"XSec_{num_xsec - 2}",
+            max(nose_length / length + 0.05, 1.0 - tail_length / length),
+        )
+    vsp.Update()
+
+
+def export_full_stability_vsp3(
+    ac: BatteryAircraft,
+    output_path: Path = DEFAULT_STABILITY_VSP3,
+    template_path: Path = DEFAULT_AIRCRAFT_TEMPLATE,
+) -> Path:
+    """Loads ``aircraft_template.vsp3`` and scales Wing, Fuselage, HTP, and VTP to ``ac``."""
+    global _ACTIVE_STATE
+    resolved_tpl = template_path.expanduser().resolve()
+    if not resolved_tpl.is_file():
+        raise FileNotFoundError(f"OpenVSP aircraft template not found: '{resolved_tpl}'.")
+
+    # Evaluate wing/fuselage properties before resetting _ACTIVE_STATE, because
+    # ac.wing.root_le_x triggers ac.wing.openvsp_model._ensure_built().
+    root_le_x = ac.wing.root_le_x
+    z_wing = 0.45 * ac.fuselage.height
+    fuse_len = ac.fuselage.length.value
+    nose_len = ac.design.fuselage.noseLength.si.value
+    tail_len = ac.fuselage.tail_length.value
+    emp = ac.empennage
+    htp_area = emp.horizontal_tail_area.value
+    htp_mac = emp.horizontal_tail_mac.value
+    x_htp_ac = emp.x_htp_ac.value
+    vtp_area = emp.vertical_tail_area.value
+    vtp_mac = emp.vertical_tail_mac.value
+    x_vtp_ac = ac.wing.x_ac + ac.ref.vertical_tail_lever_arm.si
+    z_vtp = 0.25 * ac.fuselage.height
+
+    vsp = load_openvsp(ac.wing.openvsp_model.vsp_dir)
+    _ACTIVE_STATE = None
+    vsp.ClearVSPModel()
+    vsp.ReadVSPFile(str(resolved_tpl))
+
+    wid = _find_geom_by_name(vsp, "WingGeom")
+    ac.wing.openvsp_model._scale_loaded_wing(vsp, wid, root_le_x=root_le_x)
+    vsp.SetParmVal(wid, "Z_Rel_Location", "XForm", z_wing)
+    vsp.Update()
+
+    fid = _find_geom_by_name(vsp, "Fuselage")
+    _scale_fuselage_geom(vsp, fid, length=fuse_len, nose_length=nose_len, tail_length=tail_len)
+
+    # TODO: Read HTP/VTP AR, taper, sweep, and z-position directly from
+    # aircraft_template.vsp3 (and sync with EmpennageDesign) instead of design_parameters.json.
+    _scale_tail_geom(
+        vsp,
+        _find_geom_by_name(vsp, "HTP"),
+        area=htp_area,
+        aspect_ratio=ac.design.empennage.horizontalTailAspectRatio,
+        taper_ratio=ac.design.empennage.horizontalTailTaperRatio,
+        sweep_half_chord_deg=ac.design.empennage.horizontalTailSweepHalfChord,
+        mac=htp_mac,
+        x_ac=x_htp_ac,
+        z_pos=0.0,
+        half_span_only=False,
+    )
+    # TODO: Read HTP/VTP AR, taper, sweep, and z-position directly from
+    # aircraft_template.vsp3 (and sync with EmpennageDesign) instead of design_parameters.json.
+    _scale_tail_geom(
+        vsp,
+        _find_geom_by_name(vsp, "VTP"),
+        area=vtp_area,
+        aspect_ratio=ac.design.empennage.verticalTailAspectRatio,
+        taper_ratio=ac.design.empennage.verticalTailTaperRatio,
+        sweep_half_chord_deg=ac.design.empennage.verticalTailSweepHalfChord,
+        mac=vtp_mac,
+        x_ac=x_vtp_ac,
+        z_pos=z_vtp,
+        half_span_only=True,
+    )
+
+    resolved = output_path.expanduser().resolve()
+    resolved.parent.mkdir(parents=True, exist_ok=True)
+    vsp.WriteVSPFile(str(resolved), vsp.SET_ALL)
+    return resolved
 
 
 if __name__ == "__main__":

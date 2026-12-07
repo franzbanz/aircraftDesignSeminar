@@ -1,10 +1,12 @@
 {
   "initialSizing": {
     "maximumTakeOffMass": [8618, "kg"],
-    "zeroLiftDragCoefficient": [0.025, ""],
-    "liftToDragRatioCruise": [14.0, ""],
-    "maxTakeOffLiftCoefficient": [1.82, ""],
-    "maxLandingLiftCoefficient": [2.6, ""]
+    "zeroLiftDragCoefficient": [0.02, ""],
+    "liftToDragRatioCruise": [16.9, ""],
+    "maxTakeOffLiftCoefficient": [1.95, ""],
+    "maxLandingLiftCoefficient": [2.5, ""],
+    "horizontalVolumeCoefficient": [0.472, ""],
+    "verticalVolumeCoefficient": [0.075, ""]
   },
   "aerodynamics": {
     // null = calculate from polar, "reference" = use reference aircraft L/D, or [value, ""] = fixed L/D
@@ -28,7 +30,7 @@
     "batterySpanwisePosition": [2.47, "m"],
     // Composite technology factor (0.85-0.90 for CFRP; Raymer Table 15.4, p. 580)
     "technologyFactor": [0.9, ""],
-    "leadingEdgeMeanAerodynamicChordPosition": [6.5, "m"],
+    "leadingEdgeMeanAerodynamicChordPosition": [6.25, "m"],
     "batteryLeadingEdgeOffset": [0.94, "m"],
     // Planform, airfoils, thickness, sweeps, twist, dihedral, and mesh come from this OpenVSP template
     "vspTemplate": "config/wing_template.vsp3"
@@ -36,9 +38,13 @@
   "empennage": {
     // "transport" or "small" (v_D < 250 kts)
     "massMethod": "transport",
-    // "reference" or [value, ""] (future: "stability"); Twin-Turboprop values [Raymer (2018) | Table 6.4, p. 160] / [Strohmayer - Flugzeugentwurf 1 | p. 213, p. 218]
-    "horizontalVolumeCoefficient": [0.9, ""],
-    "verticalVolumeCoefficient": [0.08, ""],
+    // null = calculate via VSPAERO stability loop (from initialSizing), "reference" = reference aircraft, or [value, ""] = fixed
+    "horizontalVolumeCoefficient": null,
+    "verticalVolumeCoefficient": null,
+    // Stability targets for the outer VSPAERO sizing loop (aft/fwd CoG static margin and C_n_beta [1/rad])
+    "targetStaticMarginAft": [0.05, ""],
+    "maxStaticMarginFwd": [0.30, ""],
+    "targetDirectionalStability": [0.10, ""],
     // Composite technology factor (0.83-0.88 for CFRP; Raymer Table 15.4, p. 580)
     "technologyFactor": [0.88, ""],
     "horizontalTailAspectRatio": [4.5, ""],

@@ -8,6 +8,7 @@ from analysis.high_lift import HighLiftAnalyzer
 from analysis.mission_energy import MissionEnergyCalculator
 from analysis.reference_aircraft import ReferenceAircraft
 from analysis.sizing_diagram import SizingDiagram, SizingMode
+from analysis.vspaero_stability import StabilityAnalysis
 from components.empennage import EmpennageDesign
 from components.fuselage import FuselageDesign
 from components.wing import WingDesign
@@ -220,6 +221,7 @@ class BatteryAircraft:
             high_lift=self.high_lift,
         )
         self.cog = CenterOfGravity(self)
+        self.stability = StabilityAnalysis(self)
         self.mass = AircraftMass(self)
 
     @property

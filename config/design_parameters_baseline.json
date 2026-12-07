@@ -4,7 +4,9 @@
     "zeroLiftDragCoefficient": [0.025, ""],
     "liftToDragRatioCruise": [14.0, ""],
     "maxTakeOffLiftCoefficient": [1.7, ""],
-    "maxLandingLiftCoefficient": [2.6, ""]
+    "maxLandingLiftCoefficient": [2.6, ""],
+    "horizontalVolumeCoefficient": [0.9, ""],
+    "verticalVolumeCoefficient": [0.08, ""]
   },
   "aerodynamics": {
     // Baseline uses the reference aircraft cruise L/D (12.1)
@@ -34,9 +36,12 @@
   "empennage": {
     // "transport" or "small" (v_D < 250 kts)
     "massMethod": "transport",
-    // "reference" or [value, ""]
+    // null = calculate via VSPAERO stability loop (from initialSizing), "reference" = reference aircraft, or [value, ""] = fixed
     "horizontalVolumeCoefficient": "reference",
     "verticalVolumeCoefficient": "reference",
+    "targetStaticMarginAft": [0.05, ""],
+    "maxStaticMarginFwd": [0.30, ""],
+    "targetDirectionalStability": [0.10, ""],
     "technologyFactor": [1.0, ""],
     "horizontalTailAspectRatio": [4.5, ""],
     "verticalTailAspectRatio": [1.6, ""],

@@ -8,6 +8,7 @@ import matplotlib.pyplot as plt
 
 if TYPE_CHECKING:
     from analysis.center_of_gravity import CenterOfGravity
+    from data import SiValue
 
 
 def print_cog_summary(cog: CenterOfGravity, label: str = "Electric Aircraft") -> None:
@@ -63,7 +64,11 @@ def print_cog_summary(cog: CenterOfGravity, label: str = "Electric Aircraft") ->
     print("=" * 78 + "\n")
 
 
-def plot_cog_excursion(cog: CenterOfGravity, label: str = "Electric Aircraft") -> None:
+def plot_cog_excursion(
+    cog: CenterOfGravity,
+    label: str = "Electric Aircraft",
+    x_np: SiValue | None = None,
+) -> None:
     """Plots the CoG loading excursion diagram (% MAC) and component CG positions."""
     fig, (ax_load, ax_comp) = plt.subplots(1, 2, figsize=(15, 6.5))
     fig.suptitle(
@@ -87,6 +92,24 @@ def plot_cog_excursion(cog: CenterOfGravity, label: str = "Electric Aircraft") -
     ax_load.axvline(
         25.0, color="#7f8c8d", linestyle=":", lw=1.2, label="25% MAC (Aero Center)"
     )
+    if x_np is not None:
+        np_mac = ((x_np - cog.aircraft.wing.x_lemac) / cog.aircraft.wing.mean_aerodynamic_chord) * 100.0
+        sm_min = cog.aircraft.design.empennage.targetStaticMarginAft.value * 100.0
+        sm_max = cog.aircraft.design.empennage.maxStaticMarginFwd.value * 100.0
+        ax_load.axvspan(
+            np_mac - sm_max,
+            np_mac - sm_min,
+            color="#e74c3c",
+            alpha=0.10,
+            label=f"SM {sm_min:.0f}–{sm_max:.0f}% Band ({np_mac - sm_max:.1f}–{np_mac - sm_min:.1f}% MAC)",
+        )
+        ax_load.axvline(
+            np_mac,
+            color="#c0392b",
+            linestyle="-.",
+            lw=1.6,
+            label=f"Neutral Point X_np ({np_mac:.1f}% MAC)",
+        )
 
     curve_specs = [
         (fwd_design, "-o", "#2980b9", 5, 1.8, "Design: Front-to-Back"),
@@ -172,6 +195,14 @@ def plot_cog_excursion(cog: CenterOfGravity, label: str = "Electric Aircraft") -
         lw=1.5,
         label=f"MTOM CoG ({mtom.x_cg:.2f})",
     )
+    if x_np is not None:
+        ax_comp.axvline(
+            x_np,
+            color="#8e44ad",
+            linestyle="-.",
+            lw=1.6,
+            label=f"Neutral Point X_np ({x_np:.2f})",
+        )
     ax_comp.axvline(
         l_fus, color="#34495e", linestyle="-", lw=1.2, label=f"Tail End ({l_fus:.2f})"
     )
