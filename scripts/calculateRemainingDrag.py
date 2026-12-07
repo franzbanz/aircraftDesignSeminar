@@ -1,12 +1,28 @@
 
-import json
 import math
-from types import SimpleNamespace
+import argparse
+from pathlib import Path
+from aircraft import BatteryAircraft
+from data import load_constraints, load_design_parameters
+from reference_aircraft import load_reference_aircraft
 
 
-def hook(d):
-    return SimpleNamespace(**{k: v[0] if isinstance(v, list) and len(v) == 2 else v
-                              for k, v in d.items()})
+def _parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Preliminary mass estimation and range calculation."
+    )
+    parser.add_argument(
+        "--design",
+        type=Path,
+        default=None,
+        help="Path to design parameters JSON (defaults to design_parameters.json).",
+    )
+    parser.add_argument(
+        "--baseline",
+        action="store_true",
+        help="Use design_parameters_baseline.json instead of design_parameters.json.",
+    )
+    return parser.parse_args()
 
 def getSkinFrictionCoefficient(reynoldsNumber, machNumber):
     cf = 0.455 / (math.log10(reynoldsNumber) ** 2.58)
@@ -15,16 +31,25 @@ def getSkinFrictionCoefficient(reynoldsNumber, machNumber):
     return cf
 
 def getTotalDrag():
-    with open("parameters.json") as f:
-        par = json.load(f, object_hook=hook)
-    with open("battery_aircraft.json") as f:
-        bat = json.load(f, object_hook=hook)
+    args = _parse_args()
+    design_path = (
+        Path(__file__).resolve().parent.parent
+        / "config"
+        / "design_parameters_baseline.json"
+        if args.baseline
+        else args.design
+    )
+
+    par = load_constraints()
+    design_params = load_design_parameters(design_path)
+    ref_aircraft = load_reference_aircraft(design=design_params)
+    bat = BatteryAircraft(par, design_params, ref_aircraft)
 
     # aircraft geometry
-    sRef = bat.dimensions.wingArea
-    lFus = bat.dimensions.fuselageLength
-    widthFus = bat.dimensions.fuselageWidth
-    heightFus = bat.dimensions.fuselageHeight
+    sRef = bat.wing.area
+    lFus = bat.fuselage.length
+    widthFus = bat.fuselage.width
+    heightFus = bat.fuselage.height
 
     # fuselage parameters
     cfeq = bat.aerodynamics.drag.EquivalentDragParameter
@@ -169,3 +194,5 @@ def getTotalDrag():
         "totalRemainingDragCoefficient": cwRemaining,
         "totalRemainingDragForce": dragRemaining
     }
+
+getTotalDrag()
