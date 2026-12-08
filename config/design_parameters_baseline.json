@@ -39,8 +39,6 @@
     // null = calculate via VSPAERO stability loop (from initialSizing), "reference" = reference aircraft, or [value, ""] = fixed
     "horizontalVolumeCoefficient": "reference",
     "verticalVolumeCoefficient": "reference",
-    "targetStaticMarginAft": [0.05, ""],
-    "maxStaticMarginFwd": [0.30, ""],
     "targetDirectionalStability": [0.10, ""],
     "oeiDragFactor": [1.05, ""],
     "vmcFactor": [1.15, ""],

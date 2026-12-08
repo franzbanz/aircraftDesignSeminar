@@ -94,8 +94,8 @@ def plot_cog_excursion(
     )
     if x_np is not None:
         np_mac = ((x_np - cog.aircraft.wing.x_lemac) / cog.aircraft.wing.mean_aerodynamic_chord) * 100.0
-        sm_min = cog.aircraft.design.empennage.targetStaticMarginAft.value * 100.0
-        sm_max = cog.aircraft.design.empennage.maxStaticMarginFwd.value * 100.0
+        sm_min = cog.aircraft.constraints.stability.minStaticMargin.value * 100.0
+        sm_max = cog.aircraft.constraints.stability.maxStaticMargin.value * 100.0
         ax_load.axvspan(
             np_mac - sm_max,
             np_mac - sm_min,

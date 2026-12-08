@@ -100,8 +100,8 @@ def _plot_cog_vs_neutral_point(
     mtom_mac = aircraft.cog.mtom_state.mac_fraction * 100.0
     aft_mac = aircraft.cog.extreme_state("aft").mac_fraction * 100.0
     np_mac = ((stability.x_np - aircraft.wing.x_lemac) / aircraft.wing.mean_aerodynamic_chord) * 100.0
-    sm_min = aircraft.design.empennage.targetStaticMarginAft.value * 100.0
-    sm_max = aircraft.design.empennage.maxStaticMarginFwd.value * 100.0
+    sm_min = aircraft.constraints.stability.minStaticMargin.value * 100.0
+    sm_max = aircraft.constraints.stability.maxStaticMargin.value * 100.0
 
     ax.axvspan(
         np_mac - sm_max,

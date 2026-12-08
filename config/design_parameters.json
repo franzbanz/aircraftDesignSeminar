@@ -41,10 +41,7 @@
     // null = calculate via VSPAERO stability loop (from initialSizing), "reference" = reference aircraft, or [value, ""] = fixed
     "horizontalVolumeCoefficient": null,
     "verticalVolumeCoefficient": null,
-    // Stability targets for the outer VSPAERO sizing loop (aft/fwd CoG static margin and C_n_beta [1/rad]).
-    // Cruise propeller destabilization is negligible (~-0.001..-0.003/rad for wing-mounted props) and omitted.
-    "targetStaticMarginAft": [0.05, ""],
-    "maxStaticMarginFwd": [0.30, ""],
+    // Minimum static directional stability C_n_beta [1/rad] (0.04-0.10 [Torenbeek | p. 337]; 0.06-0.07 at M=0.25 [Raymer (2018) | Fig. 16.20, p. 616])
     "targetDirectionalStability": [0.10, ""],
     // Auto-feather assumed (~1.05 incl. minor trim/bank margin [Torenbeek | Eq. (9-52), p. 332]; without auto-feather ~1.25)
     "oeiDragFactor": [1.05, ""],
@@ -59,7 +56,7 @@
     "horizontalTailAspectRatio": [4.5, ""],
     "verticalTailAspectRatio": [1.6, ""],
     "horizontalTailSweepHalfChord": [0.0, "deg"],
-    "verticalTailSweepHalfChord": [15.0, "deg"],
+    "verticalTailSweepHalfChord": [25.0, "deg"],
     // Standard placeholder (0.12) until tailplane airfoil is selected
     "horizontalTailRelThickness": [0.12, ""],
     "verticalTailRelThickness": [0.12, ""],

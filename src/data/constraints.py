@@ -55,6 +55,14 @@ class Cs23Constraints:
 
 
 @dataclass(frozen=True)
+class StabilityConstraints:
+    """Longitudinal static margin bounds required by design specification."""
+
+    minStaticMargin: UnitValue
+    maxStaticMargin: UnitValue
+
+
+@dataclass(frozen=True)
 class Constraints:
     """Top-level container for all target aircraft design constraints."""
 
@@ -63,3 +71,4 @@ class Constraints:
     performance: PerformanceConstraints
     battery: BatteryConstraints
     cs23: Cs23Constraints
+    stability: StabilityConstraints

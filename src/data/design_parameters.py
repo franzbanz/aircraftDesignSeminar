@@ -51,8 +51,6 @@ class DesignEmpennageParameters:
     massMethod: str
     horizontalVolumeCoefficient: UnitValue | str | None
     verticalVolumeCoefficient: UnitValue | str | None
-    targetStaticMarginAft: UnitValue
-    maxStaticMarginFwd: UnitValue
     targetDirectionalStability: UnitValue
     oeiDragFactor: UnitValue
     vmcFactor: UnitValue

@@ -19,6 +19,7 @@ from data.constraints import (
     MissionConstraints,
     PayloadConstraints,
     PerformanceConstraints,
+    StabilityConstraints,
 )
 from data.design_parameters import (
     DesignAerodynamicParameters,
@@ -190,6 +191,9 @@ def load_constraints(path: Path | str | None = None) -> Constraints:
         ),
         cs23=instantiate_dataclass_with_extra_warning(
             Cs23Constraints, _parameter_group(data["cs23"])
+        ),
+        stability=instantiate_dataclass_with_extra_warning(
+            StabilityConstraints, _parameter_group(data["stability"])
         ),
     )
 
