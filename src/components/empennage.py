@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from typing import TYPE_CHECKING
 
 from components.openvsp_model import (
@@ -100,15 +101,55 @@ class EmpennageDesign:
             "verticalVolumeCoefficient",
         )
 
+    def _solve_tail_placement(
+        self,
+        volume_coeff: float,
+        ref_area: SiValue,
+        ref_length: SiValue,
+        spec: TailTemplateSpec,
+        half_span_only: bool,
+    ) -> tuple[SiValue, SiValue, SiValue]:
+        """Solves coupled area, 25%-MAC station, and lever arm for fixed root TE."""
+        x_te_root = self.fuselage.length - spec.te_offset
+        r = (x_te_root - 1.0) - self.wing.x_ac
+        area = 0.0
+        x_ac = x_te_root
+        for _ in range(6):
+            area = (volume_coeff * ref_area * ref_length) / r
+            span = math.sqrt(spec.aspect_ratio * area)
+            half_span = span if half_span_only else 0.5 * span
+            c_root = (2.0 * area) / ((1.0 + spec.taper_ratio) * span)
+            c_tip = spec.taper_ratio * c_root
+            y_mac = (half_span / 3.0) * (1.0 + 2.0 * spec.taper_ratio) / (1.0 + spec.taper_ratio)
+            tan_le = math.tan(math.radians(spec.sweep_half_chord_deg)) + (c_root - c_tip) / (
+                2.0 * half_span
+            )
+            mac = calc_trapezoid_mac(SiValue(area, "m^2"), spec.aspect_ratio, spec.taper_ratio)
+            x_ac = x_te_root - c_root + y_mac * tan_le + 0.25 * mac
+            r = x_ac - self.wing.x_ac
+        return SiValue(area, "m^2"), SiValue(x_ac, "m"), SiValue(r, "m")
+
     @property
     def x_htp_ac(self) -> SiValue:
-        """Aerodynamic center of the horizontal tailplane anchored to fuselage rear [m]."""
-        return SiValue(self.fuselage.length - self.htp_spec.tail_cone_offset, "m")
+        """Aerodynamic center of the horizontal tailplane for fixed root TE [m]."""
+        return self._solve_tail_placement(
+            self.horizontal_volume_coefficient,
+            self.wing.area,
+            self.wing.mean_aerodynamic_chord,
+            self.htp_spec,
+            half_span_only=False,
+        )[1]
 
     @property
     def x_vtp_ac(self) -> SiValue:
-        """Aerodynamic center of the vertical tailplane anchored to fuselage rear [m]."""
-        return SiValue(self.fuselage.length - self.vtp_spec.tail_cone_offset, "m")
+        """Aerodynamic center of the vertical tailplane for fixed root TE [m]."""
+        return self._solve_tail_placement(
+            self.vertical_volume_coefficient,
+            self.wing.area,
+            self.wing.span,
+            self.vtp_spec,
+            half_span_only=True,
+        )[1]
 
     @property
     def horizontal_tail_lever_arm(self) -> SiValue:

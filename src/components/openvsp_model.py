@@ -368,7 +368,7 @@ class TailTemplateSpec:
     sweep_half_chord_deg: float
     rel_thickness: float
     z_pos: float
-    tail_cone_offset: float
+    te_offset: float
 
 
 @dataclass(frozen=True)
@@ -381,7 +381,7 @@ class EmpennageTemplateSpec:
 
 
 def _read_tail_spec(vsp: Any, geom_name: str, fuse_len: float) -> TailTemplateSpec:
-    """Extracts trapezoid planform, thickness, z-position, and rear offset from a tail geom."""
+    """Extracts trapezoid planform, thickness, z-position, and root-TE offset from a tail geom."""
     gid = _find_geom_by_name(vsp, geom_name)
     ar = vsp.GetParmVal(gid, "TotalAR", "WingGeom")
     half_span = vsp.GetParmVal(gid, "Span", "XSec_1")
@@ -401,16 +401,13 @@ def _read_tail_spec(vsp: Any, geom_name: str, fuse_len: float) -> TailTemplateSp
     tan_le = math.tan(math.radians(sweep_deg)) - sweep_loc * (c_root - c_tip) / half_span
     tan_50 = tan_le - (c_root - c_tip) / (2.0 * half_span)
     sweep_50_deg = math.degrees(math.atan(tan_50))
-    y_mac = (half_span / 3.0) * (1.0 + 2.0 * taper) / (1.0 + taper)
-    mac_tpl = (2.0 / 3.0) * c_root * (1.0 + taper + taper**2) / (1.0 + taper)
-    x_ac_tpl = x_le + y_mac * tan_le + 0.25 * mac_tpl
     return TailTemplateSpec(
         aspect_ratio=ar,
         taper_ratio=taper,
         sweep_half_chord_deg=sweep_50_deg,
         rel_thickness=rel_thickness,
         z_pos=z_pos,
-        tail_cone_offset=fuse_len - x_ac_tpl,
+        te_offset=fuse_len - (x_le + c_root),
     )
 
 
@@ -510,7 +507,7 @@ def export_full_stability_vsp3(
         sweep_half_chord_deg=vtp_spec.sweep_half_chord_deg,
         mac=vtp_mac,
         x_ac=x_vtp_ac,
-        z_pos=max(vtp_spec.z_pos, 0.25 * ac.fuselage.height),
+        z_pos=vtp_spec.z_pos,
         half_span_only=True,
     )
 
