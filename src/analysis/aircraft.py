@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from analysis.aerodynamics import AerodynamicDesign
 from analysis.center_of_gravity import CenterOfGravity
+from analysis.high_lift import HighLiftAnalyzer
 from analysis.mission_energy import MissionEnergyCalculator
 from analysis.reference_aircraft import ReferenceAircraft
 from analysis.sizing_diagram import SizingDiagram, SizingMode
@@ -209,12 +210,14 @@ class BatteryAircraft:
             self.m_battery_required,
         )
         self.empennage = EmpennageDesign(self.design, self.ref, self.wing)
+        self.high_lift = HighLiftAnalyzer(self.design, self.wing)
         self.aerodynamics = AerodynamicDesign(
             self.design,
             self.ref,
             self.wing,
             self.fuselage,
             self.empennage,
+            high_lift=self.high_lift,
         )
         self.cog = CenterOfGravity(self)
         self.mass = AircraftMass(self)

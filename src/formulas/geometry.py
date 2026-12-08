@@ -66,6 +66,48 @@ def calc_multi_trapezoid_root_le_x(
     return SiValue(x_lemac - dx_le_mac, "m")
 
 
+def calc_segment_sweep_deg(
+    dy: float,
+    c0: float,
+    c1: float,
+    sweep_deg: float,
+    from_chord_fraction: float,
+    to_chord_fraction: float,
+) -> float:
+    """Converts a wing segment sweep angle between two chord fractions [deg]."""
+    tan_target = math.tan(math.radians(sweep_deg)) + (
+        to_chord_fraction - from_chord_fraction
+    ) * (c1 - c0) / dy
+    return math.degrees(math.atan(tan_target))
+
+
+def calc_wing_segments_geometry(
+    stations: list[tuple[SiValue, SiValue]],
+    section_sweeps_deg: tuple[float, ...],
+    section_sweep_locations: tuple[float, ...],
+) -> list[tuple[float, float, float]]:
+    """Returns (half_wing_area, sweep_25_deg, sweep_50_deg) for each active wing segment."""
+    segments: list[tuple[float, float, float]] = []
+    for idx, ((y0, c0), (y1, c1)) in enumerate(zip(stations, stations[1:])):
+        dy = y1 - y0
+        if dy <= 0.0:
+            continue
+        seg_area = 0.5 * (c0 + c1) * dy
+        sweep_25 = calc_segment_sweep_deg(
+            dy, c0, c1, section_sweeps_deg[idx], section_sweep_locations[idx], 0.25
+        )
+        sweep_50 = calc_segment_sweep_deg(
+            dy, c0, c1, section_sweeps_deg[idx], section_sweep_locations[idx], 0.50
+        )
+        segments.append((seg_area, sweep_25, sweep_50))
+    return segments
+
+
+def calc_effective_taper_ratio(stations: list[tuple[SiValue, SiValue]]) -> float:
+    """Calculates overall taper ratio c_tip / c_root from spanwise stations [-]."""
+    return stations[-1][1] / stations[0][1]
+
+
 def calc_effective_half_chord_sweep(
     stations: list[tuple[SiValue, SiValue]],
     section_sweeps_deg: tuple[float, ...],
@@ -81,19 +123,14 @@ def calc_effective_half_chord_sweep(
     Returns:
         Effective half-chord sweep angle [deg].
     """
-    half_area = 0.0
-    weighted_tan_50 = 0.0
-    for idx, ((y0, c0), (y1, c1)) in enumerate(zip(stations, stations[1:])):
-        dy = y1 - y0
-        if dy <= 0.0:
-            continue
-        seg_area = 0.5 * (c0 + c1) * dy
-        tan_50 = (
-            math.tan(math.radians(section_sweeps_deg[idx]))
-            + (0.5 - section_sweep_locations[idx]) * (c1 - c0) / dy
-        )
-        half_area += seg_area
-        weighted_tan_50 += seg_area * tan_50
+    segments = calc_wing_segments_geometry(
+        stations, section_sweeps_deg, section_sweep_locations
+    )
+    half_area = sum(seg_area for seg_area, _, _ in segments)
+    weighted_tan_50 = sum(
+        seg_area * math.tan(math.radians(sweep_50))
+        for seg_area, _, sweep_50 in segments
+    )
     return math.degrees(math.atan(weighted_tan_50 / half_area))
 
 
@@ -175,6 +212,57 @@ def calc_vertical_tail_area(
         Vertical tailplane area S_VTP [m^2].
     """
     return SiValue(c_vt * wing_area * wingspan / r_v, "m^2")
+
+
+def calc_exposed_wing_area(
+    wing_area: SiValue,
+    fuselage_width: SiValue,
+    root_chord: SiValue,
+) -> SiValue:
+    """Calculates exposed wing planform area outside the fuselage S_exp = S_W - b_f * c_root [m^2].
+
+    Assumes a constant-chord center section across the fuselage width
+    [Strohmayer - Flugzeugentwurf 2 | p. 77] / [Raymer (2018) | Section 7.2, p. 180].
+
+    Args:
+        wing_area: Total wing reference area S_W [m^2].
+        fuselage_width: Fuselage width b_f [m].
+        root_chord: Wing root chord c_root [m].
+
+    Returns:
+        Exposed wing planform area S_exp [m^2].
+    """
+    return SiValue(max(0.0, wing_area - fuselage_width * root_chord), "m^2")
+
+
+def calc_flapped_wing_area(
+    stations: list[tuple[SiValue, SiValue]],
+    y_start: SiValue,
+    y_end: SiValue,
+) -> SiValue:
+    """Calculates total flapped wing planform area S_W_k between span stations [m^2].
+
+    Integrates piecewise-linear chord c(y) across both half-wings between ``y_start``
+    and ``y_end`` [Raymer (2018) | Fig. 12.21, p. 416] / [Strohmayer - Flugzeugentwurf 2 | p. 38].
+    """
+    if y_start < 0.0:
+        raise ValueError(f"y_start must be non-negative (got {y_start})")
+    if y_end <= y_start:
+        raise ValueError(f"y_end ({y_end}) must exceed y_start ({y_start})")
+
+    half_area = 0.0
+    for (y0, c0), (y1, c1) in zip(stations, stations[1:]):
+        dy = y1 - y0
+        if dy <= 0.0:
+            continue
+        seg_a = max(y0, y_start)
+        seg_b = min(y1, y_end)
+        if seg_b <= seg_a:
+            continue
+        chord_a = c0 + (c1 - c0) * ((seg_a - y0) / dy)
+        chord_b = c0 + (c1 - c0) * ((seg_b - y0) / dy)
+        half_area += 0.5 * (chord_a + chord_b) * (seg_b - seg_a)
+    return SiValue(2.0 * half_area, "m^2")
 
 
 def calc_aspect_ratio(wingspan: SiValue, wing_area: SiValue) -> float:

@@ -67,6 +67,7 @@ class ReferenceAssumptionsParameters:
     """Assumed parameters for the reference aircraft (not directly specified in datasheet)."""
 
     limitLoad: UnitValue
+    maxStallSpeed: UnitValue
     maxTakeOffLiftCoefficient: UnitValue
     oswaldFactor: UnitValue
     relWingThickness: UnitValue
@@ -82,6 +83,10 @@ class ReferenceAssumptionsParameters:
     horizontalTailTaperRatio: UnitValue
     verticalTailTaperRatio: UnitValue
     fuselageWettedArea: UnitValue
+    nacelleLength: UnitValue
+    nacelleMaxCrossSectionArea: UnitValue
+    nacelleWettedArea: UnitValue
+    nacelleInterferenceFactor: UnitValue
 
 
 @dataclass(frozen=True)

@@ -2,7 +2,9 @@
   "initialSizing": {
     "maximumTakeOffMass": [8618, "kg"],
     "zeroLiftDragCoefficient": [0.025, ""],
-    "liftToDragRatioCruise": [14.0, ""]
+    "liftToDragRatioCruise": [14.0, ""],
+    "maxTakeOffLiftCoefficient": [1.82, ""],
+    "maxLandingLiftCoefficient": [2.6, ""]
   },
   "aerodynamics": {
     // null = calculate from polar, "reference" = use reference aircraft L/D, or [value, ""] = fixed L/D
@@ -14,9 +16,9 @@
     "takeOffClimbOswaldDelta": [-0.10, ""]
   },
   "wing": {
-    // 0.6...0.8 Cl_max [Strohmayer Flugzeugentwurf 2 | p. 68]], here 0.7
-    "maxTakeOffLiftCoefficient": [1.82, ""],
-    "maxLandingLiftCoefficient": [2.6, ""],
+    // null = calculate from highLift (FE II), or [value, ""] = fixed C_L,max (1.7-2.1 TO / 1.9-3.3 L [Roskam - Airplane Design, Part I | Table 3.1, p. 91])
+    "maxTakeOffLiftCoefficient": null,
+    "maxLandingLiftCoefficient": null,
     // maximum 10.63 if wingspan should be lower than 24m with 54.15m^2 wing area
     "aspectRatio": [10.5, ""],
     // 2 engines (-5%) and no landing gear on wing (-5%)
@@ -34,7 +36,7 @@
   "empennage": {
     // "transport" or "small" (v_D < 250 kts)
     "massMethod": "transport",
-    // "reference" or [value, ""] (future: "stability"); Twin-Turboprop values [Strohmayer - Flugzeugentwurf 1 | p. 213, p. 218]
+    // "reference" or [value, ""] (future: "stability"); Twin-Turboprop values [Raymer (2018) | Table 6.4, p. 160] / [Strohmayer - Flugzeugentwurf 1 | p. 213, p. 218]
     "horizontalVolumeCoefficient": [0.9, ""],
     "verticalVolumeCoefficient": [0.08, ""],
     // Composite technology factor (0.83-0.88 for CFRP; Raymer Table 15.4, p. 580)
@@ -62,7 +64,12 @@
     "engineLeadingEdgeOffset": [-0.78, "m"],
     "pylonLeadingEdgeOffset": [-0.22, "m"],
     // Composite technology factor (0.90-0.95 for CFRP; Raymer Table 15.4, p. 580)
-    "pylonsTechnologyFactor": [0.95, ""]
+    "pylonsTechnologyFactor": [0.95, ""],
+    // per-nacelle geometry (combined magni650 motor + battery pod)
+    "nacelleLength": [4.0, "m"],
+    "nacelleMaxCrossSectionArea": [0.50, "m^2"],
+    "nacelleWettedArea": [8.2, "m^2"],
+    "nacelleInterferenceFactor": [1.5, ""]
   },
   "fuselage": {
     // "single_door" (1x LH rear door) or "dual_door" (1x RH front door + 1x LH rear door, no overwing exits)
@@ -83,8 +90,8 @@
     "forwardBaggageVolume": [0.8, "m^3"],
     "forwardBaggagePosition": [0.84, "m"],
     "crewPosition": [1.44, "m"],
-    // null = calculate analytically, or [value, "m^2"] = CAD override
-    "wettedArea": null,
+    // null = calculate analytically, or [value, "m^2"] = CAD override (Tail 24.29 + Rumpf 83.40 - Wing 11.76 - Gear 6.35 + 2*2.25)
+    "wettedArea": [94.08, "m^2"],
     // fuselage-mounted landing gear (+7%)
     "fuselageMassPenaltyFactor": [0.07, ""],
     // Composite technology factor (0.90-0.95 for CFRP; Raymer Table 15.4, p. 580)
@@ -109,5 +116,25 @@
   "assumptions": {
     // CS 23.2230 Limit and ultimate loads, CS 23.337 Ammendment 4
     "limitLoad": [3.0, ""]
+  },
+  "highLift": {
+    // Wing + flap C_A,max buildup [Roskam - Airplane Design Part VI | pp. 239-241] / [Strohmayer - Flugzeugentwurf 2 | pp. 22-23, 38]
+    "cleanWingClMax": [1.5, ""],
+    // Outer flap span fraction eta_a = y_out / (b/2); starts at fuselage side (Do 228: ~60-65%) [Raymer (2018) | Fig. 12.21, p. 416]
+    "flapSpanEnd": [0.65, ""],
+    // Fowler Curve B at t/c = 16% [Roskam - Airplane Design Part VI | p. 240] / [Strohmayer - Flugzeugentwurf 2 | p. 22]
+    "deltaCaMaxBasis": [1.72, ""],
+    "takeOff": {
+      // c_f/c = 25%, delta_f = 18 deg [Roskam - Airplane Design Part VI | pp. 240-241] / [Strohmayer - Flugzeugentwurf 2 | pp. 22-23]
+      "k1": [1.0, ""],
+      "k2": [0.77, ""],
+      "k3": [0.57, ""]
+    },
+    "landing": {
+      // c_f/c = 25%, delta_f = 40 deg (reference angle) [Roskam - Airplane Design Part VI | pp. 240-241] / [Strohmayer - Flugzeugentwurf 2 | pp. 22-23]
+      "k1": [1.0, ""],
+      "k2": [1.0, ""],
+      "k3": [1.0, ""]
+    }
   }
 }

@@ -4,9 +4,10 @@ import math
 from typing import TYPE_CHECKING
 
 from data import SiValue
-from formulas.aerodynamics import calc_cruise_lift_coefficient
+from formulas.aerodynamics import calc_cruise_lift_coefficient, calc_pylon_drag_area
 
 if TYPE_CHECKING:
+    from analysis.high_lift import HighLiftAnalyzer
     from analysis.reference_aircraft import ReferenceAircraft
     from components.empennage import EmpennageDesign
     from components.fuselage import FuselageDesign
@@ -24,12 +25,28 @@ class AerodynamicDesign:
         wing: WingDesign,
         fuselage: FuselageDesign,
         empennage: EmpennageDesign,
+        high_lift: HighLiftAnalyzer,
     ) -> None:
         self.design = design
         self.ref = ref
         self.wing = wing
         self.fuselage = fuselage
         self.empennage = empennage
+        self.high_lift = high_lift
+
+    @property
+    def nacelles_drag_area(self) -> SiValue:
+        """Total combined engine/battery nacelles parasite drag area f_nacelles [m^2]."""
+        p = self.design.propulsion
+        per_nacelle = calc_pylon_drag_area(
+            velocity=self.design.mission.cruiseSpeedTAS.si,
+            altitude=self.design.mission.cruiseAltitude.si,
+            length=p.nacelleLength.si,
+            max_cross_section_area=p.nacelleMaxCrossSectionArea.si,
+            wetted_area=p.nacelleWettedArea.si,
+            interference_factor=p.nacelleInterferenceFactor,
+        )
+        return SiValue(per_nacelle * p.numberOfEngines, "m^2")
 
     @property
     def total_drag_area(self) -> SiValue:
@@ -38,6 +55,7 @@ class AerodynamicDesign:
             self.wing.drag_area
             + self.fuselage.drag_area
             + self.empennage.drag_area
+            + self.nacelles_drag_area
             + self.ref.misc_drag_area,
             "m^2",
         )
@@ -83,3 +101,15 @@ class AerodynamicDesign:
         if override is not None:
             return override
         return self.cruise_lift_coefficient / self.cruise_drag_coefficient
+
+    @property
+    def c_l_max_takeoff(self) -> float:
+        """Maximum take-off lift coefficient C_L,max,TO [-]."""
+        fixed = self.design.wing.maxTakeOffLiftCoefficient
+        return fixed if fixed is not None else self.high_lift.c_l_max_takeoff
+
+    @property
+    def c_l_max_landing(self) -> float:
+        """Maximum landing lift coefficient C_L,max,L [-]."""
+        fixed = self.design.wing.maxLandingLiftCoefficient
+        return fixed if fixed is not None else self.high_lift.c_l_max_landing

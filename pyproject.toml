@@ -6,6 +6,7 @@ requires-python = ">=3.11"
 dependencies = [
     "numpy",
     "matplotlib",
+    "pandas>=3.1.2",
 ]
 
 [dependency-groups]

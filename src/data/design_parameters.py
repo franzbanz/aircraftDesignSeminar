@@ -12,6 +12,8 @@ class DesignInitialSizingParameters:
     maximumTakeOffMass: UnitValue
     zeroLiftDragCoefficient: UnitValue
     liftToDragRatioCruise: UnitValue
+    maxTakeOffLiftCoefficient: UnitValue
+    maxLandingLiftCoefficient: UnitValue
 
 
 @dataclass(frozen=True)
@@ -28,8 +30,8 @@ class DesignAerodynamicParameters:
 class DesignWingParameters:
     """Wing geometry, high-lift, and mass assumptions."""
 
-    maxTakeOffLiftCoefficient: UnitValue
-    maxLandingLiftCoefficient: UnitValue
+    maxTakeOffLiftCoefficient: UnitValue | None
+    maxLandingLiftCoefficient: UnitValue | None
     aspectRatio: UnitValue
     wingMassPenaltyFactor: UnitValue
     batteryWingMassFraction: UnitValue
@@ -73,6 +75,10 @@ class DesignPropulsionParameters:
     engineLeadingEdgeOffset: UnitValue
     pylonLeadingEdgeOffset: UnitValue
     pylonsTechnologyFactor: UnitValue
+    nacelleLength: UnitValue
+    nacelleMaxCrossSectionArea: UnitValue
+    nacelleWettedArea: UnitValue
+    nacelleInterferenceFactor: UnitValue
 
 
 @dataclass(frozen=True)
@@ -129,6 +135,26 @@ class DesignLandingGearParameters:
 
 
 @dataclass(frozen=True)
+class DesignFlapSettingParameters:
+    """High-lift flap correction factors (k1, k2, k3) for a flap configuration."""
+
+    k1: UnitValue
+    k2: UnitValue
+    k3: UnitValue
+
+
+@dataclass(frozen=True)
+class DesignHighLiftParameters:
+    """High-lift C_A,max buildup parameters [Strohmayer - Flugzeugentwurf 2]."""
+
+    cleanWingClMax: UnitValue
+    flapSpanEnd: UnitValue
+    deltaCaMaxBasis: UnitValue
+    takeOff: DesignFlapSettingParameters
+    landing: DesignFlapSettingParameters
+
+
+@dataclass(frozen=True)
 class DesignParameters:
     """Top-level container for all battery-powered aircraft design parameters."""
 
@@ -141,3 +167,4 @@ class DesignParameters:
     landingGear: DesignLandingGearParameters
     mission: DesignMissionParameters
     assumptions: DesignAssumptionsParameters
+    highLift: DesignHighLiftParameters

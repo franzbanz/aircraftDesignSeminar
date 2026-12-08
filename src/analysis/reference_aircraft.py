@@ -20,11 +20,13 @@ if TYPE_CHECKING:
 from formulas.aerodynamics import (
     calc_cruise_lift_coefficient,
     calc_fuselage_drag_area,
+    calc_pylon_drag_area,
     calc_tailplane_drag_area,
-    calc_wing_zero_lift_drag_coefficient,
+    calc_wing_drag_area,
 )
 from formulas.geometry import (
     calc_aspect_ratio,
+    calc_exposed_wing_area,
     calc_fuselage_wetted_area,
     calc_horizontal_tail_volume_coefficient,
     calc_vertical_tail_volume_coefficient,
@@ -170,23 +172,30 @@ class ReferenceAircraft:
         return c_l / self.drag_coefficient_from_polar(c_l)
 
     @property
-    def wing_zero_lift_drag_coefficient(self) -> float:
-        """Wing zero-lift drag coefficient c_W0,wing [-]."""
-        return calc_wing_zero_lift_drag_coefficient(
-            velocity=self.data.mission.cruiseSpeedTAS.si,
-            altitude=self.data.mission.cruiseAltitude.si,
-            mean_aerodynamic_chord=self.mean_aerodynamic_chord,
-            rel_thickness=self.data.assumptions.relWingThickness,
-            sweep_deg=self.data.assumptions.wingSweepHalfChord,
+    def exposed_wing_area(self) -> SiValue:
+        """Exposed wing planform area outside the fuselage S_exp [m^2]."""
+        return calc_exposed_wing_area(
+            self.data.dimensions.wingArea.si,
+            self.data.dimensions.fuselageWidth.si,
+            self.data.dimensions.wingRootChord.si,
         )
 
     @property
     def wing_drag_area(self) -> SiValue:
         """Wing parasite drag area f_wing [m^2]."""
-        return SiValue(
-            self.wing_zero_lift_drag_coefficient * self.data.dimensions.wingArea.si,
-            "m^2",
+        return calc_wing_drag_area(
+            velocity=self.data.mission.cruiseSpeedTAS.si,
+            altitude=self.data.mission.cruiseAltitude.si,
+            mean_aerodynamic_chord=self.mean_aerodynamic_chord,
+            exposed_area=self.exposed_wing_area,
+            rel_thickness=self.data.assumptions.relWingThickness,
+            sweep_deg=self.data.assumptions.wingSweepHalfChord,
         )
+
+    @property
+    def wing_zero_lift_drag_coefficient(self) -> float:
+        """Wing zero-lift drag coefficient referenced to wing area c_W0,wing = f_wing / S_ref [-]."""
+        return self.wing_drag_area / self.data.dimensions.wingArea.si
 
     @property
     def fuselage_drag_area(self) -> SiValue:
@@ -225,14 +234,29 @@ class ReferenceAircraft:
         return SiValue(f_htp + f_vtp, "m^2")
 
     @property
+    def nacelles_drag_area(self) -> SiValue:
+        """Total engine nacelles parasite drag area f_nacelles [m^2]."""
+        a = self.data.assumptions
+        per_nacelle = calc_pylon_drag_area(
+            velocity=self.data.mission.cruiseSpeedTAS.si,
+            altitude=self.data.mission.cruiseAltitude.si,
+            length=a.nacelleLength.si,
+            max_cross_section_area=a.nacelleMaxCrossSectionArea.si,
+            wetted_area=a.nacelleWettedArea.si,
+            interference_factor=a.nacelleInterferenceFactor,
+        )
+        return SiValue(per_nacelle * self.data.propulsion.numberOfEngines, "m^2")
+
+    @property
     def misc_drag_area(self) -> SiValue:
-        """Remaining reference drag area (nacelles, gear sponsons, interference, excrescence) [m^2]."""
+        """Remaining reference drag area (gear sponsons, interference, excrescence) [m^2]."""
         total_ref = self.zero_lift_drag_coefficient * self.data.dimensions.wingArea.si
         return SiValue(
             total_ref
             - self.wing_drag_area
             - self.fuselage_drag_area
-            - self.empennage_drag_area,
+            - self.empennage_drag_area
+            - self.nacelles_drag_area,
             "m^2",
         )
 

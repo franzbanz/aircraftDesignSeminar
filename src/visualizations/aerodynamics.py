@@ -33,7 +33,12 @@ def print_aerodynamics_summary(
             ref_aircraft.empennage_drag_area,
         ),
         (
-            "Misc (Nacelles, Gear, Interf.)",
+            "Nacelles & Pylons",
+            aero.nacelles_drag_area,
+            ref_aircraft.nacelles_drag_area,
+        ),
+        (
+            "Misc (Gear, Interf.)",
             ref_aircraft.misc_drag_area,
             ref_aircraft.misc_drag_area,
         ),
@@ -99,6 +104,21 @@ def print_aerodynamics_summary(
         f"C_D = {ref_cd_cr:.5f}, L/D = {ref_ld_cr:.2f}"
     )
     print(f"Electric (L/D)_max: {el_ld_max:.2f} at C_L = {el_cl_opt:.3f}")
+    hl = aero.high_lift
+    cl_clean = hl.design.highLift.cleanWingClMax
+    print("-" * 88)
+    print(
+        f"High-Lift (FE II): S_Wk/S = {hl.flapped_area_ratio:.3f} | "
+        f"Delta K = {hl.delta_k:.3f}"
+    )
+    print(
+        f"  Take-Off C_L,max: Clean {cl_clean:.2f} + Flaps {hl.delta_c_l_flaps_takeoff:.3f} "
+        f"= {hl.c_l_max_takeoff:.3f} (Active: {aero.c_l_max_takeoff:.3f})"
+    )
+    print(
+        f"  Landing  C_L,max: Clean {cl_clean:.2f} + Flaps {hl.delta_c_l_flaps_landing:.3f} "
+        f"= {hl.c_l_max_landing:.3f} (Active: {aero.c_l_max_landing:.3f})"
+    )
     print("=" * 88 + "\n")
 
 
@@ -115,20 +135,23 @@ def plot_aerodynamics(
         "Wing",
         "Fuselage",
         "Empennage (HTP + VTP)",
-        "Misc (Nacelles, Gear, Interf.)",
+        "Nacelles & Pylons",
+        "Misc (Gear, Interf.)",
     ]
-    colors = ["#4a7bb0", "#e67e22", "#27ae60", "#95a5a6"]
+    colors = ["#4a7bb0", "#e67e22", "#27ae60", "#8e44ad", "#95a5a6"]
 
     ref_areas = [
         ref_aircraft.wing_drag_area,
         ref_aircraft.fuselage_drag_area,
         ref_aircraft.empennage_drag_area,
+        ref_aircraft.nacelles_drag_area,
         ref_aircraft.misc_drag_area,
     ]
     el_areas = [
         aircraft.wing.drag_area,
         aircraft.fuselage.drag_area,
         aircraft.empennage.drag_area,
+        aircraft.aerodynamics.nacelles_drag_area,
         ref_aircraft.misc_drag_area,
     ]
 
@@ -137,6 +160,25 @@ def plot_aerodynamics(
 
     x = np.array([0, 1])
     width = 0.52
+
+    def _annotate_bar(x_pos: float, bottom: float, val: SiValue, total: SiValue) -> None:
+        share = val / total
+        if share > 0.07:
+            label, size = f"{val:.3f}\n({share * 100:.1f}%)", 8.5
+        elif share >= 0.03:
+            label, size = f"{val:.3f} ({share * 100:.1f}%)", 7.5
+        else:
+            return
+        ax1.text(
+            x_pos,
+            bottom + val / 2,
+            label,
+            ha="center",
+            va="center",
+            color="white",
+            fontsize=size,
+            fontweight="bold",
+        )
 
     bottom_ref = 0.0
     bottom_el = 0.0
@@ -160,29 +202,8 @@ def plot_aerodynamics(
             edgecolor="white",
             lw=1,
         )
-
-        if v_ref / ref_total_f > 0.07:
-            ax1.text(
-                x[0],
-                bottom_ref + v_ref / 2,
-                f"{v_ref:.3f}\n({v_ref / ref_total_f * 100:.1f}%)",
-                ha="center",
-                va="center",
-                color="white",
-                fontsize=8.5,
-                fontweight="bold",
-            )
-        if v_el / el_total_f > 0.07:
-            ax1.text(
-                x[1],
-                bottom_el + v_el / 2,
-                f"{v_el:.3f}\n({v_el / el_total_f * 100:.1f}%)",
-                ha="center",
-                va="center",
-                color="white",
-                fontsize=8.5,
-                fontweight="bold",
-            )
+        _annotate_bar(float(x[0]), bottom_ref, v_ref, ref_total_f)
+        _annotate_bar(float(x[1]), bottom_el, v_el, el_total_f)
         bottom_ref += v_ref
         bottom_el += v_el
 

@@ -2,7 +2,9 @@
   "initialSizing": {
     "maximumTakeOffMass": [8618, "kg"],
     "zeroLiftDragCoefficient": [0.025, ""],
-    "liftToDragRatioCruise": [14.0, ""]
+    "liftToDragRatioCruise": [14.0, ""],
+    "maxTakeOffLiftCoefficient": [1.7, ""],
+    "maxLandingLiftCoefficient": [2.6, ""]
   },
   "aerodynamics": {
     // Baseline uses the reference aircraft cruise L/D (12.1)
@@ -58,7 +60,12 @@
     "etaElectric": [0.85, ""],
     "engineLeadingEdgeOffset": [-0.79, "m"],
     "pylonLeadingEdgeOffset": [-0.23, "m"],
-    "pylonsTechnologyFactor": [1.0, ""]
+    "pylonsTechnologyFactor": [1.0, ""],
+    // per-nacelle geometry
+    "nacelleLength": [1.52, "m"],
+    "nacelleMaxCrossSectionArea": [0.572, "m^2"],
+    "nacelleWettedArea": [3.60, "m^2"],
+    "nacelleInterferenceFactor": [1.5, ""]
   },
   "fuselage": {
     // "single_door" (1x LH rear door) or "dual_door" (1x RH front door + 1x LH rear door, no overwing exits)
@@ -101,5 +108,21 @@
   },
   "assumptions": {
     "limitLoad": [3.0, ""]
+  },
+  "highLift": {
+    "cleanWingClMax": [1.45, ""],
+    // Outer flap span fraction eta_a = y_out / (b/2); starts at fuselage side (Do 228: ~60-65%)
+    "flapSpanEnd": [0.60, ""],
+    "deltaCaMaxBasis": [1.66, ""],
+    "takeOff": {
+      "k1": [1.0, ""],
+      "k2": [0.68, ""],
+      "k3": [0.55, ""]
+    },
+    "landing": {
+      "k1": [1.0, ""],
+      "k2": [1.0, ""],
+      "k3": [1.0, ""]
+    }
   }
 }
