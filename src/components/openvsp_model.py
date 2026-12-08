@@ -330,6 +330,8 @@ def _scale_tail_geom(
     vsp.SetParmVal(wid, "Span", "XSec_1", half_span)
     vsp.SetParmVal(wid, "Root_Chord", "XSec_1", c_root)
     vsp.SetParmVal(wid, "Tip_Chord", "XSec_1", c_tip)
+    vsp.SetParmVal(wid, "Sweep_Location", "XSec_1", 0.0)
+    vsp.SetParmVal(wid, "Sweep", "XSec_1", math.degrees(math.atan(tan_le)))
     vsp.SetParmVal(wid, "X_Rel_Location", "XForm", x_le)
     vsp.SetParmVal(wid, "Z_Rel_Location", "XForm", z_pos)
     vsp.Update()
