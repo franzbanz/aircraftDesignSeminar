@@ -19,7 +19,6 @@ OPENVSP_DIR: Path = resolve_tool_path("OPENVSP_DIR", "vsp", return_parent=True)
 _OPENVSP_SUBDIRS = ("openvsp", "openvsp_config", "degen_geom", "utilities")
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_VSP3_PATH = _PROJECT_ROOT / "output" / "wing.vsp3"
-DEFAULT_AIRCRAFT_TEMPLATE = _PROJECT_ROOT / "config" / "aircraft_template.vsp3"
 DEFAULT_STABILITY_VSP3 = _PROJECT_ROOT / "output" / "stability_aircraft.vsp3"
 DEFAULT_PLOT3D_PATH = _PROJECT_ROOT / "output" / "wing.p3d"
 
@@ -68,13 +67,6 @@ class OpenVSPWingModel:
         if not resolved.is_file():
             raise FileNotFoundError(f"OpenVSP wing template not found: '{resolved}'.")
         return resolved
-
-    @staticmethod
-    def _find_wing_geom(vsp: Any) -> str:
-        for gid in vsp.FindGeoms():
-            if vsp.GetGeomTypeName(gid) == "Wing":
-                return gid
-        raise ValueError("OpenVSP template does not contain a 'Wing' geometry.")
 
     def _scale_loaded_wing(
         self, vsp: Any, wid: str, root_le_x: SiValue = SiValue(0.0, "m")
@@ -143,7 +135,7 @@ class OpenVSPWingModel:
         """Loads the template wing and scales span and chord independently to match targets."""
         vsp.ClearVSPModel()
         vsp.ReadVSPFile(str(self._resolve_template_path()))
-        wid = self._find_wing_geom(vsp)
+        wid = _find_geom_by_name(vsp, "WingGeom")
         num_segments = self._scale_loaded_wing(vsp, wid, root_le_x=root_le_x)
         return wid, num_segments
 
@@ -251,16 +243,19 @@ class OpenVSPWingModel:
         export_plot3d: Path | None = None,
         root_le_x: SiValue = SiValue(0.0, "m"),
     ) -> None:
-        """Writes the OpenVSP ``.vsp3`` model and Plot3D surface mesh."""
-        vsp, _, _ = self._ensure_built(root_le_x=root_le_x)
+        """Writes the OpenVSP ``.vsp3`` model and Plot3D surface mesh for the wing."""
+        vsp, wid, _ = self._ensure_built(root_le_x=root_le_x)
+        set_wing = vsp.SET_FIRST_USER
+        for gid in vsp.FindGeoms():
+            vsp.SetSetFlag(gid, set_wing, gid == wid)
 
         resolved_output = (output_path or DEFAULT_VSP3_PATH).expanduser().resolve()
         resolved_output.parent.mkdir(parents=True, exist_ok=True)
-        vsp.WriteVSPFile(str(resolved_output), vsp.SET_ALL)
+        vsp.WriteVSPFile(str(resolved_output), set_wing)
 
         p3d_path = (export_plot3d or DEFAULT_PLOT3D_PATH).expanduser().resolve()
         p3d_path.parent.mkdir(parents=True, exist_ok=True)
-        vsp.ExportFile(str(p3d_path), vsp.SET_ALL, vsp.EXPORT_PLOT3D)
+        vsp.ExportFile(str(p3d_path), set_wing, vsp.EXPORT_PLOT3D)
 
 
 def print_openvsp_summary(
@@ -364,11 +359,15 @@ def _scale_fuselage_geom(
 def export_full_stability_vsp3(
     ac: BatteryAircraft,
     output_path: Path = DEFAULT_STABILITY_VSP3,
-    template_path: Path = DEFAULT_AIRCRAFT_TEMPLATE,
+    template_path: Path | None = None,
 ) -> Path:
-    """Loads ``aircraft_template.vsp3`` and scales Wing, Fuselage, HTP, and VTP to ``ac``."""
+    """Loads ``wing.vspTemplate`` and scales Wing, Fuselage, HTP, and VTP to ``ac``."""
     global _ACTIVE_STATE
-    resolved_tpl = template_path.expanduser().resolve()
+    resolved_tpl = (
+        template_path.expanduser().resolve()
+        if template_path is not None
+        else ac.wing.openvsp_model._resolve_template_path()
+    )
     if not resolved_tpl.is_file():
         raise FileNotFoundError(f"OpenVSP aircraft template not found: '{resolved_tpl}'.")
 

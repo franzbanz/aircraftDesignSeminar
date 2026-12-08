@@ -33,7 +33,7 @@
     "leadingEdgeMeanAerodynamicChordPosition": [6.25, "m"],
     "batteryLeadingEdgeOffset": [0.94, "m"],
     // Planform, airfoils, thickness, sweeps, twist, dihedral, and mesh come from this OpenVSP template
-    "vspTemplate": "config/wing_template.vsp3"
+    "vspTemplate": "config/aircraft_template.vsp3"
   },
   "empennage": {
     // "transport" or "small" (v_D < 250 kts)

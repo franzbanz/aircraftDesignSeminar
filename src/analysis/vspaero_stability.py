@@ -312,8 +312,8 @@ def _run_vspaero_analysis(
     return metrics
 
 
-_TARGET_DEADBAND = 0.005  # Acceptance band above minimum SM_aft / C_n_beta targets
-_AIM_OFFSET = 0.002       # Small margin above minimum target to avoid boundary ping-pong
+_TARGET_DEADBAND = 0.002  # Acceptance band above minimum SM_aft / C_n_beta targets
+_AIM_OFFSET = 0.001       # Small margin above minimum target to avoid boundary ping-pong
 _MAX_REL_STEP = 0.25      # Max +/-25% relative volume-coefficient step per iteration
 _CONV_REL_TOL = 0.015     # Relative step convergence tolerance (1.5% of c_HT / c_VT)
 _SM_PER_CHT = 0.75        # Approximate d(SM)/d(c_HT) sensitivity for damped updates
@@ -400,7 +400,13 @@ def run_vspaero_stability_loop(
             and abs(c_vt_next - c_vt) < vt_tol
         )
         if sm_ok and cn_ok and step_converged:
-            print("Outer stability loop converged (targets satisfied).")
+            if stab.sm_fwd > resolved_sm_fwd:
+                print(
+                    f"Outer stability loop converged "
+                    f"(warning: SM_fwd={stab.sm_fwd * 100:.1f}% > max {resolved_sm_fwd * 100:.1f}%)."
+                )
+            else:
+                print("Outer stability loop converged (targets satisfied).")
             break
 
         current_design = replace(
