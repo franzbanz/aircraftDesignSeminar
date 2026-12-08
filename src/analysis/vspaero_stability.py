@@ -205,7 +205,7 @@ def _calc_oei_vtp_area(ac: BatteryAircraft) -> SiValue:
     v_mc = SiValue(emp.vmcFactor * v_s1, "m/s")
     q_mc = calc_dynamic_pressure(v_mc, alt_to)
     single_thrust = ac.total_takeoff_thrust / ac.design.propulsion.numberOfEngines
-    y_eng = ac.design.wing.batterySpanwisePosition.si
+    y_eng = ac.design.propulsion.engineSpanwisePosition.si
     r_v = ac.ref.vertical_tail_lever_arm.si
     return SiValue(
         (emp.oeiDragFactor * single_thrust * y_eng)
@@ -215,7 +215,12 @@ def _calc_oei_vtp_area(ac: BatteryAircraft) -> SiValue:
 
 
 def _build_base_cfg_lines(ac: BatteryAircraft) -> list[str]:
-    """Builds the shared VSPAERO ``.vspaero`` header lines for cruise conditions."""
+    """Builds the shared VSPAERO ``.vspaero`` header lines for cruise conditions.
+
+    Propeller actuator disks are intentionally omitted: cruise propeller normal-force
+    destabilization is negligible (~-0.001..-0.003/rad), and VSPAERO actuator disks
+    do not model blade-element normal forces and over-predict C_n_beta via slipstream wake.
+    """
     alt = ac.design.mission.cruiseAltitude.si
     v_cruise = ac.design.mission.cruiseSpeedTAS.si
     return [

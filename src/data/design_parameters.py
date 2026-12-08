@@ -82,6 +82,7 @@ class DesignPropulsionParameters:
     etaPropCruise: UnitValue
     etaElectric: UnitValue
     engineLeadingEdgeOffset: UnitValue
+    engineSpanwisePosition: UnitValue
     pylonLeadingEdgeOffset: UnitValue
     pylonsTechnologyFactor: UnitValue
     nacelleLength: UnitValue

@@ -68,6 +68,7 @@
     "etaPropCruise": [0.85, ""],
     "etaElectric": [0.85, ""],
     "engineLeadingEdgeOffset": [-0.79, "m"],
+    "engineSpanwisePosition": [2.47, "m"],
     "pylonLeadingEdgeOffset": [-0.23, "m"],
     "pylonsTechnologyFactor": [1.0, ""],
     // per-nacelle geometry

@@ -5,8 +5,8 @@
     "liftToDragRatioCruise": [16.9, ""],
     "maxTakeOffLiftCoefficient": [1.95, ""],
     "maxLandingLiftCoefficient": [2.5, ""],
-    "horizontalVolumeCoefficient": [0.472, ""],
-    "verticalVolumeCoefficient": [0.075, ""]
+    "horizontalVolumeCoefficient": [0.45, ""],
+    "verticalVolumeCoefficient": [0.061, ""]
   },
   "aerodynamics": {
     // null = calculate from polar, "reference" = use reference aircraft L/D, or [value, ""] = fixed L/D
@@ -41,7 +41,8 @@
     // null = calculate via VSPAERO stability loop (from initialSizing), "reference" = reference aircraft, or [value, ""] = fixed
     "horizontalVolumeCoefficient": null,
     "verticalVolumeCoefficient": null,
-    // Stability targets for the outer VSPAERO sizing loop (aft/fwd CoG static margin and C_n_beta [1/rad])
+    // Stability targets for the outer VSPAERO sizing loop (aft/fwd CoG static margin and C_n_beta [1/rad]).
+    // Cruise propeller destabilization is negligible (~-0.001..-0.003/rad for wing-mounted props) and omitted.
     "targetStaticMarginAft": [0.05, ""],
     "maxStaticMarginFwd": [0.30, ""],
     "targetDirectionalStability": [0.10, ""],
@@ -76,6 +77,7 @@
     "etaPropCruise": [0.85, ""],
     "etaElectric": [0.88, ""],
     "engineLeadingEdgeOffset": [-0.78, "m"],
+    "engineSpanwisePosition": [2.47, "m"],
     "pylonLeadingEdgeOffset": [-0.22, "m"],
     // Composite technology factor (0.90-0.95 for CFRP; Raymer Table 15.4, p. 580)
     "pylonsTechnologyFactor": [0.95, ""],
