@@ -193,28 +193,23 @@ def _parse_stab_file(stab_path: Path) -> dict[str, float]:
     return results
 
 
-def _calc_oei_vtp_area(
-    ac: BatteryAircraft,
-    oei_drag_factor: float = 1.05,
-    vmc_factor: float = 1.15,
-    c_y_v_max: float = 0.60,
-    eta_v: float = 0.95,
-) -> SiValue:
+def _calc_oei_vtp_area(ac: BatteryAircraft) -> SiValue:
     """Calculates minimum VTP area required for OEI yaw control at V_MC [m^2]."""
+    emp = ac.design.empennage
     alt_to = ac.constraints.performance.takeOffAltitude.si
     rho_to = isa_density(alt_to)
     v_s1 = math.sqrt(
         (2.0 * ac.mtom * GRAVITY)
         / (rho_to * ac.wing.area * ac.aerodynamics.c_l_max_takeoff)
     )
-    v_mc = SiValue(vmc_factor * v_s1, "m/s")
+    v_mc = SiValue(emp.vmcFactor * v_s1, "m/s")
     q_mc = calc_dynamic_pressure(v_mc, alt_to)
     single_thrust = ac.total_takeoff_thrust / ac.design.propulsion.numberOfEngines
     y_eng = ac.design.wing.batterySpanwisePosition.si
     r_v = ac.ref.vertical_tail_lever_arm.si
     return SiValue(
-        (oei_drag_factor * single_thrust * y_eng)
-        / (q_mc * eta_v * c_y_v_max * r_v),
+        (emp.oeiDragFactor * single_thrust * y_eng)
+        / (q_mc * emp.verticalTailEfficiency * emp.verticalTailMaxSideForceCoefficient * r_v),
         "m^2",
     )
 

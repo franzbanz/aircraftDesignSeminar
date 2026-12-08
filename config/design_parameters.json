@@ -45,6 +45,14 @@
     "targetStaticMarginAft": [0.05, ""],
     "maxStaticMarginFwd": [0.30, ""],
     "targetDirectionalStability": [0.10, ""],
+    // Auto-feather assumed (~1.05 incl. minor trim/bank margin [Torenbeek | Eq. (9-52), p. 332]; without auto-feather ~1.25)
+    "oeiDragFactor": [1.05, ""],
+    // Minimum control speed ratio V_MC / V_S1 (CS-23.149 <= 1.2)
+    "vmcFactor": [1.15, ""],
+    // Max VTP side-force coefficient at full rudder deflection (20-30 deg) for OEI yaw balance [Raymer (2018) | p. 615] / [Torenbeek | p. 335]
+    "verticalTailMaxSideForceCoefficient": [0.60, ""],
+    // Combined VTP dynamic pressure & sidewash efficiency factor eta_V * (1 + d_sigma/d_beta)
+    "verticalTailEfficiency": [0.95, ""],
     // Composite technology factor (0.83-0.88 for CFRP; Raymer Table 15.4, p. 580)
     "technologyFactor": [0.88, ""],
     "horizontalTailAspectRatio": [4.5, ""],

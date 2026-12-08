@@ -54,6 +54,10 @@ class DesignEmpennageParameters:
     targetStaticMarginAft: UnitValue
     maxStaticMarginFwd: UnitValue
     targetDirectionalStability: UnitValue
+    oeiDragFactor: UnitValue
+    vmcFactor: UnitValue
+    verticalTailMaxSideForceCoefficient: UnitValue
+    verticalTailEfficiency: UnitValue
     technologyFactor: UnitValue
     horizontalTailAspectRatio: UnitValue
     verticalTailAspectRatio: UnitValue
