@@ -44,6 +44,11 @@ class StabilityAnalysis:
         """Minimum VTP area required for OEI yaw control at V_MC [m^2]."""
         return _calc_oei_vtp_area(self.aircraft)
 
+    @property
+    def s_h_trim(self) -> SiValue:
+        """Minimum HTP area required for forward-CG landing trim [m^2]."""
+        return _calc_landing_trim_htp_area(self.aircraft)
+
     def run(
         self,
         vsp3_path: Path = DEFAULT_STABILITY_VSP3,
@@ -214,6 +219,23 @@ def _calc_oei_vtp_area(ac: BatteryAircraft) -> SiValue:
     )
 
 
+def _calc_landing_trim_htp_area(ac: BatteryAircraft) -> SiValue:
+    """Calculates minimum HTP area for forward-CG landing trim [Torenbeek | Ch. 9]."""
+    emp = ac.design.empennage
+    mac = ac.wing.mean_aerodynamic_chord
+    x_lemac = ac.wing.x_lemac
+    x_cg_fwd_mac = (ac.cog.extreme_state("forward").x_cg - x_lemac) / mac
+    x_ac_wf_mac = (ac.wing.x_ac - x_lemac) / mac
+    cl_max_ldg = ac.aerodynamics.c_l_max_landing
+    cm_ac_ldg = emp.landingPitchingMomentCoefficient
+    cl_h_min = emp.horizontalTailMinLiftCoefficient
+    eta_h = emp.horizontalTailDynamicPressureRatio
+    r_h = ac.ref.horizontal_tail_lever_arm.si
+    c_ht_trim = (cl_max_ldg * (x_ac_wf_mac - x_cg_fwd_mac) - cm_ac_ldg) / (-cl_h_min * eta_h)
+    s_h_trim = max(0.0, (c_ht_trim * ac.wing.area * mac) / r_h)
+    return SiValue(s_h_trim, "m^2")
+
+
 def _build_base_cfg_lines(ac: BatteryAircraft) -> list[str]:
     """Builds the shared VSPAERO ``.vspaero`` header lines for cruise conditions.
 
@@ -359,7 +381,7 @@ def run_vspaero_stability_loop(
         print(
             f"Iter {it}: MTOM={ac.mtom:.1f} | x_LEMAC={ac.wing.x_lemac:.2f} | "
             f"c_HT={c_ht:.3f} (S_H={ac.empennage.horizontal_tail_area:.2f}, "
-            f"SM={stab.sm_aft * 100:.1f}..{stab.sm_fwd * 100:.1f}%) | "
+            f"SM={stab.sm_aft * 100:.1f}..{stab.sm_fwd * 100:.1f}%, Trim={stab.s_h_trim:.2f}) | "
             f"c_VT={c_vt:.3f} (S_V={ac.empennage.vertical_tail_area:.2f}, "
             f"C_n_beta={stab.c_n_beta:.4f}, OEI={stab.s_v_oei:.2f})"
         )
@@ -371,9 +393,13 @@ def run_vspaero_stability_loop(
                 _MAX_REL_STEP * c_ht,
             )
             step_ht = max(ht_tol, delta_ht) if stab.sm_aft < resolved_sm_aft else delta_ht
-            c_ht_next = max(_C_HT_MIN, c_ht + step_ht)
+            c_ht_stab = max(_C_HT_MIN, c_ht + step_ht)
         else:
-            c_ht_next = c_ht
+            c_ht_stab = c_ht
+        c_ht_trim = (stab.s_h_trim * ref.horizontal_tail_lever_arm.si) / (
+            ac.wing.area * ac.wing.mean_aerodynamic_chord
+        )
+        c_ht_next = max(c_ht_stab, c_ht_trim)
 
         vt_tol = _CONV_REL_TOL * c_vt
         if not (resolved_cn_beta <= stab.c_n_beta <= resolved_cn_beta + _TARGET_DEADBAND):

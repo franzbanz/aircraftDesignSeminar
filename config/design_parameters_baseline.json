@@ -55,7 +55,13 @@
     "horizontalTailRelThickness": [0.12, ""],
     "verticalTailRelThickness": [0.12, ""],
     "horizontalTailTaperRatio": [0.8, ""],
-    "verticalTailTaperRatio": [0.55, ""]
+    "verticalTailTaperRatio": [0.55, ""],
+    // Horizontal tail dynamic pressure ratio eta_H = (V_H / V)^2 (0.85-0.90 conventional, 0.95-1.0 T-tail) [Torenbeek | Ch. 9]
+    "horizontalTailDynamicPressureRatio": [0.90, ""],
+    // Max HTP download lift coefficient for forward-CG landing trim (elevator + trimmable stabilizer ~ -0.80) [Torenbeek | Ch. 9]
+    "horizontalTailMinLiftCoefficient": [-0.80, ""],
+    // Wing-fuselage zero-lift pitching moment coefficient in landing flap config [Torenbeek | Ch. 9]
+    "landingPitchingMomentCoefficient": [-0.35, ""]
   },
   "propulsion": {
     // assumption of engine magni 650 (scaled to 1200kW)

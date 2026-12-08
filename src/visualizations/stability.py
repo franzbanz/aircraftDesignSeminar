@@ -30,8 +30,9 @@ def print_stability_summary(aircraft: BatteryAircraft) -> None:
         f"{stability.sm_mtom * 100:.1f}% / {stability.sm_fwd * 100:.1f}% MAC"
     )
     print(
-        f"Tail Areas (S_HT / S_VT): {aircraft.empennage.horizontal_tail_area:.2f} / "
-        f"{aircraft.empennage.vertical_tail_area:.2f} (OEI floor: {stability.s_v_oei:.2f})"
+        f"Tail Areas (S_HT / S_VT): {aircraft.empennage.horizontal_tail_area:.2f} "
+        f"(Trim min: {stability.s_h_trim:.2f}) / "
+        f"{aircraft.empennage.vertical_tail_area:.2f} (OEI min: {stability.s_v_oei:.2f})"
     )
     print("-" * 78)
     print(
@@ -222,20 +223,28 @@ def _plot_tail_area_comparison(
     aircraft: BatteryAircraft,
     stability: StabilityAnalysis,
 ) -> None:
-    """Compares design tail areas against Do 228 reference and OEI minimum floor."""
-    labels = ["S_HT (Design)", "S_HT (Do 228 Ref)", "S_VT (Design)", "S_V,OEI (Min)", "S_VT (Do 228 Ref)"]
+    """Compares VSPAERO-sized tail areas against landing trim, OEI, and Do 228 reference."""
+    labels = [
+        "S_HT\n(VSPAERO)",
+        "S_HT Min\n(Ldg Trim)",
+        "S_HT\n(Do 228)",
+        "S_VT\n(VSPAERO)",
+        "S_VT Min\n(OEI)",
+        "S_VT\n(Do 228)",
+    ]
     values = [
         aircraft.empennage.horizontal_tail_area.value,
+        stability.s_h_trim.value,
         aircraft.ref.data.dimensions.horizontalTailArea.si.value,
         aircraft.empennage.vertical_tail_area.value,
         stability.s_v_oei.value,
         aircraft.ref.data.dimensions.verticalTailArea.si.value,
     ]
-    colors = ["#1f77b4", "#aec7e8", "#ff7f0e", "#d62728", "#ffbb78"]
+    colors = ["#1f77b4", "#8c564b", "#aec7e8", "#ff7f0e", "#d62728", "#ffbb78"]
 
     bars = ax.bar(labels, values, color=colors, alpha=0.88, edgecolor="black", linewidth=0.6)
     ax.set_ylabel("Area [m²]")
-    ax.set_title("Empennage Areas vs. Reference & OEI Requirement", fontsize=10.5)
+    ax.set_title("Empennage Areas: VSPAERO vs. Trim / OEI / Do 228 Ref", fontsize=10.5)
     ax.grid(True, axis="y", linestyle="--", alpha=0.4)
     ax.tick_params(axis="x", labelsize=8.5)
     ax.set_ylim(0.0, max(values) * 1.18)
@@ -244,10 +253,10 @@ def _plot_tail_area_comparison(
         ax.text(
             bar.get_x() + bar.get_width() / 2.0,
             val + max(values) * 0.02,
-            f"{val:.2f} m²",
+            f"{val:.2f}",
             ha="center",
             va="bottom",
-            fontsize=8.5,
+            fontsize=8.0,
             fontweight="bold",
         )
 
@@ -255,7 +264,7 @@ def _plot_tail_area_comparison(
 def plot_stability(aircraft: BatteryAircraft) -> None:
     """Plots the final-state VSPAERO longitudinal, directional/OEI, and derivative summary."""
     stability = aircraft.stability
-    fig, axes = plt.subplots(2, 2, figsize=(15, 9.2))
+    fig, axes = plt.subplots(2, 2, figsize=(15.5, 9.8), layout="constrained")
     fig.suptitle(
         "VSPAERO Stability & OEI Tail Sizing Overview",
         fontsize=13.5,
@@ -267,5 +276,4 @@ def plot_stability(aircraft: BatteryAircraft) -> None:
     _plot_tail_area_comparison(axes[1, 0], aircraft, stability)
     _plot_derivatives_bar(axes[1, 1], stability)
 
-    plt.tight_layout()
     plt.show()

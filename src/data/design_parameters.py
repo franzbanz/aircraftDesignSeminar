@@ -67,6 +67,9 @@ class DesignEmpennageParameters:
     verticalTailRelThickness: UnitValue
     horizontalTailTaperRatio: UnitValue
     verticalTailTaperRatio: UnitValue
+    horizontalTailDynamicPressureRatio: UnitValue
+    horizontalTailMinLiftCoefficient: UnitValue
+    landingPitchingMomentCoefficient: UnitValue
 
 
 @dataclass(frozen=True)
