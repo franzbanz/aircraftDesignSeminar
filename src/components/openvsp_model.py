@@ -6,6 +6,7 @@ import importlib
 import math
 import sys
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -358,6 +359,91 @@ def _scale_fuselage_geom(
     vsp.Update()
 
 
+@dataclass(frozen=True)
+class TailTemplateSpec:
+    """Planform and fuselage-relative placement read from an OpenVSP tail surface."""
+
+    aspect_ratio: float
+    taper_ratio: float
+    sweep_half_chord_deg: float
+    rel_thickness: float
+    z_pos: float
+    tail_cone_offset: float
+
+
+@dataclass(frozen=True)
+class EmpennageTemplateSpec:
+    """Template fuselage length and HTP/VTP specifications from ``.vsp3``."""
+
+    fuselage_length: float
+    htp: TailTemplateSpec
+    vtp: TailTemplateSpec
+
+
+def _read_tail_spec(vsp: Any, geom_name: str, fuse_len: float) -> TailTemplateSpec:
+    """Extracts trapezoid planform, thickness, z-position, and rear offset from a tail geom."""
+    gid = _find_geom_by_name(vsp, geom_name)
+    ar = vsp.GetParmVal(gid, "TotalAR", "WingGeom")
+    half_span = vsp.GetParmVal(gid, "Span", "XSec_1")
+    c_root = vsp.GetParmVal(gid, "Root_Chord", "XSec_1")
+    c_tip = vsp.GetParmVal(gid, "Tip_Chord", "XSec_1")
+    taper = c_tip / c_root
+    sweep_deg = vsp.GetParmVal(gid, "Sweep", "XSec_1")
+    sweep_loc = vsp.GetParmVal(gid, "Sweep_Location", "XSec_1")
+    x_le = vsp.GetParmVal(gid, "X_Rel_Location", "XForm")
+    z_pos = vsp.GetParmVal(gid, "Z_Rel_Location", "XForm")
+
+    surf = vsp.GetXSecSurf(gid, 0)
+    xs_root = vsp.GetXSec(surf, 0)
+    tc_pid = vsp.GetXSecParm(xs_root, "ThickChord")
+    rel_thickness = vsp.GetParmVal(tc_pid) if tc_pid else 0.12
+
+    tan_le = math.tan(math.radians(sweep_deg)) - sweep_loc * (c_root - c_tip) / half_span
+    tan_50 = tan_le - (c_root - c_tip) / (2.0 * half_span)
+    sweep_50_deg = math.degrees(math.atan(tan_50))
+    y_mac = (half_span / 3.0) * (1.0 + 2.0 * taper) / (1.0 + taper)
+    mac_tpl = (2.0 / 3.0) * c_root * (1.0 + taper + taper**2) / (1.0 + taper)
+    x_ac_tpl = x_le + y_mac * tan_le + 0.25 * mac_tpl
+    return TailTemplateSpec(
+        aspect_ratio=ar,
+        taper_ratio=taper,
+        sweep_half_chord_deg=sweep_50_deg,
+        rel_thickness=rel_thickness,
+        z_pos=z_pos,
+        tail_cone_offset=fuse_len - x_ac_tpl,
+    )
+
+
+@lru_cache(maxsize=8)
+def _read_empennage_template_cached(
+    resolved_tpl_str: str,
+    vsp_dir_str: str,
+) -> EmpennageTemplateSpec:
+    global _ACTIVE_STATE
+    vsp = load_openvsp(Path(vsp_dir_str) if vsp_dir_str else OPENVSP_DIR)
+    _ACTIVE_STATE = None
+    vsp.ClearVSPModel()
+    vsp.ReadVSPFile(resolved_tpl_str)
+    fid = _find_geom_by_name(vsp, "Fuselage")
+    fuse_len = vsp.GetParmVal(fid, "Length", "Design")
+    return EmpennageTemplateSpec(
+        fuselage_length=fuse_len,
+        htp=_read_tail_spec(vsp, "HTP", fuse_len),
+        vtp=_read_tail_spec(vsp, "VTP", fuse_len),
+    )
+
+
+def read_empennage_template_spec(
+    template_path: Path,
+    vsp_dir: Path | None = None,
+) -> EmpennageTemplateSpec:
+    """Reads and caches HTP/VTP planform and fuselage-rear placement from a ``.vsp3`` template."""
+    resolved = template_path.expanduser().resolve()
+    if not resolved.is_file():
+        raise FileNotFoundError(f"OpenVSP aircraft template not found: '{resolved}'.")
+    return _read_empennage_template_cached(str(resolved), str(vsp_dir) if vsp_dir else "")
+
+
 def export_full_stability_vsp3(
     ac: BatteryAircraft,
     output_path: Path = DEFAULT_STABILITY_VSP3,
@@ -384,10 +470,11 @@ def export_full_stability_vsp3(
     htp_area = emp.horizontal_tail_area.value
     htp_mac = emp.horizontal_tail_mac.value
     x_htp_ac = emp.x_htp_ac.value
+    htp_spec = emp.htp_spec
     vtp_area = emp.vertical_tail_area.value
     vtp_mac = emp.vertical_tail_mac.value
-    x_vtp_ac = ac.wing.x_ac + ac.ref.vertical_tail_lever_arm.si
-    z_vtp = 0.25 * ac.fuselage.height
+    x_vtp_ac = emp.x_vtp_ac.value
+    vtp_spec = emp.vtp_spec
 
     vsp = load_openvsp(ac.wing.openvsp_model.vsp_dir)
     _ACTIVE_STATE = None
@@ -402,32 +489,28 @@ def export_full_stability_vsp3(
     fid = _find_geom_by_name(vsp, "Fuselage")
     _scale_fuselage_geom(vsp, fid, length=fuse_len, nose_length=nose_len, tail_length=tail_len)
 
-    # TODO: Read HTP/VTP AR, taper, sweep, and z-position directly from
-    # aircraft_template.vsp3 (and sync with EmpennageDesign) instead of design_parameters.json.
     _scale_tail_geom(
         vsp,
         _find_geom_by_name(vsp, "HTP"),
         area=htp_area,
-        aspect_ratio=ac.design.empennage.horizontalTailAspectRatio,
-        taper_ratio=ac.design.empennage.horizontalTailTaperRatio,
-        sweep_half_chord_deg=ac.design.empennage.horizontalTailSweepHalfChord,
+        aspect_ratio=htp_spec.aspect_ratio,
+        taper_ratio=htp_spec.taper_ratio,
+        sweep_half_chord_deg=htp_spec.sweep_half_chord_deg,
         mac=htp_mac,
         x_ac=x_htp_ac,
-        z_pos=0.0,
+        z_pos=htp_spec.z_pos,
         half_span_only=False,
     )
-    # TODO: Read HTP/VTP AR, taper, sweep, and z-position directly from
-    # aircraft_template.vsp3 (and sync with EmpennageDesign) instead of design_parameters.json.
     _scale_tail_geom(
         vsp,
         _find_geom_by_name(vsp, "VTP"),
         area=vtp_area,
-        aspect_ratio=ac.design.empennage.verticalTailAspectRatio,
-        taper_ratio=ac.design.empennage.verticalTailTaperRatio,
-        sweep_half_chord_deg=ac.design.empennage.verticalTailSweepHalfChord,
+        aspect_ratio=vtp_spec.aspect_ratio,
+        taper_ratio=vtp_spec.taper_ratio,
+        sweep_half_chord_deg=vtp_spec.sweep_half_chord_deg,
         mac=vtp_mac,
         x_ac=x_vtp_ac,
-        z_pos=z_vtp,
+        z_pos=max(vtp_spec.z_pos, 0.25 * ac.fuselage.height),
         half_span_only=True,
     )
 

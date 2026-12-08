@@ -53,15 +53,6 @@
     "verticalTailEfficiency": [0.95, ""],
     // Composite technology factor (0.83-0.88 for CFRP; Raymer Table 15.4, p. 580)
     "technologyFactor": [0.88, ""],
-    "horizontalTailAspectRatio": [4.5, ""],
-    "verticalTailAspectRatio": [1.6, ""],
-    "horizontalTailSweepHalfChord": [0.0, "deg"],
-    "verticalTailSweepHalfChord": [25.0, "deg"],
-    // Standard placeholder (0.12) until tailplane airfoil is selected
-    "horizontalTailRelThickness": [0.12, ""],
-    "verticalTailRelThickness": [0.12, ""],
-    "horizontalTailTaperRatio": [0.8, ""],
-    "verticalTailTaperRatio": [0.55, ""],
     // Horizontal tail dynamic pressure ratio eta_H = (V_H / V)^2 (0.85-0.90 conventional, 0.95-1.0 T-tail) [Torenbeek | Ch. 9]
     "horizontalTailDynamicPressureRatio": [0.90, ""],
     // Max HTP download lift coefficient for forward-CG landing trim (elevator + trimmable stabilizer ~ -0.80) [Torenbeek | Ch. 9]

@@ -166,7 +166,7 @@ def _plot_vtp_oei_vs_stability(
     stability: StabilityAnalysis,
 ) -> None:
     """Plots required VTP area vs. lever arm for directional stability and OEI control."""
-    r_v_cur = aircraft.ref.vertical_tail_lever_arm.si.value
+    r_v_cur = aircraft.empennage.vertical_tail_lever_arm.value
     s_v_cur = aircraft.empennage.vertical_tail_area.value
     s_v_oei_cur = stability.s_v_oei.value
     target_cn_beta = aircraft.design.empennage.targetDirectionalStability.value

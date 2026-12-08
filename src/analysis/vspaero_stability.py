@@ -211,7 +211,7 @@ def _calc_oei_vtp_area(ac: BatteryAircraft) -> SiValue:
     q_mc = calc_dynamic_pressure(v_mc, alt_to)
     single_thrust = ac.total_takeoff_thrust / ac.design.propulsion.numberOfEngines
     y_eng = ac.design.propulsion.engineSpanwisePosition.si
-    r_v = ac.ref.vertical_tail_lever_arm.si
+    r_v = ac.empennage.vertical_tail_lever_arm
     return SiValue(
         (emp.oeiDragFactor * single_thrust * y_eng)
         / (q_mc * emp.verticalTailEfficiency * emp.verticalTailMaxSideForceCoefficient * r_v),
@@ -230,7 +230,7 @@ def _calc_landing_trim_htp_area(ac: BatteryAircraft) -> SiValue:
     cm_ac_ldg = emp.landingPitchingMomentCoefficient
     cl_h_min = emp.horizontalTailMinLiftCoefficient
     eta_h = emp.horizontalTailDynamicPressureRatio
-    r_h = ac.ref.horizontal_tail_lever_arm.si
+    r_h = ac.empennage.horizontal_tail_lever_arm
     c_ht_trim = (cl_max_ldg * (x_ac_wf_mac - x_cg_fwd_mac) - cm_ac_ldg) / (-cl_h_min * eta_h)
     s_h_trim = max(0.0, (c_ht_trim * ac.wing.area * mac) / r_h)
     return SiValue(s_h_trim, "m^2")
@@ -396,7 +396,7 @@ def run_vspaero_stability_loop(
             c_ht_stab = max(_C_HT_MIN, c_ht + step_ht)
         else:
             c_ht_stab = c_ht
-        c_ht_trim = (stab.s_h_trim * ref.horizontal_tail_lever_arm.si) / (
+        c_ht_trim = (stab.s_h_trim * ac.empennage.horizontal_tail_lever_arm) / (
             ac.wing.area * ac.wing.mean_aerodynamic_chord
         )
         c_ht_next = max(c_ht_stab, c_ht_trim)
@@ -414,7 +414,7 @@ def run_vspaero_stability_loop(
             c_vt_stab = max(_C_VT_MIN, c_vt + step_vt)
         else:
             c_vt_stab = c_vt
-        c_vt_oei = (stab.s_v_oei * ref.vertical_tail_lever_arm.si) / (
+        c_vt_oei = (stab.s_v_oei * ac.empennage.vertical_tail_lever_arm) / (
             ac.wing.area * ac.wing.span
         )
         c_vt_next = max(c_vt_stab, c_vt_oei)

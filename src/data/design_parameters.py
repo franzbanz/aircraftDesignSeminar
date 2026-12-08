@@ -57,14 +57,6 @@ class DesignEmpennageParameters:
     verticalTailMaxSideForceCoefficient: UnitValue
     verticalTailEfficiency: UnitValue
     technologyFactor: UnitValue
-    horizontalTailAspectRatio: UnitValue
-    verticalTailAspectRatio: UnitValue
-    horizontalTailSweepHalfChord: UnitValue
-    verticalTailSweepHalfChord: UnitValue
-    horizontalTailRelThickness: UnitValue
-    verticalTailRelThickness: UnitValue
-    horizontalTailTaperRatio: UnitValue
-    verticalTailTaperRatio: UnitValue
     horizontalTailDynamicPressureRatio: UnitValue
     horizontalTailMinLiftCoefficient: UnitValue
     landingPitchingMomentCoefficient: UnitValue

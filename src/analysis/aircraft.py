@@ -210,7 +210,7 @@ class BatteryAircraft:
             self.fuselage.width,
             self.m_battery_required,
         )
-        self.empennage = EmpennageDesign(self.design, self.ref, self.wing)
+        self.empennage = EmpennageDesign(self.design, self.ref, self.wing, self.fuselage)
         self.high_lift = HighLiftAnalyzer(self.design, self.wing)
         self.aerodynamics = AerodynamicDesign(
             self.design,
