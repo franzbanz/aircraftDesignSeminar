@@ -13,6 +13,8 @@ Run from project root:
 from __future__ import annotations
 
 import argparse
+import contextlib
+import io
 import json
 import sys
 from dataclasses import dataclass, replace
@@ -33,6 +35,7 @@ if str(_SRC_DIR) not in sys.path:
 
 from analysis.aircraft import BatteryAircraft  # noqa: E402
 from analysis.reference_aircraft import load_reference_aircraft  # noqa: E402
+from analysis.vspaero_stability import run_vspaero_stability_loop  # noqa: E402
 from data import (  # noqa: E402
     Constraints,
     DesignParameters,
@@ -185,9 +188,21 @@ def _converge(
     constraints: Constraints,
     design: DesignParameters,
     mtom_override: SiValue | None = None,
+    with_stability: bool = False,
+    omp_threads: int = 16,
+    quiet: bool = False,
 ) -> BatteryAircraft:
     """Instantiates and optionally converges a BatteryAircraft for a scenario."""
     ref = load_reference_aircraft(design=design)
+    if mtom_override is None and with_stability:
+        if quiet:
+            with contextlib.redirect_stdout(io.StringIO()):
+                return run_vspaero_stability_loop(
+                    constraints, design, ref, omp_threads=omp_threads
+                )
+        return run_vspaero_stability_loop(
+            constraints, design, ref, omp_threads=omp_threads
+        )
     ac = BatteryAircraft(constraints, design, ref, mtom=mtom_override)
     if mtom_override is None:
         ac.converge_mtom()
@@ -237,17 +252,46 @@ def _print_progress(phase: str, current: int, total: int, detail: str = "") -> N
         sys.stdout.flush()
 
 
+def _warm_start_tail(
+    design: DesignParameters,
+    base_ac: BatteryAircraft,
+) -> DesignParameters:
+    """Seeds tail volume coefficients from the converged baseline for faster stability loops."""
+    return replace(
+        design,
+        empennage=replace(
+            design.empennage,
+            horizontalVolumeCoefficient=UnitValue(
+                base_ac.empennage.horizontal_volume_coefficient, ""
+            ),
+            verticalVolumeCoefficient=UnitValue(
+                base_ac.empennage.vertical_volume_coefficient, ""
+            ),
+        ),
+    )
+
+
 def _run_tasks(
     tasks: list[tuple[int, Constraints, DesignParameters]],
     phase: str,
     labels: list[str],
+    base_ac: BatteryAircraft | None = None,
+    with_stability: bool = False,
+    omp_threads: int = 16,
 ) -> dict[int, BatteryAircraft]:
     """Runs aircraft convergences sequentially with a progress bar."""
     total = len(tasks)
     results_by_idx: dict[int, BatteryAircraft] = {}
     _print_progress(phase, 0, total, "starting")
     for done, (idx, c_mod, d_mod) in enumerate(tasks, start=1):
-        results_by_idx[idx] = _converge(c_mod, d_mod)
+        d_run = _warm_start_tail(d_mod, base_ac) if (with_stability and base_ac is not None) else d_mod
+        results_by_idx[idx] = _converge(
+            c_mod,
+            d_run,
+            with_stability=with_stability,
+            omp_threads=omp_threads,
+            quiet=True,
+        )
         _print_progress(phase, done, total, labels[idx])
     return results_by_idx
 
@@ -257,6 +301,8 @@ def calc_step_sensitivities(
     base_design: DesignParameters,
     base_ac: BatteryAircraft,
     specs: tuple[ParameterSpec, ...],
+    with_stability: bool = False,
+    omp_threads: int = 16,
 ) -> list[SensitivityPoint]:
     """Evaluates the configured realistic perturbation step for each design parameter."""
     prepared: list[tuple[ParameterSpec, float, float, float, str, Constraints, DesignParameters]] = []
@@ -276,6 +322,9 @@ def calc_step_sensitivities(
         [(i, item[5], item[6]) for i, item in enumerate(prepared)],
         "Steps",
         [item[0].label for item in prepared],
+        base_ac=base_ac,
+        with_stability=with_stability,
+        omp_threads=omp_threads,
     )
     results = [
         _make_point(spec, clamped_step, new_val, base_val, unit, ac_map[i], base_ac)
@@ -290,6 +339,8 @@ def calc_parameter_sweeps(
     base_design: DesignParameters,
     base_ac: BatteryAircraft,
     specs: tuple[ParameterSpec, ...],
+    with_stability: bool = False,
+    omp_threads: int = 16,
 ) -> dict[str, list[SensitivityPoint]]:
     """Runs configured [start, stop, step] sweeps for all parameters with a sweep range."""
     sweep_specs = [
@@ -312,6 +363,9 @@ def calc_parameter_sweeps(
         [(i, item[5], item[6]) for i, item in enumerate(prepared)],
         "Sweeps",
         [f"{item[0].label} ({item[1]:+.3g})" for item in prepared],
+        base_ac=base_ac,
+        with_stability=with_stability,
+        omp_threads=omp_threads,
     )
 
     sweeps: dict[str, list[SensitivityPoint]] = {}
@@ -338,6 +392,8 @@ def calc_structural_snowball_factors(
     base_design: DesignParameters,
     base_ac: BatteryAircraft,
     snowball_specs: tuple[tuple[str, tuple[str, ...]], ...],
+    with_stability: bool = False,
+    omp_threads: int = 16,
 ) -> list[StructuralSnowballResult]:
     """Calculates the kg MTOM / kg direct structural mass saving (snowball factor)."""
     prepared: list[tuple[str, Constraints, DesignParameters, SiValue]] = []
@@ -355,6 +411,9 @@ def calc_structural_snowball_factors(
         [(i, item[1], item[2]) for i, item in enumerate(prepared)],
         "Snowball",
         [item[0] for item in prepared],
+        base_ac=base_ac,
+        with_stability=with_stability,
+        omp_threads=omp_threads,
     )
 
     results: list[StructuralSnowballResult] = []
@@ -672,20 +731,32 @@ def _parse_args() -> argparse.Namespace:
         "--output",
         type=Path,
         default=None,
-        help="Output PDF path (defaults to output/parameter_study.pdf or output/parameter_study_baseline.pdf).",
+        help="Output PDF path (defaults to output/parameter_study[_baseline][_stability].pdf).",
     )
     parser.add_argument(
         "--show",
         action="store_true",
         help="Also display interactive matplotlib windows after saving the PDF.",
     )
+    parser.add_argument(
+        "--stability",
+        action="store_true",
+        help="Re-size HTP/VTP via VSPAERO stability loop for every study point.",
+    )
+    parser.add_argument(
+        "--omp-threads",
+        type=int,
+        default=16,
+        help="OpenMP threads passed to VSPAERO when --stability is enabled (default: 16).",
+    )
     args = parser.parse_args()
     if args.baseline:
         args.design = root / "config" / "design_parameters_baseline.json"
-        if args.output is None:
-            args.output = root / "output" / "parameter_study_baseline.pdf"
-    elif args.output is None:
-        args.output = root / "output" / "parameter_study.pdf"
+    if args.output is None:
+        stem = "parameter_study_baseline" if args.baseline else "parameter_study"
+        if args.stability:
+            stem = f"{stem}_stability"
+        args.output = root / "output" / f"{stem}.pdf"
     return args
 
 
@@ -694,12 +765,36 @@ if __name__ == "__main__":
     specs, snowball_specs = load_study_config(args.config)
     constraints = load_constraints()
     base_design = load_design_parameters(args.design)
-    base_ac = _converge(constraints, base_design)
+    base_ac = _converge(
+        constraints,
+        base_design,
+        with_stability=args.stability,
+        omp_threads=args.omp_threads,
+    )
 
-    step_results = calc_step_sensitivities(constraints, base_design, base_ac, specs)
-    sweeps = calc_parameter_sweeps(constraints, base_design, base_ac, specs)
+    step_results = calc_step_sensitivities(
+        constraints,
+        base_design,
+        base_ac,
+        specs,
+        with_stability=args.stability,
+        omp_threads=args.omp_threads,
+    )
+    sweeps = calc_parameter_sweeps(
+        constraints,
+        base_design,
+        base_ac,
+        specs,
+        with_stability=args.stability,
+        omp_threads=args.omp_threads,
+    )
     snowball = calc_structural_snowball_factors(
-        constraints, base_design, base_ac, snowball_specs
+        constraints,
+        base_design,
+        base_ac,
+        snowball_specs,
+        with_stability=args.stability,
+        omp_threads=args.omp_threads,
     )
 
     print_parameter_study(step_results, snowball, base_ac)

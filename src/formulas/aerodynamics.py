@@ -380,10 +380,10 @@ def calc_tailplane_drag_area(
     altitude: SiValue,
     area: SiValue,
     aspect_ratio: float,
-    taper_ratio: float = 1.0,
-    rel_thickness: float = 0.12,
-    sweep_deg: float = 0.0,
-    x_d_over_l: float = 0.30,
+    taper_ratio: float,
+    rel_thickness: float,
+    sweep_deg: float,
+    x_d_over_l: float,
     interference_factor: float = 1.04,
     k_roughness: SiValue = SURFACE_ROUGHNESS,
     laminar_fraction: float = 0.0,
@@ -395,10 +395,10 @@ def calc_tailplane_drag_area(
         altitude: Flight altitude [m].
         area: Tailplane reference area S_HTP or S_VTP [m^2].
         aspect_ratio: Tailplane aspect ratio [-].
-        taper_ratio: Tailplane taper ratio lambda = c_tip / c_root [-]. Defaults to 1.0.
-        rel_thickness: Relative airfoil thickness t/c [-]. Defaults to 0.12.
-        sweep_deg: Sweep angle at maximum thickness / half-chord line [deg]. Defaults to 0.0.
-        x_d_over_l: Chordwise location of maximum thickness (x/c)_tmax [-]. Defaults to 0.30.
+        taper_ratio: Tailplane taper ratio lambda = c_tip / c_root [-].
+        rel_thickness: Relative airfoil thickness t/c [-].
+        sweep_deg: Sweep angle at maximum thickness / half-chord line [deg].
+        x_d_over_l: Chordwise location of maximum thickness (x/c)_tmax [-].
         interference_factor: Tailplane interference factor IF_tail [-]. Defaults to 1.04.
         k_roughness: Equivalent sand grain surface roughness [m]. Defaults to 6.34e-6 m.
         laminar_fraction: Laminar boundary layer fraction [0..1]. Defaults to 0.0.
@@ -427,7 +427,7 @@ def calc_pylon_drag_area(
     length: SiValue,
     max_cross_section_area: SiValue,
     wetted_area: SiValue,
-    interference_factor: float = 1.5,
+    interference_factor: float,
     k_roughness: SiValue = SURFACE_ROUGHNESS,
     laminar_fraction: float = 0.0,
 ) -> SiValue:
@@ -439,7 +439,7 @@ def calc_pylon_drag_area(
         length: Nacelle/pod length l [m].
         max_cross_section_area: Maximum cross-sectional area A_max [m^2].
         wetted_area: Wetted surface area S_wet [m^2].
-        interference_factor: Interference factor IF [Raymer | Section 12.5.5, p. 425] [-]. Defaults to 1.5.
+        interference_factor: Interference factor IF [Raymer | Section 12.5.5, p. 425] [-].
         k_roughness: Equivalent sand grain surface roughness [m]. Defaults to 6.34e-6 m.
         laminar_fraction: Laminar boundary layer fraction [0..1]. Defaults to 0.0.
 

@@ -367,6 +367,7 @@ class TailTemplateSpec:
     taper_ratio: float
     sweep_half_chord_deg: float
     rel_thickness: float
+    x_d_over_l: float
     z_pos: float
     te_offset: float
 
@@ -397,6 +398,8 @@ def _read_tail_spec(vsp: Any, geom_name: str, fuse_len: float) -> TailTemplateSp
     xs_root = vsp.GetXSec(surf, 0)
     tc_pid = vsp.GetXSecParm(xs_root, "ThickChord")
     rel_thickness = vsp.GetParmVal(tc_pid) if tc_pid else 0.12
+    pts = vsp.GetAirfoilCoordinates(gid, 0.5)
+    x_d_over_l = max(pts, key=lambda p: abs(p.y())).x() if pts else 0.30
 
     tan_le = math.tan(math.radians(sweep_deg)) - sweep_loc * (c_root - c_tip) / half_span
     tan_50 = tan_le - (c_root - c_tip) / (2.0 * half_span)
@@ -406,6 +409,7 @@ def _read_tail_spec(vsp: Any, geom_name: str, fuse_len: float) -> TailTemplateSp
         taper_ratio=taper,
         sweep_half_chord_deg=sweep_50_deg,
         rel_thickness=rel_thickness,
+        x_d_over_l=x_d_over_l,
         z_pos=z_pos,
         te_offset=fuse_len - (x_le + c_root),
     )

@@ -82,6 +82,10 @@ class ReferenceAssumptionsParameters:
     verticalTailSweepHalfChord: UnitValue
     horizontalTailTaperRatio: UnitValue
     verticalTailTaperRatio: UnitValue
+    horizontalTailRelThickness: UnitValue
+    verticalTailRelThickness: UnitValue
+    horizontalTailMaxThicknessLocation: UnitValue
+    verticalTailMaxThicknessLocation: UnitValue
     fuselageWettedArea: UnitValue
     nacelleLength: UnitValue
     nacelleMaxCrossSectionArea: UnitValue

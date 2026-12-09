@@ -277,6 +277,7 @@ class EmpennageDesign:
             taper_ratio=self.htp_spec.taper_ratio,
             rel_thickness=self.htp_spec.rel_thickness,
             sweep_deg=self.htp_spec.sweep_half_chord_deg,
+            x_d_over_l=self.htp_spec.x_d_over_l,
         )
 
     @property
@@ -290,6 +291,7 @@ class EmpennageDesign:
             taper_ratio=self.vtp_spec.taper_ratio,
             rel_thickness=self.vtp_spec.rel_thickness,
             sweep_deg=self.vtp_spec.sweep_half_chord_deg,
+            x_d_over_l=self.vtp_spec.x_d_over_l,
         )
 
     @property

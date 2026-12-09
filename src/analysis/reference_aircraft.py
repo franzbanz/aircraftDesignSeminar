@@ -221,7 +221,9 @@ class ReferenceAircraft:
             area=self.data.dimensions.horizontalTailArea.si,
             aspect_ratio=self.data.assumptions.horizontalTailAspectRatio,
             taper_ratio=self.data.assumptions.horizontalTailTaperRatio,
+            rel_thickness=self.data.assumptions.horizontalTailRelThickness,
             sweep_deg=self.data.assumptions.horizontalTailSweepHalfChord,
+            x_d_over_l=self.data.assumptions.horizontalTailMaxThicknessLocation,
         )
         f_vtp = calc_tailplane_drag_area(
             velocity=self.data.mission.cruiseSpeedTAS.si,
@@ -229,7 +231,9 @@ class ReferenceAircraft:
             area=self.data.dimensions.verticalTailArea.si,
             aspect_ratio=self.data.assumptions.verticalTailAspectRatio,
             taper_ratio=self.data.assumptions.verticalTailTaperRatio,
+            rel_thickness=self.data.assumptions.verticalTailRelThickness,
             sweep_deg=self.data.assumptions.verticalTailSweepHalfChord,
+            x_d_over_l=self.data.assumptions.verticalTailMaxThicknessLocation,
         )
         return SiValue(f_htp + f_vtp, "m^2")
 

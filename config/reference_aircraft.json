@@ -91,6 +91,11 @@
     "horizontalTailTaperRatio": [1.0, ""],
     // measured from 3-view (c_tip / c_root = 1.23 m / 2.73 m)
     "verticalTailTaperRatio": [0.45, ""],
+    // standard symmetrical tailplane airfoil thickness & max-thickness location (NACA 0012 ~ 12%, x/c = 0.30)
+    "horizontalTailRelThickness": [0.12, ""],
+    "verticalTailRelThickness": [0.12, ""],
+    "horizontalTailMaxThicknessLocation": [0.30, ""],
+    "verticalTailMaxThicknessLocation": [0.30, ""],
     // sideview ~ 2*27.50m^2 + topview ~ 2*21.0m^2
     "fuselageWettedArea": [97, "m^2"],
     // per-nacelle geometry
