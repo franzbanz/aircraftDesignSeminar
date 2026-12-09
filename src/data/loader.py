@@ -62,9 +62,9 @@ def _parameter_group(raw_group: dict[str, Any]) -> dict[str, Any]:
 
 
 def _sync_dataclass_fields_in_source(cls: type, json_keys: list[str]) -> bool:
-    """Updates the ``field: UnitValue`` declarations of ``cls`` in its Python source file.
+    """Updates the field declarations of ``cls`` in its Python source file.
 
-    Preserves class docstrings and any ``@property`` or method definitions on the class.
+    Preserves class docstrings, existing field type annotations, and any methods.
 
     Args:
         cls: Dataclass type whose source definition should be updated.
@@ -80,20 +80,59 @@ def _sync_dataclass_fields_in_source(cls: type, json_keys: list[str]) -> bool:
     path = Path(source_file)
     content = path.read_text(encoding="utf-8")
     newline = "\r\n" if "\r\n" in content else "\n"
+    lines = content.splitlines(keepends=True)
 
-    pattern = re.compile(
-        rf"(class {re.escape(cls.__name__)}:\r?\n"
-        rf'(?:    """.*?"""\r?\n\r?\n)?)'
-        rf"((?:    \w+:\s*(?:UnitValue|Parameter)\r?\n)+)",
-        re.DOTALL,
-    )
-    new_fields_block = "".join(f"    {key}: UnitValue{newline}" for key in json_keys)
-    new_content, count = pattern.subn(rf"\g<1>{new_fields_block}", content, count=1)
+    class_header = f"class {cls.__name__}:"
+    start_idx = next((i for i, ln in enumerate(lines) if ln.startswith(class_header)), None)
+    if start_idx is None:
+        return False
 
-    if count > 0 and new_content != content:
-        path.write_text(new_content, encoding="utf-8")
-        return True
-    return False
+    idx = start_idx + 1
+    while idx < len(lines) and not lines[idx].strip():
+        idx += 1
+    if idx < len(lines) and lines[idx].lstrip().startswith('"""'):
+        if lines[idx].count('"""') >= 2 and len(lines[idx].strip()) > 3:
+            idx += 1
+        else:
+            idx += 1
+            while idx < len(lines) and '"""' not in lines[idx]:
+                idx += 1
+            if idx < len(lines):
+                idx += 1
+    while idx < len(lines) and not lines[idx].strip():
+        idx += 1
+
+    fields_start = idx
+    existing_lines: dict[str, str] = {}
+    field_re = re.compile(r"^    (\w+):\s*.+$")
+    while idx < len(lines):
+        stripped = lines[idx].rstrip("\r\n")
+        if not stripped:
+            idx += 1
+            continue
+        if stripped.startswith("    @") or stripped.startswith("    def ") or not stripped.startswith("    "):
+            break
+        match = field_re.match(stripped)
+        if not match:
+            break
+        existing_lines[match.group(1)] = lines[idx]
+        idx += 1
+    fields_end = idx
+    while fields_end > fields_start and not lines[fields_end - 1].strip():
+        fields_end -= 1
+
+    if not existing_lines:
+        return False
+
+    new_fields = [
+        existing_lines.get(key, f"    {key}: UnitValue{newline}") for key in json_keys
+    ]
+    if new_fields == lines[fields_start:fields_end]:
+        return False
+
+    updated = "".join([*lines[:fields_start], *new_fields, *lines[fields_end:]])
+    path.write_text(updated, encoding="utf-8")
+    return True
 
 
 def instantiate_dataclass_with_extra_warning(
