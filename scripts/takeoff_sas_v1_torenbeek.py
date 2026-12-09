@@ -177,11 +177,13 @@ def read_live_aircraft(design_path: Path, constraints_path: Path,
                 "mass_kg": float(aircraft.mtom),
                 "area_m2": float(wing.area),
                 "aspect_ratio": float(wing.aspect_ratio),
+                "clmax_takeoff": float(aircraft.aerodynamics.c_l_max_takeoff),
             }
         sources = {
             "mass_kg": "src/analysis/aircraft.py: BatteryAircraft.converge_mtom() -> mtom",
             "area_m2": "src/components/wing.py: WingDesign.area",
             "aspect_ratio": "src/components/wing.py: WingDesign.aspect_ratio",
+            "clmax_takeoff": "src/analysis/aerodynamics.py: AerodynamicDesign.c_l_max_takeoff",
             "mass_model_iterations": len(history) - 1,
         }
         return values, sources
@@ -215,15 +217,22 @@ def load_inputs(args: argparse.Namespace) -> tuple[Inputs, dict, list[str], dict
             notes.append(f"Live model unavailable: {exc}")
     if values is None:
         aircraft = read_json(args.aircraft_file)
+        clmax_key = "maxTakeOffLiftCoefficient"
+        clmax_group = "initialSizing" if design["wing"].get(clmax_key) is None else "wing"
         values = {
             "mass_kg": quantity(aircraft["mass"], "takeOffMassMax", "kg"),
             "area_m2": quantity(aircraft["dimensions"], "wingArea", "m^2"),
             "aspect_ratio": quantity(design["wing"], "aspectRatio", ""),
+            "clmax_takeoff": (
+                args.clmax if args.clmax is not None
+                else quantity(design[clmax_group], clmax_key, "")
+            ),
         }
         sources = {
             "mass_kg": f"{args.aircraft_file}: mass.takeOffMassMax (declared file value)",
             "area_m2": f"{args.aircraft_file}: dimensions.wingArea",
             "aspect_ratio": f"{args.design}: wing.aspectRatio",
+            "clmax_takeoff": f"{args.design}: {clmax_group}.{clmax_key}",
         }
         notes.append("Base MTOM and area are declared aircraft-file values, NOT live convergence results; any CLI overrides are identified in input_sources.")
 
@@ -240,7 +249,6 @@ def load_inputs(args: argparse.Namespace) -> tuple[Inputs, dict, list[str], dict
     rho = rho0 * (1 - 2.25577e-5 * altitude) ** 4.2559
     inputs = Inputs(
         **values,
-        clmax_takeoff=quantity(design["wing"], "maxTakeOffLiftCoefficient", ""),
         total_shaft_power_w=int(n) * power_per_engine,
         engines=int(n),
         propeller_diameter_m=args.propeller_diameter,
@@ -249,7 +257,6 @@ def load_inputs(args: argparse.Namespace) -> tuple[Inputs, dict, list[str], dict
         gravity_m_s2=gravity,
     )
     sources.update({
-        "clmax_takeoff": f"{args.design}: wing.maxTakeOffLiftCoefficient",
         "total_shaft_power_w": f"{args.design}: propulsion.engineTakeOffPower * numberOfEngines",
         "engines": f"{args.design}: propulsion.numberOfEngines",
         "propeller_diameter_m": "Reference assumption: EASA A.359 Issue 08, p.45, F.III.6.1, 2.5 m",
