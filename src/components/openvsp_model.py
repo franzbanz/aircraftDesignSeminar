@@ -94,11 +94,24 @@ class OpenVSPWingModel:
             for idx in range(1, num_segments + 1)
         ]
 
-        span_scale = self.target_span / orig_span
-        chord_scale = (self.target_area / orig_area) / span_scale
+        orig_half_span = 0.5 * orig_span
+        target_half_span = 0.5 * self.target_span
+        inner_span = orig_sections[0][0]
+        if num_segments > 1 and orig_half_span > inner_span and target_half_span > inner_span:
+            outer_scale = (target_half_span - inner_span) / (orig_half_span - inner_span)
+            new_spans = [inner_span] + [s * outer_scale for s, _, _ in orig_sections[1:]]
+        else:
+            span_scale = self.target_span / orig_span
+            new_spans = [s * span_scale for s, _, _ in orig_sections]
 
-        for sect_idx, (sec_span, root_chord, tip_chord) in enumerate(
-            orig_sections, start=1
+        unscaled_area = sum(
+            new_span * (root_chord + tip_chord)
+            for new_span, (_, root_chord, tip_chord) in zip(new_spans, orig_sections, strict=True)
+        )
+        chord_scale = self.target_area / unscaled_area
+
+        for sect_idx, (new_span, (_, root_chord, tip_chord)) in enumerate(
+            zip(new_spans, orig_sections, strict=True), start=1
         ):
             vsp.SetDriverGroup(
                 wid,
@@ -110,7 +123,7 @@ class OpenVSPWingModel:
             # Update immediately per section so OpenVSP activates drivers and updates section areas.
             vsp.Update()
             group = f"XSec_{sect_idx}"
-            vsp.SetParmVal(wid, "Span", group, sec_span * span_scale)
+            vsp.SetParmVal(wid, "Span", group, new_span)
             vsp.SetParmVal(wid, "Root_Chord", group, root_chord * chord_scale)
             vsp.SetParmVal(wid, "Tip_Chord", group, tip_chord * chord_scale)
             vsp.Update()
