@@ -74,6 +74,9 @@ class SensitivityPoint:
     delta_mtom: SiValue
     delta_mtom_pct: float
     delta_battery: SiValue
+    energy_per_pax_km: float
+    delta_energy_pct: float
+    cruise_ld: float
     mode: str = "abs"
 
 
@@ -200,15 +203,31 @@ def _converge(
         if quiet:
             with contextlib.redirect_stdout(io.StringIO()):
                 return run_vspaero_stability_loop(
-                    constraints, design, ref, omp_threads=omp_threads
+                    constraints,
+                    design,
+                    ref,
+                    omp_threads=omp_threads,
+                    include_damping=False,
                 )
         return run_vspaero_stability_loop(
-            constraints, design, ref, omp_threads=omp_threads
+            constraints,
+            design,
+            ref,
+            omp_threads=omp_threads,
+            include_damping=False,
         )
     ac = BatteryAircraft(constraints, design, ref, mtom=mtom_override)
     if mtom_override is None:
         ac.converge_mtom()
     return ac
+
+
+def _trip_kwh_per_pax_km(ac: BatteryAircraft) -> float:
+    """Calculates specific trip energy consumption [kWh / (PAX * km)]."""
+    trip_kwh = ac.mission_energy.trip_energy().to("kWh").value
+    dist_km = ac.design.mission.range.si.to("km").value
+    pax = ac.design.mission.numberOfPassengers.value
+    return trip_kwh / (pax * dist_km)
 
 
 def _make_point(
@@ -223,6 +242,8 @@ def _make_point(
     """Builds a SensitivityPoint comparing a converged aircraft to the baseline."""
     delta_mtom = SiValue(ac.mtom - base_ac.mtom, "kg")
     delta_battery = SiValue(ac.mass.battery - base_ac.mass.battery, "kg")
+    e_pax_km = _trip_kwh_per_pax_km(ac)
+    base_e_pax_km = _trip_kwh_per_pax_km(base_ac)
     return SensitivityPoint(
         parameter_name=spec.path,
         label=spec.label,
@@ -236,6 +257,9 @@ def _make_point(
         delta_mtom=delta_mtom,
         delta_mtom_pct=(delta_mtom / base_ac.mtom) * 100.0,
         delta_battery=delta_battery,
+        energy_per_pax_km=e_pax_km,
+        delta_energy_pct=((e_pax_km - base_e_pax_km) / base_e_pax_km) * 100.0,
+        cruise_ld=ac.aerodynamics.lift_to_drag_cruise,
         mode=spec.mode,
     )
 
@@ -366,16 +390,21 @@ def calc_parameter_sweeps(
             new_val, _ = _resolve_base_value(c_mod, d_mod, base_ac, spec.path)
             prepared.append((spec, raw_step, new_val, base_val, unit, c_mod, d_mod))
 
+    non_zero_tasks = [
+        (i, item[5], item[6], with_stability or item[0].stability)
+        for i, item in enumerate(prepared)
+        if abs(item[1]) > 1e-12
+    ]
     ac_map = _run_tasks(
-        [
-            (i, item[5], item[6], with_stability or item[0].stability)
-            for i, item in enumerate(prepared)
-        ],
+        non_zero_tasks,
         "Sweeps",
         [f"{item[0].label} ({item[1]:+.3g})" for item in prepared],
         base_ac=base_ac,
         omp_threads=omp_threads,
     )
+    for i, item in enumerate(prepared):
+        if abs(item[1]) <= 1e-12:
+            ac_map[i] = base_ac
 
     sweeps: dict[str, list[SensitivityPoint]] = {}
     cursor = 0
@@ -456,20 +485,22 @@ def print_parameter_study(
     print("=" * 88)
     print(
         f"Reference Converged State: MTOM = {base_ac.mtom:.1f} | "
-        f"Battery = {base_ac.mass.battery:.1f} | Structure = {base_ac.mass.structure:.1f}"
+        f"Battery = {base_ac.mass.battery:.1f} | Structure = {base_ac.mass.structure:.1f} | "
+        f"Trip = {_trip_kwh_per_pax_km(base_ac):.4f} kWh/(PAX*km) | L/D = {base_ac.aerodynamics.lift_to_drag_cruise:.2f}"
     )
-    print("-" * 88)
+    print("-" * 104)
     print("CONFIGURED REALISTIC PARAMETER STEPS (SORTED BY |dMTOM|):")
     print(
-        f"{'Parameter Step':<32} | {'Base -> New':<17} | {'dMTOM [kg]':>10} | "
-        f"{'dMTOM [%]':>9} | {'dBat [kg]':>10}"
+        f"{'Parameter Step':<30} | {'Base -> New':<15} | {'dMTOM [kg]':>10} | "
+        f"{'dMTOM [%]':>9} | {'dBat [kg]':>9} | {'kWh/PAX*km':>10} | {'L/D':>5}"
     )
-    print("-" * 88)
+    print("-" * 104)
     for pt in step_results:
         pair = f"{pt.base_value:.3g} -> {pt.param_value:.3g}"
         print(
-            f"{pt.label:<32} | {pair:<17} | {float(pt.delta_mtom):+10.1f} | "
-            f"{pt.delta_mtom_pct:+8.2f}% | {float(pt.delta_battery):+10.1f}"
+            f"{pt.label:<30} | {pair:<15} | {float(pt.delta_mtom):+10.1f} | "
+            f"{pt.delta_mtom_pct:+8.2f}% | {float(pt.delta_battery):+9.1f} | "
+            f"{pt.energy_per_pax_km:10.4f} | {pt.cruise_ld:5.2f}"
         )
     if snowball_results:
         print("-" * 88)
@@ -507,9 +538,10 @@ def _build_summary_figure(
     fig.text(
         0.06,
         0.905,
-        f"Reference Converged State:  MTOM = {float(base_ac.mtom):.1f} kg   |   "
+        f"Reference:  MTOM = {float(base_ac.mtom):.1f} kg   |   "
         f"Battery = {float(base_ac.mass.battery):.1f} kg   |   "
-        f"Structure = {float(base_ac.mass.structure):.1f} kg",
+        f"Trip = {_trip_kwh_per_pax_km(base_ac):.4f} kWh/(PAX·km)   |   "
+        f"L/D = {base_ac.aerodynamics.lift_to_drag_cruise:.2f}",
         fontsize=10.5,
         color="#34495e",
     )
@@ -522,12 +554,23 @@ def _build_summary_figure(
             f"{float(pt.delta_mtom):+.1f} kg",
             f"{pt.delta_mtom_pct:+.2f}%",
             f"{float(pt.delta_battery):+.1f} kg",
+            f"{pt.energy_per_pax_km:.4f} ({pt.delta_energy_pct:+.1f}%)",
+            f"{pt.cruise_ld:.2f}",
         ]
         for pt in step_results
     ]
     t1 = ax.table(
         cellText=sens_rows,
-        colLabels=["Parameter Step", "Base", "New", "dMTOM [kg]", "dMTOM [%]", "dBattery [kg]"],
+        colLabels=[
+            "Parameter Step",
+            "Base",
+            "New",
+            "dMTOM [kg]",
+            "dMTOM [%]",
+            "dBattery [kg]",
+            "kWh/(PAX·km)",
+            "L/D",
+        ],
         loc="center",
         bbox=Bbox.from_bounds(0.0, 0.04, 1.0, 0.83),
     )
@@ -649,7 +692,7 @@ def _build_snowball_figure(snowball_results: list[StructuralSnowballResult]) -> 
 
 
 def _build_sweep_figures(sweeps: dict[str, list[SensitivityPoint]]) -> list[Figure]:
-    """Builds 2x3 subplot grids of individual parameter sweeps against MTOM [kg]."""
+    """Builds 2x3 subplot grids of parameter sweeps vs. MTOM [kg] and kWh/(PAX·km)."""
     items = [(name, pts) for name, pts in sweeps.items() if pts]
     figs: list[Figure] = []
     chunk_size = 6
@@ -657,9 +700,9 @@ def _build_sweep_figures(sweeps: dict[str, list[SensitivityPoint]]) -> list[Figu
     for i in range(0, len(items), chunk_size):
         chunk = items[i : i + chunk_size]
         page_num = i // chunk_size + 1
-        fig, axes = plt.subplots(2, 3, figsize=(11.69, 8.27))
+        fig, axes = plt.subplots(2, 3, figsize=(12.8, 8.27))
         fig.suptitle(
-            f"Parameter Sweeps vs. Converged MTOM (Page {page_num})",
+            f"Parameter Sweeps: MTOM & Specific Energy (Page {page_num})",
             fontsize=14,
             fontweight="bold",
         )
@@ -667,23 +710,40 @@ def _build_sweep_figures(sweeps: dict[str, list[SensitivityPoint]]) -> list[Figu
 
         for ax, (name, pts) in zip(flat_axes, chunk):
             xs = [p.param_value for p in pts]
-            ys = [float(p.mtom) for p in pts]
+            ys_mtom = [float(p.mtom) for p in pts]
+            ys_eff = [p.energy_per_pax_km for p in pts]
             base_x = pts[0].base_value
             unit = f" [{pts[0].unit}]" if pts[0].unit else " [-]"
             title = name.split(" (")[0]
 
-            ax.plot(xs, ys, "-o", markersize=4.5, lw=2.0, color="#2980b9")
-            ax.axvline(base_x, color="#e74c3c", ls="--", lw=1.2, label=f"Ref: {base_x:.3g}")
+            l1 = ax.plot(xs, ys_mtom, "-o", markersize=4.2, lw=2.0, color="#2980b9", label="MTOM [kg]")
+            l_ref = ax.axvline(base_x, color="#7f8c8d", ls=":", lw=1.2, label=f"Ref: {base_x:.3g}")
             ax.set_title(title, fontsize=10.5, fontweight="bold")
             ax.set_xlabel(f"{title}{unit}", fontsize=9)
-            ax.set_ylabel("MTOM [kg]", fontsize=9)
+            ax.set_ylabel("MTOM [kg]", fontsize=8.5, color="#2980b9")
+            ax.tick_params(axis="y", labelcolor="#2980b9", labelsize=8)
             ax.grid(True, linestyle=":", alpha=0.6)
-            ax.legend(loc="best", fontsize=8)
+
+            ax2 = ax.twinx()
+            l2 = ax2.plot(
+                xs,
+                ys_eff,
+                "--s",
+                markersize=3.8,
+                lw=1.7,
+                color="#e67e22",
+                label="kWh/(PAX·km)",
+            )
+            ax2.set_ylabel("kWh/(PAX·km)", fontsize=8.5, color="#e67e22")
+            ax2.tick_params(axis="y", labelcolor="#e67e22", labelsize=8)
+
+            lines = [*l1, *l2, l_ref]
+            ax.legend(lines, [str(ln.get_label()) for ln in lines], loc="best", fontsize=7.2)
 
         for ax in flat_axes[len(chunk) :]:
             ax.axis("off")
 
-        fig.tight_layout()
+        fig.tight_layout(w_pad=2.2)
         figs.append(fig)
 
     return figs

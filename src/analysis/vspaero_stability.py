@@ -334,10 +334,10 @@ def _run_vspaero_analysis(
     return metrics
 
 
-_TARGET_DEADBAND = 0.002  # Acceptance band above minimum SM_aft / C_n_beta targets
-_AIM_OFFSET = 0.001       # Small margin above minimum target to avoid boundary ping-pong
-_MAX_REL_STEP = 0.25      # Max +/-25% relative volume-coefficient step per iteration
-_CONV_REL_TOL = 0.015     # Relative step convergence tolerance (1.5% of c_HT / c_VT)
+_TARGET_DEADBAND = 0.0015  # Acceptance band above minimum SM_aft / C_n_beta targets
+_AIM_OFFSET = 0.0007       # Small margin above minimum target to avoid boundary ping-pong
+_MAX_REL_STEP = 0.25       # Max +/-25% relative volume-coefficient step per iteration
+_CONV_REL_TOL = 0.008      # Relative step convergence tolerance (0.8% of c_HT / c_VT)
 _SM_PER_CHT = 0.75        # Approximate d(SM)/d(c_HT) sensitivity for damped updates
 _C_VT_GAIN = 0.60         # Damping factor on relative C_n_beta deficit updates
 _C_HT_MIN = 0.45          # Physical lower bound for horizontal tail volume coefficient
@@ -352,8 +352,9 @@ def run_vspaero_stability_loop(
     constraints: Constraints,
     design: DesignParameters,
     ref: ReferenceAircraft,
-    max_iters: int = 8,
-    omp_threads: int = 4,
+    max_iters: int = 10,
+    omp_threads: int = 16,
+    include_damping: bool = True,
 ) -> BatteryAircraft:
     """Outer stability sizing loop adjusting ``c_HT`` (SM at aft CG) and ``c_VT`` (C_n_beta / OEI)."""
     from analysis.aircraft import BatteryAircraft
@@ -448,6 +449,7 @@ def run_vspaero_stability_loop(
         ac.converge_mtom()
 
     print("=" * 84)
-    # Populate pitch/yaw/roll damping derivatives once on the converged aircraft
-    ac.stability.run(omp_threads=omp_threads, include_damping=True)
+    if include_damping:
+        # Populate pitch/yaw/roll damping derivatives once on the converged aircraft
+        ac.stability.run(omp_threads=omp_threads, include_damping=True)
     return ac
