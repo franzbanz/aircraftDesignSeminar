@@ -5,8 +5,8 @@
     "liftToDragRatioCruise": [16.9, ""],
     "maxTakeOffLiftCoefficient": [1.95, ""],
     "maxLandingLiftCoefficient": [2.5, ""],
-    "horizontalVolumeCoefficient": [0.6, ""],
-    "verticalVolumeCoefficient": [0.0593, ""]
+    "horizontalVolumeCoefficient": [0.636, ""],
+    "verticalVolumeCoefficient": [0.0605, ""]
   },
   "aerodynamics": {
     // null = calculate from polar, "reference" = use reference aircraft L/D, or [value, ""] = fixed L/D
@@ -22,15 +22,15 @@
     "maxTakeOffLiftCoefficient": null,
     "maxLandingLiftCoefficient": null,
     // maximum 10.63 if wingspan should be lower than 24m with 54.15m^2 wing area
-    "aspectRatio": [10.5, ""],
+    "aspectRatio": [11, ""],
     // 2 engines (-5%) and no landing gear on wing (-5%)
     "wingMassPenaltyFactor": [-0.10, ""],
     // wing-mounted battery bending relief: fraction of battery mass in wing & spanwise CG from centerline
     "batteryWingMassFraction": [1.0, ""],
     "batterySpanwisePosition": [2.47, "m"],
     // Composite technology factor (0.85-0.90 for CFRP; Raymer Table 15.4, p. 580)
-    "technologyFactor": [0.9, ""],
-    "leadingEdgeMeanAerodynamicChordPosition": [5.95, "m"],
+    "technologyFactor": [0.85, ""],
+    "leadingEdgeMeanAerodynamicChordPosition": [6.0, "m"],
     "batteryLeadingEdgeOffset": [0.94, "m"],
     // Planform, airfoils, thickness, sweeps, twist, dihedral, and mesh come from this OpenVSP template
     "vspTemplate": "config/aircraft_template.vsp3"
@@ -52,7 +52,7 @@
     // Combined VTP dynamic pressure & sidewash efficiency factor eta_V * (1 + d_sigma/d_beta)
     "verticalTailEfficiency": [0.95, ""],
     // Composite technology factor (0.83-0.88 for CFRP; Raymer Table 15.4, p. 580)
-    "technologyFactor": [0.88, ""],
+    "technologyFactor": [0.83, ""],
     // Horizontal tail dynamic pressure ratio eta_H = (V_H / V)^2 (0.85-0.90 conventional, 0.95-1.0 T-tail) [Torenbeek | Ch. 9]
     "horizontalTailDynamicPressureRatio": [0.90, ""],
     // Max HTP download lift coefficient for forward-CG landing trim (elevator + trimmable stabilizer ~ -0.80) [Torenbeek | Ch. 9]
@@ -74,7 +74,7 @@
     "engineSpanwisePosition": [2.47, "m"],
     "pylonLeadingEdgeOffset": [-0.22, "m"],
     // Composite technology factor (0.90-0.95 for CFRP; Raymer Table 15.4, p. 580)
-    "pylonsTechnologyFactor": [0.95, ""],
+    "pylonsTechnologyFactor": [0.90, ""],
     // per-nacelle geometry (combined magni650 motor + battery pod)
     "nacelleLength": [4.0, "m"],
     "nacelleMaxCrossSectionArea": [0.50, "m^2"],
@@ -105,13 +105,13 @@
     // fuselage-mounted landing gear (+7%)
     "fuselageMassPenaltyFactor": [0.07, ""],
     // Composite technology factor (0.90-0.95 for CFRP; Raymer Table 15.4, p. 580)
-    "technologyFactor": [0.95, ""]
+    "technologyFactor": [0.90, ""]
   },
   "landingGear": {
     "noseGearPosition": [1.32, "m"],
     "mainGearPosition": [7.62, "m"],
     // Composite technology factor (0.95-1.00 for CFRP; Raymer Table 15.4, p. 580)
-    "technologyFactor": [1.0, ""]
+    "technologyFactor": [0.95, ""]
   },
   "mission": {
     "range": [100, "nm"],
