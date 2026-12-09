@@ -55,6 +55,7 @@ class ParameterSpec:
     step: float = 0.01
     mode: str = "abs"
     sweep: tuple[float, float, float] | None = None
+    stability: bool = False
 
 
 @dataclass(frozen=True)
@@ -104,6 +105,7 @@ def load_study_config(
                 if item.get("sweep")
                 else None
             ),
+            stability=bool(item.get("stability", False)),
         )
         for item in raw["parameters"]
     )
@@ -272,23 +274,26 @@ def _warm_start_tail(
 
 
 def _run_tasks(
-    tasks: list[tuple[int, Constraints, DesignParameters]],
+    tasks: list[tuple[int, Constraints, DesignParameters, bool]],
     phase: str,
     labels: list[str],
     base_ac: BatteryAircraft | None = None,
-    with_stability: bool = False,
     omp_threads: int = 16,
 ) -> dict[int, BatteryAircraft]:
     """Runs aircraft convergences sequentially with a progress bar."""
     total = len(tasks)
     results_by_idx: dict[int, BatteryAircraft] = {}
     _print_progress(phase, 0, total, "starting")
-    for done, (idx, c_mod, d_mod) in enumerate(tasks, start=1):
-        d_run = _warm_start_tail(d_mod, base_ac) if (with_stability and base_ac is not None) else d_mod
+    for done, (idx, c_mod, d_mod, use_stability) in enumerate(tasks, start=1):
+        d_run = (
+            _warm_start_tail(d_mod, base_ac)
+            if (use_stability and base_ac is not None)
+            else d_mod
+        )
         results_by_idx[idx] = _converge(
             c_mod,
             d_run,
-            with_stability=with_stability,
+            with_stability=use_stability,
             omp_threads=omp_threads,
             quiet=True,
         )
@@ -319,11 +324,13 @@ def calc_step_sensitivities(
         prepared.append((spec, clamped_step, new_val, base_val, unit, c_mod, d_mod))
 
     ac_map = _run_tasks(
-        [(i, item[5], item[6]) for i, item in enumerate(prepared)],
+        [
+            (i, item[5], item[6], with_stability or item[0].stability)
+            for i, item in enumerate(prepared)
+        ],
         "Steps",
         [item[0].label for item in prepared],
         base_ac=base_ac,
-        with_stability=with_stability,
         omp_threads=omp_threads,
     )
     results = [
@@ -360,11 +367,13 @@ def calc_parameter_sweeps(
             prepared.append((spec, raw_step, new_val, base_val, unit, c_mod, d_mod))
 
     ac_map = _run_tasks(
-        [(i, item[5], item[6]) for i, item in enumerate(prepared)],
+        [
+            (i, item[5], item[6], with_stability or item[0].stability)
+            for i, item in enumerate(prepared)
+        ],
         "Sweeps",
         [f"{item[0].label} ({item[1]:+.3g})" for item in prepared],
         base_ac=base_ac,
-        with_stability=with_stability,
         omp_threads=omp_threads,
     )
 
@@ -408,11 +417,10 @@ def calc_structural_snowball_factors(
         prepared.append((name, c_mod, d_mod, direct_saving))
 
     ac_map = _run_tasks(
-        [(i, item[1], item[2]) for i, item in enumerate(prepared)],
+        [(i, item[1], item[2], with_stability) for i, item in enumerate(prepared)],
         "Snowball",
         [item[0] for item in prepared],
         base_ac=base_ac,
-        with_stability=with_stability,
         omp_threads=omp_threads,
     )
 
@@ -463,19 +471,20 @@ def print_parameter_study(
             f"{pt.label:<32} | {pair:<17} | {float(pt.delta_mtom):+10.1f} | "
             f"{pt.delta_mtom_pct:+8.2f}% | {float(pt.delta_battery):+10.1f}"
         )
-    print("-" * 88)
-    print("STRUCTURAL MASS SNOWBALL FACTOR (1 kg DIRECT SAVING -> X kg TOTAL MTOM SAVING):")
-    print(
-        f"{'Structural Component (-1% Tech)':<32} | {'Direct':>8} | "
-        f"{'dMTOM':>8} | {'dBat':>8} | {'dSec':>8} | {'kg/kg':>7}"
-    )
-    print("-" * 88)
-    for res in snowball_results:
+    if snowball_results:
+        print("-" * 88)
+        print("STRUCTURAL MASS SNOWBALL FACTOR (1 kg DIRECT SAVING -> X kg TOTAL MTOM SAVING):")
         print(
-            f"{res.component:<32} | {float(res.direct_saving):7.2f}kg | "
-            f"{float(res.total_mtom_saving):7.2f}kg | {float(res.battery_saving):7.2f}kg | "
-            f"{float(res.secondary_saving):7.2f}kg | {res.mass_growth_factor:6.3f}"
+            f"{'Structural Component (-1% Tech)':<32} | {'Direct':>8} | "
+            f"{'dMTOM':>8} | {'dBat':>8} | {'dSec':>8} | {'kg/kg':>7}"
         )
+        print("-" * 88)
+        for res in snowball_results:
+            print(
+                f"{res.component:<32} | {float(res.direct_saving):7.2f}kg | "
+                f"{float(res.total_mtom_saving):7.2f}kg | {float(res.battery_saving):7.2f}kg | "
+                f"{float(res.secondary_saving):7.2f}kg | {res.mass_growth_factor:6.3f}"
+            )
     print("=" * 88 + "\n")
 
 
@@ -693,9 +702,10 @@ def export_parameter_study_pdf(
     figs: list[Figure] = [
         _build_summary_figure(step_results, base_ac),
         _build_tornado_figure(step_results),
-        _build_snowball_figure(snowball_results),
-        *_build_sweep_figures(sweeps),
     ]
+    if snowball_results:
+        figs.append(_build_snowball_figure(snowball_results))
+    figs.extend(_build_sweep_figures(sweeps))
     with PdfPages(output_path) as pdf:
         for fig in figs:
             pdf.savefig(fig)
@@ -765,10 +775,11 @@ if __name__ == "__main__":
     specs, snowball_specs = load_study_config(args.config)
     constraints = load_constraints()
     base_design = load_design_parameters(args.design)
+    use_base_stability = args.stability or any(spec.stability for spec in specs)
     base_ac = _converge(
         constraints,
         base_design,
-        with_stability=args.stability,
+        with_stability=use_base_stability,
         omp_threads=args.omp_threads,
     )
 
