@@ -339,121 +339,156 @@ def _run_vspaero_analysis(
     return metrics
 
 
-_TARGET_DEADBAND = 0.0015  # Acceptance band above minimum SM_aft / C_n_beta targets
-_AIM_OFFSET = 0.0007       # Small margin above minimum target to avoid boundary ping-pong
+_TARGET_DEADBAND = 1e-4    # Tight acceptance band above minimum SM_aft / C_n_beta targets
+_AIM_OFFSET = 5e-5         # Small margin above minimum target to avoid boundary ping-pong
 _MAX_REL_STEP = 0.25       # Max +/-25% relative volume-coefficient step per iteration
-_CONV_REL_TOL = 0.008      # Relative step convergence tolerance (0.8% of c_HT / c_VT)
-_SM_PER_CHT = 0.75        # Approximate d(SM)/d(c_HT) sensitivity for damped updates
-_C_VT_GAIN = 0.60         # Damping factor on relative C_n_beta deficit updates
-_C_HT_MIN = 0.45          # Physical lower bound for horizontal tail volume coefficient
-_C_VT_MIN = 0.03          # Physical lower bound for vertical tail volume coefficient
+_CONV_REL_TOL = 5e-4       # Relative step convergence tolerance (0.05% of c_HT / c_VT)
+_SM_PER_CHT = 0.75         # Approximate d(SM)/d(c_HT) sensitivity for damped updates
+_C_VT_GAIN = 0.60          # Damping factor on relative C_n_beta deficit updates
+_C_HT_MIN = 0.45           # Physical lower bound for horizontal tail volume coefficient
+_C_VT_MIN = 0.03           # Physical lower bound for vertical tail volume coefficient
 
 
 def _clamp_symmetric(value: float, max_abs: float) -> float:
     return max(-max_abs, min(max_abs, value))
 
 
+def _step_volume_coeff(
+    c_vol: float,
+    metric: float,
+    target: float | UnitValue,
+    raw_delta: float,
+    min_vol: float,
+    floor_vol: float,
+) -> tuple[float, bool]:
+    """Computes the next damped tail volume coefficient and whether it has converged."""
+    tol = _CONV_REL_TOL * c_vol
+    if target <= metric <= target + _TARGET_DEADBAND:
+        c_stab = c_vol
+    else:
+        delta = _clamp_symmetric(raw_delta, _MAX_REL_STEP * c_vol)
+        step = max(tol, delta) if metric < target else delta
+        c_stab = max(min_vol, c_vol + step)
+    c_next = max(c_stab, floor_vol)
+    return c_next, (metric >= target and abs(c_next - c_vol) < tol)
+
+
+def _rebuild_with_tail_volumes(
+    constraints: Constraints,
+    design: DesignParameters,
+    ref: ReferenceAircraft,
+    c_ht: float,
+    c_vt: float,
+) -> tuple[DesignParameters, BatteryAircraft]:
+    """Updates tail volume coefficients in ``design`` and re-converges MTOM."""
+    from analysis.aircraft import BatteryAircraft
+    from analysis.reference_aircraft import ReferenceAircraft
+
+    updated_design = replace(
+        design,
+        empennage=replace(
+            design.empennage,
+            horizontalVolumeCoefficient=UnitValue(c_ht, ""),
+            verticalVolumeCoefficient=UnitValue(c_vt, ""),
+        ),
+    )
+    updated_ref = ReferenceAircraft(ref.data, updated_design)
+    ac = BatteryAircraft(constraints, updated_design, updated_ref)
+    ac.converge_mtom()
+    return updated_design, ac
+
+
+def _log_stability_iter(it: int, ac: BatteryAircraft) -> None:
+    """Prints a single-line summary of the current stability-loop iteration."""
+    stab = ac.stability
+    print(
+        f"Iter {it}: MTOM={ac.mtom:.1f} | x_LEMAC={ac.wing.x_lemac:.2f} | "
+        f"c_HT={ac.empennage.horizontal_volume_coefficient:.3f} "
+        f"(S_H={ac.empennage.horizontal_tail_area:.2f}, "
+        f"SM={stab.sm_aft * 100:.1f}..{stab.sm_fwd * 100:.1f}%, Trim={stab.s_h_trim:.2f}) | "
+        f"c_VT={ac.empennage.vertical_volume_coefficient:.3f} "
+        f"(S_V={ac.empennage.vertical_tail_area:.2f}, "
+        f"C_n_beta={stab.c_n_beta:.4f}, OEI={stab.s_v_oei:.2f})"
+    )
+
+
 def run_vspaero_stability_loop(
     constraints: Constraints,
     design: DesignParameters,
     ref: ReferenceAircraft,
-    max_iters: int = 10,
+    max_iters: int = 20,
     omp_threads: int = 16,
     include_damping: bool = True,
 ) -> BatteryAircraft:
-    """Outer stability sizing loop adjusting ``c_HT`` (SM at aft CG) and ``c_VT`` (C_n_beta / OEI)."""
-    from analysis.aircraft import BatteryAircraft
-    from analysis.reference_aircraft import ReferenceAircraft
+    """Outer stability sizing loop adjusting ``c_HT`` (SM at aft CG) and ``c_VT`` (C_n_beta / OEI).
 
-    resolved_cn_beta = design.empennage.targetDirectionalStability
-    resolved_sm_aft = constraints.stability.minStaticMargin
-    resolved_sm_fwd = constraints.stability.maxStaticMargin
+    Args:
+        constraints: Aircraft design and stability constraints (min/max static margin).
+        design: Initial aircraft design parameters.
+        ref: Reference aircraft used for empirical mass/drag calibration.
+        max_iters: Maximum outer-loop iterations before stopping. Defaults to 20.
+        omp_threads: Number of OpenMP threads passed to ``vspaero.exe``. Defaults to 16.
+        include_damping: Whether to run ``vspaero.exe -stab`` once after convergence for
+            dynamic damping derivatives (``C_m_q``, ``C_n_r``, ``C_l_p``). Defaults to True.
+
+    Returns:
+        Converged ``BatteryAircraft`` with populated VSPAERO stability metrics.
+    """
+    from analysis.aircraft import BatteryAircraft
+
+    target_cn_beta = design.empennage.targetDirectionalStability
+    target_sm_aft = constraints.stability.minStaticMargin
+    target_sm_fwd = constraints.stability.maxStaticMargin
     current_design = design
     ac = BatteryAircraft(constraints, current_design, ref)
     ac.converge_mtom()
 
     print("=" * 92)
     print(
-        f"VSPAERO OUTER STABILITY LOOP (C_n_beta >= {resolved_cn_beta:.3f}/rad, "
-        f"SM in [{resolved_sm_aft * 100:.1f}%, {resolved_sm_fwd * 100:.1f}%] MAC)"
+        f"VSPAERO OUTER STABILITY LOOP (C_n_beta >= {target_cn_beta:.3f}/rad, "
+        f"SM in [{target_sm_aft * 100:.1f}%, {target_sm_fwd * 100:.1f}%] MAC)"
     )
     print("-" * 92)
 
     for it in range(1, max_iters + 1):
         ac.stability.run(omp_threads=omp_threads, include_damping=False)
+        _log_stability_iter(it, ac)
         stab = ac.stability
         c_ht = ac.empennage.horizontal_volume_coefficient
         c_vt = ac.empennage.vertical_volume_coefficient
-        print(
-            f"Iter {it}: MTOM={ac.mtom:.1f} | x_LEMAC={ac.wing.x_lemac:.2f} | "
-            f"c_HT={c_ht:.3f} (S_H={ac.empennage.horizontal_tail_area:.2f}, "
-            f"SM={stab.sm_aft * 100:.1f}..{stab.sm_fwd * 100:.1f}%, Trim={stab.s_h_trim:.2f}) | "
-            f"c_VT={c_vt:.3f} (S_V={ac.empennage.vertical_tail_area:.2f}, "
-            f"C_n_beta={stab.c_n_beta:.4f}, OEI={stab.s_v_oei:.2f})"
-        )
 
-        ht_tol = _CONV_REL_TOL * c_ht
-        if not (resolved_sm_aft <= stab.sm_aft <= resolved_sm_aft + _TARGET_DEADBAND):
-            delta_ht = _clamp_symmetric(
-                (resolved_sm_aft + _AIM_OFFSET - stab.sm_aft) / _SM_PER_CHT,
-                _MAX_REL_STEP * c_ht,
-            )
-            step_ht = max(ht_tol, delta_ht) if stab.sm_aft < resolved_sm_aft else delta_ht
-            c_ht_stab = max(_C_HT_MIN, c_ht + step_ht)
-        else:
-            c_ht_stab = c_ht
         c_ht_trim = (stab.s_h_trim * ac.empennage.horizontal_tail_lever_arm) / (
             ac.wing.area * ac.wing.mean_aerodynamic_chord
         )
-        c_ht_next = max(c_ht_stab, c_ht_trim)
+        c_ht_next, ht_ok = _step_volume_coeff(
+            c_ht,
+            stab.sm_aft,
+            target_sm_aft,
+            (target_sm_aft + _AIM_OFFSET - stab.sm_aft) / _SM_PER_CHT,
+            _C_HT_MIN,
+            c_ht_trim,
+        )
 
-        vt_tol = _CONV_REL_TOL * c_vt
-        if not (resolved_cn_beta <= stab.c_n_beta <= resolved_cn_beta + _TARGET_DEADBAND):
-            raw_vt = (
-                c_vt
-                * _C_VT_GAIN
-                * (resolved_cn_beta + _AIM_OFFSET - stab.c_n_beta)
-                / max(stab.c_n_beta, _C_VT_MIN)
-            )
-            delta_vt = _clamp_symmetric(raw_vt, _MAX_REL_STEP * c_vt)
-            step_vt = max(vt_tol, delta_vt) if stab.c_n_beta < resolved_cn_beta else delta_vt
-            c_vt_stab = max(_C_VT_MIN, c_vt + step_vt)
-        else:
-            c_vt_stab = c_vt
         c_vt_oei = (stab.s_v_oei * ac.empennage.vertical_tail_lever_arm) / (
             ac.wing.area * ac.wing.span
         )
-        c_vt_next = max(c_vt_stab, c_vt_oei)
-
-        sm_ok = stab.sm_aft >= resolved_sm_aft
-        cn_ok = stab.c_n_beta >= resolved_cn_beta
-        step_converged = (
-            abs(c_ht_next - c_ht) < ht_tol
-            and abs(c_vt_next - c_vt) < vt_tol
+        raw_vt = c_vt * _C_VT_GAIN * (target_cn_beta + _AIM_OFFSET - stab.c_n_beta) / max(stab.c_n_beta, _C_VT_MIN)
+        c_vt_next, vt_ok = _step_volume_coeff(
+            c_vt, stab.c_n_beta, target_cn_beta, raw_vt, _C_VT_MIN, c_vt_oei
         )
-        if sm_ok and cn_ok and step_converged:
-            if stab.sm_fwd > resolved_sm_fwd:
-                print(
-                    f"Outer stability loop converged "
-                    f"(warning: SM_fwd={stab.sm_fwd * 100:.1f}% > max {resolved_sm_fwd * 100:.1f}%)."
-                )
-            else:
-                print("Outer stability loop converged (targets satisfied).")
+
+        if ht_ok and vt_ok:
+            msg = (
+                f"Outer stability loop converged (warning: SM_fwd={stab.sm_fwd * 100:.1f}% > max {target_sm_fwd * 100:.1f}%)."
+                if stab.sm_fwd > target_sm_fwd
+                else "Outer stability loop converged (targets satisfied)."
+            )
+            print(msg)
             break
 
-        current_design = replace(
-            current_design,
-            empennage=replace(
-                current_design.empennage,
-                horizontalVolumeCoefficient=UnitValue(c_ht_next, ""),
-                verticalVolumeCoefficient=UnitValue(c_vt_next, ""),
-            ),
-        )
-        ref = ReferenceAircraft(ref.data, current_design)
-        ac = BatteryAircraft(constraints, current_design, ref)
-        ac.converge_mtom()
+        current_design, ac = _rebuild_with_tail_volumes(constraints, current_design, ref, c_ht_next, c_vt_next)
 
-    print("=" * 84)
+    print("=" * 92)
     if include_damping:
         # Populate pitch/yaw/roll damping derivatives once on the converged aircraft
         ac.stability.run(omp_threads=omp_threads, include_damping=True)
