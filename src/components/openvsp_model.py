@@ -476,6 +476,7 @@ def export_full_stability_vsp3(
     # Evaluate wing/fuselage properties before resetting _ACTIVE_STATE, because
     # ac.wing.root_le_x triggers ac.wing.openvsp_model._ensure_built().
     root_le_x = ac.wing.root_le_x
+    # TODO: Read wing vertical position (z_wing) from the OpenVSP template instead of hardcoding 0.45 * height.
     z_wing = 0.45 * ac.fuselage.height
     fuse_len = ac.fuselage.length.value
     nose_len = ac.design.fuselage.noseLength.si.value

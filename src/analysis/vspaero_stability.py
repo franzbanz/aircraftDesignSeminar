@@ -365,9 +365,9 @@ def run_vspaero_stability_loop(
     from analysis.aircraft import BatteryAircraft
     from analysis.reference_aircraft import ReferenceAircraft
 
-    resolved_cn_beta = design.empennage.targetDirectionalStability.value
-    resolved_sm_aft = constraints.stability.minStaticMargin.value
-    resolved_sm_fwd = constraints.stability.maxStaticMargin.value
+    resolved_cn_beta = design.empennage.targetDirectionalStability
+    resolved_sm_aft = constraints.stability.minStaticMargin
+    resolved_sm_fwd = constraints.stability.maxStaticMargin
     current_design = design
     ac = BatteryAircraft(constraints, current_design, ref)
     ac.converge_mtom()
