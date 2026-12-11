@@ -21,6 +21,7 @@ from visualizations.mission_energy import (
     print_mission_energy_breakdown,
 )
 from visualizations.sizing_diagram import plot_sizing_diagram, print_sizing_diagram
+from visualizations.stability import plot_stability, print_stability_summary
 
 if TYPE_CHECKING:
     from analysis.aircraft import BatteryAircraft
@@ -28,7 +29,8 @@ if TYPE_CHECKING:
 
 
 def interactive_plot_menu(
-    aircraft: BatteryAircraft, ref_aircraft: ReferenceAircraft
+    aircraft: BatteryAircraft,
+    ref_aircraft: ReferenceAircraft,
 ) -> None:
     """CLI selection menu allowing the user to select which visualization to display."""
     menu_text = """
@@ -44,6 +46,7 @@ def interactive_plot_menu(
   [6] Fuselage Sizing & Cabin Layout (1+1)
   [7] Center of Gravity (CoG) & Loading Diagram
   [8] Aerodynamics (Drag Buildup & Cruise Polar)
+  [9] Stability Analysis (VSPAERO Neutral Point, Derivatives & OEI)
   [A] Show All Plots
   [Q] Exit Menu
 ======================================================================
@@ -91,11 +94,20 @@ def interactive_plot_menu(
         elif choice in ("7", "c", "cog", "cg"):
             print("Opening Center of Gravity & Loading Diagram...")
             print_cog_summary(aircraft.cog)
-            plot_cog_excursion(aircraft.cog)
+            plot_cog_excursion(
+                aircraft.cog,
+                x_np=aircraft.stability.x_np if aircraft.stability.has_results else None,
+            )
         elif choice in ("8", "aero", "aerodynamics", "polar", "drag"):
             print("Opening Aerodynamics (Drag Buildup & Cruise Polar)...")
             print_aerodynamics_summary(aircraft, ref_aircraft)
             plot_aerodynamics(aircraft, ref_aircraft)
+        elif choice in ("9", "stab", "stability", "vspaero"):
+            if not aircraft.stability.has_results:
+                print("Running single-point VSPAERO stability analysis...")
+            print("Opening Stability Analysis...")
+            print_stability_summary(aircraft)
+            plot_stability(aircraft)
         elif choice in ("a", "all"):
             print("Opening all diagrams sequentially...")
             plot_sizing_diagram(aircraft.sizing_diagram(mode="thrust"))
@@ -105,9 +117,14 @@ def interactive_plot_menu(
             plot_payload_range(aircraft)
             plot_aircraft_geometry(aircraft, ref_aircraft)
             plot_fuselage_sizing(aircraft.fuselage)
-            plot_cog_excursion(aircraft.cog)
+            plot_cog_excursion(
+                aircraft.cog,
+                x_np=aircraft.stability.x_np if aircraft.stability.has_results else None,
+            )
             plot_aerodynamics(aircraft, ref_aircraft)
+            if aircraft.stability.has_results:
+                plot_stability(aircraft)
         else:
             print(
-                f"Unknown option '{choice}'. Please choose 1, 1p, 2, 3, 4, 5, 6, 7, 8, A or Q."
+                f"Unknown option '{choice}'. Please choose 1, 1p, 2, 3, 4, 5, 6, 7, 8, 9, A or Q."
             )

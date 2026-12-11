@@ -40,7 +40,8 @@
       "path": "design.wing.maxLandingLiftCoefficient",
       "step": 0.20,
       "mode": "abs",
-      "sweep": [-0.20, 0.20, 0.20]
+      "sweep": [-0.20, 0.20, 0.20],
+      "stability": false
     },
     {
       "label": "Oswald Factor (+0.03)",
@@ -61,7 +62,16 @@
       "path": "design.wing.aspectRatio",
       "step": 1.0,
       "mode": "abs",
-      "sweep": [-1.0, 1.0, 1.0]
+      "sweep": [-1.0, 1.0, 1.0],
+      "stability": true
+    },
+    {
+      "label": "leading Edge MAC Position (+0.05 m)",
+      "path": "design.wing.leadingEdgeMeanAerodynamicChordPosition",
+      "step": 0.05,
+      "mode": "abs",
+      "sweep": [-0.05, 0.05, 0.01],
+      "stability": true
     },
     {
       "label": "Cruise Speed (-10 kts)",
@@ -96,7 +106,8 @@
       "path": "design.highLift.flapSpanEnd",
       "step": 0.05,
       "mode": "abs",
-      "sweep": [-0.05, 0.05, 0.05]
+      "sweep": [-0.05, 0.05, 0.05],
+      "stability": false
     }
   ],
   "snowball": [

@@ -14,6 +14,8 @@ class DesignInitialSizingParameters:
     liftToDragRatioCruise: UnitValue
     maxTakeOffLiftCoefficient: UnitValue
     maxLandingLiftCoefficient: UnitValue
+    horizontalVolumeCoefficient: UnitValue
+    verticalVolumeCoefficient: UnitValue
 
 
 @dataclass(frozen=True)
@@ -47,17 +49,17 @@ class DesignEmpennageParameters:
     """Empennage sizing parameters."""
 
     massMethod: str
-    horizontalVolumeCoefficient: UnitValue | str
-    verticalVolumeCoefficient: UnitValue | str
+    horizontalVolumeCoefficient: UnitValue | str | None
+    verticalVolumeCoefficient: UnitValue | str | None
+    targetDirectionalStability: UnitValue
+    oeiDragFactor: UnitValue
+    vmcFactor: UnitValue
+    verticalTailMaxSideForceCoefficient: UnitValue
+    verticalTailEfficiency: UnitValue
     technologyFactor: UnitValue
-    horizontalTailAspectRatio: UnitValue
-    verticalTailAspectRatio: UnitValue
-    horizontalTailSweepHalfChord: UnitValue
-    verticalTailSweepHalfChord: UnitValue
-    horizontalTailRelThickness: UnitValue
-    verticalTailRelThickness: UnitValue
-    horizontalTailTaperRatio: UnitValue
-    verticalTailTaperRatio: UnitValue
+    horizontalTailDynamicPressureRatio: UnitValue
+    horizontalTailMinLiftCoefficient: UnitValue
+    landingPitchingMomentCoefficient: UnitValue
 
 
 @dataclass(frozen=True)
@@ -73,6 +75,7 @@ class DesignPropulsionParameters:
     etaPropCruise: UnitValue
     etaElectric: UnitValue
     engineLeadingEdgeOffset: UnitValue
+    engineSpanwisePosition: UnitValue
     pylonLeadingEdgeOffset: UnitValue
     pylonsTechnologyFactor: UnitValue
     nacelleLength: UnitValue

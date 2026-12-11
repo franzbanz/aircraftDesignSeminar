@@ -1,10 +1,12 @@
 {
   "initialSizing": {
     "maximumTakeOffMass": [8618, "kg"],
-    "zeroLiftDragCoefficient": [0.025, ""],
-    "liftToDragRatioCruise": [14.0, ""],
-    "maxTakeOffLiftCoefficient": [1.82, ""],
-    "maxLandingLiftCoefficient": [2.6, ""]
+    "zeroLiftDragCoefficient": [0.02, ""],
+    "liftToDragRatioCruise": [16.9, ""],
+    "maxTakeOffLiftCoefficient": [1.95, ""],
+    "maxLandingLiftCoefficient": [2.52, ""],
+    "horizontalVolumeCoefficient": [0.711, ""],
+    "verticalVolumeCoefficient": [0.0604, ""]
   },
   "aerodynamics": {
     // null = calculate from polar, "reference" = use reference aircraft L/D, or [value, ""] = fixed L/D
@@ -20,36 +22,43 @@
     "maxTakeOffLiftCoefficient": null,
     "maxLandingLiftCoefficient": null,
     // maximum 10.63 if wingspan should be lower than 24m with 54.15m^2 wing area
-    "aspectRatio": [10.5, ""],
+    "aspectRatio": [11, ""],
     // 2 engines (-5%) and no landing gear on wing (-5%)
     "wingMassPenaltyFactor": [-0.10, ""],
     // wing-mounted battery bending relief: fraction of battery mass in wing & spanwise CG from centerline
     "batteryWingMassFraction": [1.0, ""],
     "batterySpanwisePosition": [2.47, "m"],
     // Composite technology factor (0.85-0.90 for CFRP; Raymer Table 15.4, p. 580)
-    "technologyFactor": [0.9, ""],
-    "leadingEdgeMeanAerodynamicChordPosition": [6.5, "m"],
+    "technologyFactor": [0.85, ""],
+    "leadingEdgeMeanAerodynamicChordPosition": [5.82, "m"],
     "batteryLeadingEdgeOffset": [0.94, "m"],
     // Planform, airfoils, thickness, sweeps, twist, dihedral, and mesh come from this OpenVSP template
-    "vspTemplate": "config/wing_template.vsp3"
+    "vspTemplate": "config/aircraft_template.vsp3"
   },
   "empennage": {
     // "transport" or "small" (v_D < 250 kts)
     "massMethod": "transport",
-    // "reference" or [value, ""] (future: "stability"); Twin-Turboprop values [Raymer (2018) | Table 6.4, p. 160] / [Strohmayer - Flugzeugentwurf 1 | p. 213, p. 218]
-    "horizontalVolumeCoefficient": [0.9, ""],
-    "verticalVolumeCoefficient": [0.08, ""],
+    // null = calculate via VSPAERO stability loop (from initialSizing), "reference" = reference aircraft, or [value, ""] = fixed
+    "horizontalVolumeCoefficient": null,
+    "verticalVolumeCoefficient": null,
+    // Minimum static directional stability C_n_beta [1/rad] (0.04-0.10 [Torenbeek | p. 337]; 0.06-0.07 at M=0.25 [Raymer (2018) | Fig. 16.20, p. 616])
+    "targetDirectionalStability": [0.08, ""],
+    // Auto-feather assumed (~1.05 incl. minor trim/bank margin [Torenbeek | Eq. (9-52), p. 332]; without auto-feather ~1.25)
+    "oeiDragFactor": [1.05, ""],
+    // Minimum control speed ratio V_MC / V_S1 (CS-23.149 <= 1.2)
+    "vmcFactor": [1.15, ""],
+    // Max VTP side-force coefficient C_Yv,max = C_L_alpha,v * tau_v * delta_r_max (~2.25 * 0.52 * 0.50 = 0.59, with c_r/c_v = 0.30-0.35, delta_r = 25-30 deg) [Torenbeek | Eq. (9-50), p. 328 & p. 335] / [Raymer (2018) | p. 615]
+    "verticalTailMaxSideForceCoefficient": [0.60, ""],
+    // VTP dynamic pressure ratio eta_V = (V_V / V)^2 (~0.90-0.95) [Torenbeek | Eq. (9-60), p. 333]
+    "verticalTailEfficiency": [0.95, ""],
     // Composite technology factor (0.83-0.88 for CFRP; Raymer Table 15.4, p. 580)
-    "technologyFactor": [0.88, ""],
-    "horizontalTailAspectRatio": [4.5, ""],
-    "verticalTailAspectRatio": [1.6, ""],
-    "horizontalTailSweepHalfChord": [0.0, "deg"],
-    "verticalTailSweepHalfChord": [15.0, "deg"],
-    // Standard placeholder (0.12) until tailplane airfoil is selected
-    "horizontalTailRelThickness": [0.12, ""],
-    "verticalTailRelThickness": [0.12, ""],
-    "horizontalTailTaperRatio": [0.8, ""],
-    "verticalTailTaperRatio": [0.55, ""]
+    "technologyFactor": [0.83, ""],
+    // Horizontal tail dynamic pressure ratio eta_H = (V_H / V)^2 (0.85 fuselage-mounted, 0.95 fin-mounted) [Torenbeek | Sec. 9.4.1, p. 325]
+    "horizontalTailDynamicPressureRatio": [0.90, ""],
+    // Max HTP download lift coefficient for forward-CG landing trim (-0.35*A_h^(1/3) fixed, -0.8 adjustable stabilizer, -1.0 controllable) [Torenbeek | Sec. 9.4.1, p. 325]
+    "horizontalTailMinLiftCoefficient": [-0.80, ""],
+    // Wing-fuselage zero-lift pitching moment in landing flap config: airfoil C_m0 (-0.065..-0.070, XFoil) + flap Delta_f C_m0.25 (-0.26 single slotted, -0.415 single slotted Fowler) [Torenbeek | Eq. (9-43), p. 324]
+    "landingPitchingMomentCoefficient": [-0.48, ""]
   },
   "propulsion": {
     // assumption of engine magni 650 -> to be determined
@@ -62,9 +71,10 @@
     "etaPropCruise": [0.85, ""],
     "etaElectric": [0.88, ""],
     "engineLeadingEdgeOffset": [-0.78, "m"],
+    "engineSpanwisePosition": [2.47, "m"],
     "pylonLeadingEdgeOffset": [-0.22, "m"],
     // Composite technology factor (0.90-0.95 for CFRP; Raymer Table 15.4, p. 580)
-    "pylonsTechnologyFactor": [0.95, ""],
+    "pylonsTechnologyFactor": [0.90, ""],
     // per-nacelle geometry (combined magni650 motor + battery pod)
     "nacelleLength": [4.0, "m"],
     "nacelleMaxCrossSectionArea": [0.50, "m^2"],
@@ -87,7 +97,7 @@
     "usableBaggageFactor": [0.75, ""],
     "underfloorBaggageHeight": [0.0, "m"],
     // usable nose/forward baggage volume (e.g. from CAD); 0.0 = none
-    "forwardBaggageVolume": [0.8, "m^3"],
+    "forwardBaggageVolume": [0.0, "m^3"],
     "forwardBaggagePosition": [0.84, "m"],
     "crewPosition": [1.44, "m"],
     // null = calculate analytically, or [value, "m^2"] = CAD override (Tail 24.29 + Rumpf 83.40 - Wing 11.76 - Gear 6.35 + 2*2.25)
@@ -95,13 +105,13 @@
     // fuselage-mounted landing gear (+7%)
     "fuselageMassPenaltyFactor": [0.07, ""],
     // Composite technology factor (0.90-0.95 for CFRP; Raymer Table 15.4, p. 580)
-    "technologyFactor": [0.95, ""]
+    "technologyFactor": [0.90, ""]
   },
   "landingGear": {
     "noseGearPosition": [1.32, "m"],
     "mainGearPosition": [7.62, "m"],
     // Composite technology factor (0.95-1.00 for CFRP; Raymer Table 15.4, p. 580)
-    "technologyFactor": [1.0, ""]
+    "technologyFactor": [0.95, ""]
   },
   "mission": {
     "range": [100, "nm"],

@@ -175,7 +175,7 @@ def calc_empennage_mass_transport(
     s_vtp: SiValue,
     phi_50_h_deg: float = 0.0,
     phi_50_v_deg: float = 0.0,
-    k_h: float = 1.0,
+    k_h: float = 1.1,
     k_s: float = 1.0,
 ) -> SiValue:
     """Calculates total empennage mass for transport aircraft based on diving speed and tail areas [kg].

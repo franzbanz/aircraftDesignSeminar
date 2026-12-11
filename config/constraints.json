@@ -26,7 +26,11 @@
     "cellToPackFactorMin": [1.2, ""]
   },
   "cs23": {
-    "maxStallSpeed": [63, "kts"],
+    "maxStallSpeed": [65, "kts"],
     "minClimbGradient": [0.02, ""]
+  },
+  "stability": {
+    "minStaticMargin": [0.05, ""],
+    "maxStaticMargin": [0.30, ""]
   }
 }
