@@ -47,18 +47,18 @@
     "oeiDragFactor": [1.05, ""],
     // Minimum control speed ratio V_MC / V_S1 (CS-23.149 <= 1.2)
     "vmcFactor": [1.15, ""],
-    // Max VTP side-force coefficient at full rudder deflection (20-30 deg) for OEI yaw balance [Raymer (2018) | p. 615] / [Torenbeek | p. 335]
+    // Max VTP side-force coefficient C_Yv,max = C_L_alpha,v * tau_v * delta_r_max (~2.25 * 0.52 * 0.50 = 0.59, with c_r/c_v = 0.30-0.35, delta_r = 25-30 deg) [Torenbeek | Eq. (9-50), p. 328 & p. 335] / [Raymer (2018) | p. 615]
     "verticalTailMaxSideForceCoefficient": [0.60, ""],
-    // Combined VTP dynamic pressure & sidewash efficiency factor eta_V * (1 + d_sigma/d_beta)
+    // VTP dynamic pressure ratio eta_V = (V_V / V)^2 (~0.90-0.95) [Torenbeek | Eq. (9-60), p. 333]
     "verticalTailEfficiency": [0.95, ""],
     // Composite technology factor (0.83-0.88 for CFRP; Raymer Table 15.4, p. 580)
     "technologyFactor": [0.83, ""],
-    // Horizontal tail dynamic pressure ratio eta_H = (V_H / V)^2 (0.85-0.90 conventional, 0.95-1.0 T-tail) [Torenbeek | Ch. 9]
+    // Horizontal tail dynamic pressure ratio eta_H = (V_H / V)^2 (0.85 fuselage-mounted, 0.95 fin-mounted) [Torenbeek | Sec. 9.4.1, p. 325]
     "horizontalTailDynamicPressureRatio": [0.90, ""],
-    // Max HTP download lift coefficient for forward-CG landing trim (elevator + trimmable stabilizer ~ -0.80) [Torenbeek | Ch. 9]
+    // Max HTP download lift coefficient for forward-CG landing trim (-0.35*A_h^(1/3) fixed, -0.8 adjustable stabilizer, -1.0 controllable) [Torenbeek | Sec. 9.4.1, p. 325]
     "horizontalTailMinLiftCoefficient": [-0.80, ""],
-    // Wing-fuselage zero-lift pitching moment coefficient in landing flap config [Torenbeek | Ch. 9]
-    "landingPitchingMomentCoefficient": [-0.35, ""]
+    // Wing-fuselage zero-lift pitching moment in landing flap config: airfoil C_m0 (-0.065..-0.070, XFoil) + flap Delta_f C_m0.25 (-0.26 single slotted, -0.415 single slotted Fowler) [Torenbeek | Eq. (9-43), p. 324]
+    "landingPitchingMomentCoefficient": [-0.48, ""]
   },
   "propulsion": {
     // assumption of engine magni 650 -> to be determined

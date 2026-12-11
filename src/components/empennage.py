@@ -228,6 +228,7 @@ class EmpennageDesign:
                     v_d,
                     self.horizontal_tail_area,
                     phi_50_deg=self.htp_spec.sweep_half_chord_deg,
+                    k=1.1
                 )
             )
         s_htp = self.horizontal_tail_area

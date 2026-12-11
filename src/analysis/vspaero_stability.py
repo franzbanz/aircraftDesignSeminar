@@ -199,10 +199,11 @@ def _parse_stab_file(stab_path: Path) -> dict[str, float]:
 
 
 def _calc_oei_vtp_area(ac: BatteryAircraft) -> SiValue:
-    """Calculates minimum VTP area required for OEI yaw control at V_MC [m^2]."""
+    """Calculates minimum VTP area required for OEI yaw control at V_MC [m^2] [Torenbeek - Synthesis of Subsonic Airplane Design | Eqs. (9-52), (9-57), (9-59), pp. 332-333]."""
     emp = ac.design.empennage
     alt_to = ac.constraints.performance.takeOffAltitude.si
     rho_to = isa_density(alt_to)
+    # Stall speed V_S1 from lift = weight (L = W = m * g) at C_L,max,TO
     v_s1 = math.sqrt(
         (2.0 * ac.mtom * GRAVITY)
         / (rho_to * ac.wing.area * ac.aerodynamics.c_l_max_takeoff)
@@ -212,15 +213,16 @@ def _calc_oei_vtp_area(ac: BatteryAircraft) -> SiValue:
     single_thrust = ac.total_takeoff_thrust / ac.design.propulsion.numberOfEngines
     y_eng = ac.design.propulsion.engineSpanwisePosition.si
     r_v = ac.empennage.vertical_tail_lever_arm
+    oei_yaw_moment = emp.oeiDragFactor * single_thrust * y_eng
     return SiValue(
-        (emp.oeiDragFactor * single_thrust * y_eng)
+        oei_yaw_moment
         / (q_mc * emp.verticalTailEfficiency * emp.verticalTailMaxSideForceCoefficient * r_v),
         "m^2",
     )
 
 
 def _calc_landing_trim_htp_area(ac: BatteryAircraft) -> SiValue:
-    """Calculates minimum HTP area for forward-CG landing trim [Torenbeek | Ch. 9]."""
+    """Calculates minimum HTP area for forward-CG landing trim [m^2] [Torenbeek - Synthesis of Subsonic Airplane Design | Eq. (9-40), p. 324]."""
     emp = ac.design.empennage
     mac = ac.wing.mean_aerodynamic_chord
     x_lemac = ac.wing.x_lemac
@@ -231,7 +233,10 @@ def _calc_landing_trim_htp_area(ac: BatteryAircraft) -> SiValue:
     cl_h_min = emp.horizontalTailMinLiftCoefficient
     eta_h = emp.horizontalTailDynamicPressureRatio
     r_h = ac.empennage.horizontal_tail_lever_arm
-    c_ht_trim = (cl_max_ldg * (x_ac_wf_mac - x_cg_fwd_mac) - cm_ac_ldg) / (-cl_h_min * eta_h)
+    # Torenbeek Eq. (9-40) with actual wing-fuselage x_ac/mac instead of 0.25
+    c_ht_trim = (cl_max_ldg / (eta_h * cl_h_min)) * (
+        cm_ac_ldg / cl_max_ldg + x_cg_fwd_mac - x_ac_wf_mac
+    )
     s_h_trim = max(0.0, (c_ht_trim * ac.wing.area * mac) / r_h)
     return SiValue(s_h_trim, "m^2")
 
