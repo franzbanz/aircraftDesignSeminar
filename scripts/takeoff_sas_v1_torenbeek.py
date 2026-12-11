@@ -1,15 +1,15 @@
 """Conceptual balanced S_AS and V1, with gamma_2 estimated without a drag curve.
 
-Run from any directory:
+Run with the project Python environment from any directory:
     python <project>/scripts/takeoff_sas_v1_torenbeek.py
     python <project>/scripts/takeoff_sas_v1_torenbeek.py --json
     python <project>/scripts/takeoff_sas_v1_torenbeek.py --mass 8000 --area 54
 
-Default data selection (--mass-source auto): prefer BatteryAircraft's converged
-MTOM and wing geometry. If project software dependencies are unavailable, read
-the declared MTOM and area in scripts/config/battery_aircraft.json instead and
-report that fallback explicitly. These file values are NOT convergence results.
---mass-source model forbids fallback; --mass-source aircraft-file skips iteration.
+The default (--mass-source model) requires BatteryAircraft's converged MTOM and
+wing geometry. If the invoking Python cannot load the model dependencies, try
+the project .venv. Use --mass-source auto to allow an explicit fallback report
+if project dependencies are unavailable. Use --mass-source aircraft-file to
+run with the declared MTOM and area in scripts/config/battery_aircraft.json.
 Physical iteration failures are never replaced with file values automatically.
 CLI overrides are independent performance cases; they do not resize the aircraft.
 Only stdout/stderr are written. No other project file is modified.
@@ -51,6 +51,7 @@ import io
 import json
 import math
 import re
+import subprocess
 import sys
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
@@ -377,7 +378,12 @@ def main() -> None:
     parser.add_argument("--constraints", type=Path, default=ROOT / "config/constraints.json")
     parser.add_argument("--reference", type=Path, default=ROOT / "config/reference_aircraft.json")
     parser.add_argument("--aircraft-file", type=Path, default=ROOT / "scripts/config/battery_aircraft.json")
-    parser.add_argument("--mass-source", choices=("auto", "model", "aircraft-file"), default="auto")
+    parser.add_argument(
+        "--mass-source",
+        choices=("model", "auto", "aircraft-file"),
+        default="model",
+        help="require the live project model (default), allow fallback, or use declared file values",
+    )
     parser.add_argument("--mass", type=float, help="MTOM performance-case override, kg")
     parser.add_argument("--area", type=float, help="wing reference area override, m^2")
     parser.add_argument("--aspect-ratio", type=float)
@@ -396,6 +402,25 @@ def main() -> None:
             results["gamma2"] >= limits["project_oei_gradient_min"]
         )
         results["project_mass_limit_satisfied"] = inputs.mass_kg <= limits["project_mass_limit_kg"]
+    except ProjectDependencyUnavailable as exc:
+        project_env = ROOT / ".venv"
+        project_python = project_env / (
+            "Scripts/python.exe" if sys.platform == "win32" else "bin/python"
+        )
+        if Path(sys.prefix).resolve() != project_env.resolve() and project_python.is_file():
+            print(f"Using project Python at {project_python}", file=sys.stderr)
+            try:
+                completed = subprocess.run(
+                    [str(project_python), "-X", "utf8", str(Path(__file__).resolve()), *sys.argv[1:]],
+                    check=False,
+                )
+            except OSError as launch_error:
+                parser.error(f"{exc}\nCould not start project Python: {launch_error}")
+            raise SystemExit(completed.returncode)
+        parser.error(
+            f"{exc}\nActive Python: {sys.executable}\n"
+            "Run with the project .venv interpreter that matches the OpenVSP Python bindings."
+        )
     except (OSError, ValueError, KeyError, TypeError, AttributeError, RuntimeError) as exc:
         parser.error(str(exc))
     report = {
@@ -426,6 +451,10 @@ def main() -> None:
     print(f"  S_TOEF,bal    = {results['S_TOEF_bal_m']:.3f} m (balanced-field definition)")
     print(f"  Project OEI gradient satisfied: {results['project_oei_gradient_satisfied']}")
     print(f"  Historical BFL climb reference satisfied: {results['historical_climb_reference_satisfied']}")
+    print(
+        f"  Project MTOM limit = {limits['project_mass_limit_kg']:.2f} kg "
+        f"(satisfied: {results['project_mass_limit_satisfied']})"
+    )
 
 
 if __name__ == "__main__":
