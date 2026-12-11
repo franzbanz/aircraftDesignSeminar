@@ -4,9 +4,9 @@
     "zeroLiftDragCoefficient": [0.02, ""],
     "liftToDragRatioCruise": [16.9, ""],
     "maxTakeOffLiftCoefficient": [1.95, ""],
-    "maxLandingLiftCoefficient": [2.5, ""],
-    "horizontalVolumeCoefficient": [0.636, ""],
-    "verticalVolumeCoefficient": [0.0605, ""]
+    "maxLandingLiftCoefficient": [2.52, ""],
+    "horizontalVolumeCoefficient": [0.711, ""],
+    "verticalVolumeCoefficient": [0.0604, ""]
   },
   "aerodynamics": {
     // null = calculate from polar, "reference" = use reference aircraft L/D, or [value, ""] = fixed L/D
@@ -30,7 +30,7 @@
     "batterySpanwisePosition": [2.47, "m"],
     // Composite technology factor (0.85-0.90 for CFRP; Raymer Table 15.4, p. 580)
     "technologyFactor": [0.85, ""],
-    "leadingEdgeMeanAerodynamicChordPosition": [6.0, "m"],
+    "leadingEdgeMeanAerodynamicChordPosition": [5.82, "m"],
     "batteryLeadingEdgeOffset": [0.94, "m"],
     // Planform, airfoils, thickness, sweeps, twist, dihedral, and mesh come from this OpenVSP template
     "vspTemplate": "config/aircraft_template.vsp3"

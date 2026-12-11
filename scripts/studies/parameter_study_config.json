@@ -66,6 +66,14 @@
       "stability": true
     },
     {
+      "label": "leading Edge MAC Position (+0.05 m)",
+      "path": "design.wing.leadingEdgeMeanAerodynamicChordPosition",
+      "step": 0.05,
+      "mode": "abs",
+      "sweep": [-0.05, 0.05, 0.01],
+      "stability": true
+    },
+    {
       "label": "Cruise Speed (-10 kts)",
       "path": "design.mission.cruiseSpeedTAS",
       "step": -10.0,
