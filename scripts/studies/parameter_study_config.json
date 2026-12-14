@@ -1,11 +1,18 @@
 {
   "parameters": [
     {
+      "label": "Cell Energy Density (+20 Wh/kg)",
+      "path": "constraints.battery.cellEnergyDensityMax",
+      "step": 20.0,
+      "mode": "abs",
+      "sweep": [-60.0, 20.0, 20.0]
+    },
+    {
       "label": "Cruise L/D (+1.0)",
       "path": "design.aerodynamics.liftToDragRatioCruise",
       "step": 1.0,
       "mode": "abs",
-      "sweep": [-2.0, 2.0, 1.0]
+      "sweep": [-1.0, 1.0, 0.5]
     },
     {
       "label": "Electric Efficiency (+2% pts)",
@@ -44,6 +51,21 @@
       "stability": false
     },
     {
+      "label": "Take-Off CL_max (+0.20)",
+      "path": "design.wing.maxTakeOffLiftCoefficient",
+      "step": 0.20,
+      "mode": "abs",
+      "sweep": [-0.20, 0.20, 0.10],
+      "stability": false
+    },
+    {
+      "label": "Max Stall Speed (+2.5 kts)",
+      "path": "constraints.cs23.maxStallSpeed",
+      "step": 2.5,
+      "mode": "abs",
+      "sweep": [-5.0, 5.0, 2.5]
+    },
+    {
       "label": "Oswald Factor (+0.03)",
       "path": "design.aerodynamics.oswaldFactor",
       "step": 0.03,
@@ -79,6 +101,13 @@
       "step": -10.0,
       "mode": "abs",
       "sweep": [-10.0, 10.0, 10.0]
+    },
+    {
+      "label": "Cruise Altitude (-2000 ft)",
+      "path": "design.mission.cruiseAltitude",
+      "step": -2000.0,
+      "mode": "abs",
+      "sweep": [-4000.0, 2000.0, 2000.0]
     },
     {
       "label": "Seat Pitch (+0.05 m)",

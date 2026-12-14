@@ -101,7 +101,7 @@
     "forwardBaggagePosition": [0.84, "m"],
     "crewPosition": [1.44, "m"],
     // null = calculate analytically, or [value, "m^2"] = CAD override (Tail 24.29 + Rumpf 83.40 - Wing 11.76 - Gear 6.35 + 2*2.25)
-    "wettedArea": [94.08, "m^2"],
+    "wettedArea": null,
     // fuselage-mounted landing gear (+7%)
     "fuselageMassPenaltyFactor": [0.07, ""],
     // Composite technology factor (0.90-0.95 for CFRP; Raymer Table 15.4, p. 580)
